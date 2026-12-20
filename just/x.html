@@ -1,0 +1,2701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceConnect - Find Trusted Local Technicians</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #007BFF;
+            --secondary: #FF7A59;
+            --background: #F9FAFB;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark-bg: #111827;
+            --dark-card: #1F2937;
+            --dark-text: #F9FAFB;
+            --dark-border: #374151;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        body.dark-mode .card,
+        body.dark-mode .navbar,
+        body.dark-mode .footer,
+        body.dark-mode .modal-content {
+            background-color: var(--dark-card);
+            border-color: var(--dark-border);
+        }
+
+        body.dark-mode .search-input,
+        body.dark-mode .form-input,
+        body.dark-mode .table-container {
+            background-color: var(--dark-bg);
+            border-color: var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        body.dark-mode th {
+            background-color: var(--dark-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ff6342;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--background);
+        }
+
+        .btn-icon {
+            padding: var(--spacing-sm);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: var(--spacing-2xl) 0;
+            color: white;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-xl);
+            opacity: 0.9;
+        }
+
+        .search-container {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: var(--spacing-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .search-btn {
+            padding: var(--spacing-md) var(--spacing-xl);
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .search-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto var(--spacing-md);
+            background-color: rgba(0, 123, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Featured Technicians */
+        .featured-techs {
+            padding: var(--spacing-2xl) 0;
+            background-color: white;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .tech-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tech-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .tech-info {
+            padding: var(--spacing-lg);
+        }
+
+        .tech-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tech-name {
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .verified-badge {
+            background-color: var(--success);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .tech-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stars {
+            color: #FCD34D;
+        }
+
+        .rating-value {
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .tech-distance {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tech-services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .service-tag {
+            background-color: var(--background);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .call-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-xs);
+        }
+
+        .call-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Search Results Page */
+        .search-results {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .filters-sidebar {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .result-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            display: flex;
+            gap: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .result-image {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius);
+            object-fit: cover;
+        }
+
+        .result-info {
+            flex: 1;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .result-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .map-toggle {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .map-container {
+            height: 400px;
+            background-color: var(--background);
+            border-radius: var(--radius);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container.active {
+            display: block;
+        }
+
+        /* Technician Profile Page */
+        .profile-header {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: var(--radius);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .profile-content {
+            position: absolute;
+            bottom: -60px;
+            left: var(--spacing-lg);
+            display: flex;
+            align-items: flex-end;
+            gap: var(--spacing-lg);
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            background-color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-details {
+            margin-top: var(--spacing-2xl);
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .profile-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .section-heading {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-sm);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+
+        .review-card {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .review-date {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        /* Login/Register Forms */
+        .auth-container {
+            max-width: 400px;
+            margin: var(--spacing-2xl) auto;
+            padding: var(--spacing-xl);
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .auth-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: var(--spacing-md);
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+            color: var(--text-light);
+        }
+
+        .auth-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dashboard-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .notification-badge {
+            position: relative;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--danger);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .stat-title {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 123, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-change {
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--danger);
+        }
+
+        .dashboard-table {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .table-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-weight: 600;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: var(--spacing-md);
+            background-color: var(--background);
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        td {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--border);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-badge.pending {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .status-badge.completed {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-badge.cancelled {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* Pricing Page */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin: var(--spacing-2xl) 0;
+        }
+
+        .pricing-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pricing-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .pricing-period {
+            color: var(--text-light);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .pricing-features li {
+            padding: var(--spacing-sm) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .pricing-features i {
+            color: var(--success);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: var(--spacing-2xl) 0 var(--spacing-lg);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer-section h3 {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.125rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .skeleton-card {
+            height: 300px;
+            border-radius: var(--radius);
+        }
+
+        .skeleton-text {
+            height: 20px;
+            border-radius: 4px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skeleton-text.short {
+            width: 60%;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: var(--spacing-lg);
+            right: var(--spacing-lg);
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+
+        .toast.warning .toast-icon {
+            color: var(--warning);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: var(--spacing-xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius);
+            transition: all 0.3s;
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--background);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 1.875rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-sidebar {
+                position: static;
+            }
+
+            .result-card {
+                flex-direction: column;
+            }
+
+            .result-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: flex-start;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .toast {
+                left: var(--spacing-md);
+                right: var(--spacing-md);
+                bottom: var(--spacing-md);
+            }
+
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+
+        /* Sticky Call Button for Mobile */
+        .sticky-call-btn {
+            position: fixed;
+            bottom: var(--spacing-md);
+            left: var(--spacing-md);
+            right: var(--spacing-md);
+            z-index: 99;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-call-btn {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <i data-lucide="phone-call"></i>
+                    <span>ServiceConnect</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" onclick="showPage('home')">Home</a>
+                    <a href="#" class="nav-link" onclick="showPage('search')">Search</a>
+                    <a href="#" class="nav-link" onclick="showPage('pricing')">Pricing</a>
+                    <a href="#" class="nav-link" onclick="showPage('about')">About</a>
+                    <a href="#" class="nav-link" onclick="showPage('contact')">Contact</a>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+                    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <button class="mobile-menu-toggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Find Trusted Technicians Near You</h1>
+                    <p>Connect with verified professionals for all your home service needs</p>
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="What service do you need?" id="serviceSearch">
+                        <input type="text" class="search-input" placeholder="Enter your location" id="locationSearch">
+                        <button class="search-btn" onclick="performSearch()">
+                            <i data-lucide="search"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Popular Services</h2>
+                    <p class="section-subtitle">Choose from our wide range of professional services</p>
+                </div>
+                <div class="category-grid">
+                    <div class="category-card" onclick="searchByCategory('plumber')">
+                        <div class="category-icon">
+                            <i data-lucide="wrench"></i>
+                        </div>
+                        <div class="category-name">Plumber</div>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('electrician')">
+                        <div class="category-icon">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <div class="category-name">Electrician</div>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('ac-repair')">
+                        <div class="category-icon">
+                            <i data-lucide="wind"></i>
+                        </div>
+                        <div class="category-name">AC Repair</div>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('carpenter')">
+                        <div class="category-icon">
+                            <i data-lucide="hammer"></i>
+                        </div>
+                        <div class="category-name">Carpenter</div>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('painter')">
+                        <div class="category-icon">
+                            <i data-lucide="palette"></i>
+                        </div>
+                        <div class="category-name">Painter</div>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('cleaning')">
+                        <div class="category-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <div class="category-name">Cleaning</div>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('pest-control')">
+                        <div class="category-icon">
+                            <i data-lucide="bug"></i>
+                        </div>
+                        <div class="category-name">Pest Control</div>
+                    </div>
+                    <div class="category-card" onclick="searchByCategory('appliance')">
+                        <div class="category-icon">
+                            <i data-lucide="blender"></i>
+                        </div>
+                        <div class="category-name">Appliance</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Technicians -->
+        <section class="featured-techs">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Technicians</h2>
+                    <p class="section-subtitle">Top-rated professionals in your area</p>
+                </div>
+                <div class="tech-grid" id="techGrid">
+                    <!-- Technician cards will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">Get your service done in 3 simple steps</p>
+                </div>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-icon">
+                            <i data-lucide="search"></i>
+                        </div>
+                        <h3 class="step-title">Search</h3>
+                        <p class="step-description">Find the right service provider for your needs</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <h3 class="step-title">Call</h3>
+                        <p class="step-description">Connect directly with the technician</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i data-lucide="check-circle"></i>
+                        </div>
+                        <h3 class="step-title">Get Service</h3>
+                        <p class="step-description">Enjoy professional service at your doorstep</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="section-subtitle">Real reviews from satisfied customers</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <i data-lucide="quote" class="quote-icon"></i>
+                        <p class="testimonial-text">"Found an excellent plumber through ServiceConnect. He arrived on time and fixed the issue quickly. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/user1/48/48.jpg" alt="User" class="author-avatar">
+                            <div class="author-info">
+                                <div class="author-name">Rahul Sharma</div>
+                                <div class="author-service">Plumbing Service</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i data-lucide="quote" class="quote-icon"></i>
+                        <p class="testimonial-text">"The electrician I found was professional and knowledgeable. Fixed all my electrical issues at a reasonable price."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/user2/48/48.jpg" alt="User" class="author-avatar">
+                            <div class="author-info">
+                                <div class="author-name">Priya Patel</div>
+                                <div class="author-service">Electrical Work</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i data-lucide="quote" class="quote-icon"></i>
+                        <p class="testimonial-text">"Great platform! Quick response from technicians and transparent pricing. Will definitely use again."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/user3/48/48.jpg" alt="User" class="author-avatar">
+                            <div class="author-info">
+                                <div class="author-name">Amit Kumar</div>
+                                <div class="author-service">AC Repair</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Search Results Page -->
+    <div id="search" class="page">
+        <div class="container">
+            <div class="search-results">
+                <div class="results-container">
+                    <div class="filters-sidebar">
+                        <div class="filter-section">
+                            <h3 class="filter-title">Categories</h3>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="filter-plumber">
+                                    <label for="filter-plumber">Plumber</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="filter-electrician">
+                                    <label for="filter-electrician">Electrician</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="filter-ac">
+                                    <label for="filter-ac">AC Repair</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="filter-carpenter">
+                                    <label for="filter-carpenter">Carpenter</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-section">
+                            <h3 class="filter-title">Rating</h3>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="rating-5">
+                                    <label for="rating-5">5 Stars</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="rating-4">
+                                    <label for="rating-4">4+ Stars</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="rating-3">
+                                    <label for="rating-3">3+ Stars</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-section">
+                            <h3 class="filter-title">Verification</h3>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="verified">
+                                    <label for="verified">Verified Only</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="results-content">
+                        <button class="map-toggle" onclick="toggleMap()">
+                            <i data-lucide="map"></i>
+                            Show Map
+                        </button>
+                        <div class="map-container" id="mapContainer">
+                            <!-- Map would be integrated here -->
+                        </div>
+                        <div class="results-list" id="resultsList">
+                            <!-- Results will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technician Profile Page -->
+    <div id="profile" class="page">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-content">
+                    <img src="https://picsum.photos/seed/tech1/120/120.jpg" alt="Technician" class="profile-image">
+                    <div class="profile-info">
+                        <h2>Ramesh Kumar</h2>
+                        <div class="tech-rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">4.8 (124 reviews)</span>
+                        </div>
+                        <span class="verified-badge"><i data-lucide="check"></i> Verified</span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-details">
+                <div class="profile-section">
+                    <h3 class="section-heading">
+                        <i data-lucide="info"></i>
+                        About
+                    </h3>
+                    <p>Professional plumber with 10+ years of experience in residential and commercial plumbing services. Specialized in pipe repair, installation, and maintenance.</p>
+                </div>
+                <div class="profile-section">
+                    <h3 class="section-heading">
+                        <i data-lucide="clock"></i>
+                        Working Hours
+                    </h3>
+                    <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                    <p>Sunday: 10:00 AM - 5:00 PM</p>
+                </div>
+                <div class="profile-section">
+                    <h3 class="section-heading">
+                        <i data-lucide="wrench"></i>
+                        Services Offered
+                    </h3>
+                    <div class="tech-services">
+                        <span class="service-tag">Plumbing</span>
+                        <span class="service-tag">Pipe Repair</span>
+                        <span class="service-tag">Installation</span>
+                        <span class="service-tag">Maintenance</span>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3 class="section-heading">
+                        <i data-lucide="image"></i>
+                        Work Gallery
+                    </h3>
+                    <div class="gallery-grid">
+                        <img src="https://picsum.photos/seed/work1/200/200.jpg" alt="Work" class="gallery-image">
+                        <img src="https://picsum.photos/seed/work2/200/200.jpg" alt="Work" class="gallery-image">
+                        <img src="https://picsum.photos/seed/work3/200/200.jpg" alt="Work" class="gallery-image">
+                        <img src="https://picsum.photos/seed/work4/200/200.jpg" alt="Work" class="gallery-image">
+                        <img src="https://picsum.photos/seed/work5/200/200.jpg" alt="Work" class="gallery-image">
+                        <img src="https://picsum.photos/seed/work6/200/200.jpg" alt="Work" class="gallery-image">
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3 class="section-heading">
+                        <i data-lucide="message-square"></i>
+                        Reviews
+                    </h3>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <img src="https://picsum.photos/seed/reviewer1/40/40.jpg" alt="Reviewer" class="reviewer-avatar">
+                                <div>
+                                    <div class="reviewer-name">Anjali Singh</div>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                            <div class="review-date">2 days ago</div>
+                        </div>
+                        <p>Excellent service! Fixed the leak quickly and professionally.</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-info">
+                                <img src="https://picsum.photos/seed/reviewer2/40/40.jpg" alt="Reviewer" class="reviewer-avatar">
+                                <div>
+                                    <div class="reviewer-name">Rohit Verma</div>
+                                    <div class="stars">★★★★☆</div>
+                                </div>
+                            </div>
+                            <div class="review-date">1 week ago</div>
+                        </div>
+                        <p>Good work, arrived on time. Pricing was reasonable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricing" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Choose Your Plan</h2>
+                <p class="section-subtitle">Select the perfect plan for your business</p>
+            </div>
+            <div class="pricing-container">
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Free</h3>
+                    <div class="pricing-price">₹0</div>
+                    <div class="pricing-period">per month</div>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check"></i> Basic Profile</li>
+                        <li><i data-lucide="check"></i> 5 Leads per Month</li>
+                        <li><i data-lucide="check"></i> Standard Support</li>
+                        <li><i data-lucide="x"></i> Featured Listing</li>
+                        <li><i data-lucide="x"></i> Analytics Dashboard</li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%;">Get Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">Popular</span>
+                    <h3 class="pricing-title">Featured</h3>
+                    <div class="pricing-price">₹999</div>
+                    <div class="pricing-period">per month</div>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check"></i> Enhanced Profile</li>
+                        <li><i data-lucide="check"></i> 25 Leads per Month</li>
+                        <li><i data-lucide="check"></i> Priority Support</li>
+                        <li><i data-lucide="check"></i> Featured Listing</li>
+                        <li><i data-lucide="check"></i> Basic Analytics</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Premium</h3>
+                    <div class="pricing-price">₹1999</div>
+                    <div class="pricing-period">per month</div>
+                    <ul class="pricing-features">
+                        <li><i data-lucide="check"></i> Premium Profile</li>
+                        <li><i data-lucide="check"></i> Unlimited Leads</li>
+                        <li><i data-lucide="check"></i> 24/7 Support</li>
+                        <li><i data-lucide="check"></i> Top Featured Listing</li>
+                        <li><i data-lucide="check"></i> Advanced Analytics</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%;">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="userDashboard" class="page">
+        <div class="container">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">My Dashboard</h1>
+                    <div class="user-menu">
+                        <button class="btn-icon">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-count">3</span>
+                        </button>
+                        <img src="https://picsum.photos/seed/user/40/40.jpg" alt="User" class="user-avatar">
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Bookings</span>
+                            <div class="stat-icon">
+                                <i data-lucide="calendar"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>12% from last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Saved Technicians</span>
+                            <div class="stat-icon">
+                                <i data-lucide="bookmark"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>2 new this week</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Pending Services</span>
+                            <div class="stat-icon">
+                                <i data-lucide="clock"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-change negative">
+                            <i data-lucide="trending-down"></i>
+                            <span>1 completed today</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-table">
+                    <div class="table-header">
+                        <h3 class="table-title">Recent Bookings</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-outline">Filter</button>
+                            <button class="btn btn-primary">View All</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Technician</th>
+                                    <th>Service</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ramesh Kumar</td>
+                                    <td>Plumbing</td>
+                                    <td>Dec 15, 2023</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Suresh Patel</td>
+                                    <td>Electrical</td>
+                                    <td>Dec 18, 2023</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Amit Sharma</td>
+                                    <td>AC Repair</td>
+                                    <td>Dec 20, 2023</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">View Details</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technician Dashboard -->
+    <div id="technicianDashboard" class="page">
+        <div class="container">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Technician Dashboard</h1>
+                    <div class="user-menu">
+                        <button class="btn-icon">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-count">5</span>
+                        </button>
+                        <img src="https://picsum.photos/seed/tech1/40/40.jpg" alt="Technician" class="user-avatar">
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Today's Calls</span>
+                            <div class="stat-icon">
+                                <i data-lucide="phone"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>3 more than yesterday</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Leads</span>
+                            <div class="stat-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">156</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>23% increase</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Rating</span>
+                            <div class="stat-icon">
+                                <i data-lucide="star"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>0.2 increase</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Earnings</span>
+                            <div class="stat-icon">
+                                <i data-lucide="dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">₹45,600</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>15% this month</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-table">
+                    <div class="table-header">
+                        <h3 class="table-title">Leads Feed</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-outline">Filter</button>
+                            <button class="btn btn-primary">View All</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dec 20, 2023</td>
+                                    <td>Priya Patel</td>
+                                    <td>Plumbing</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">Accept</button>
+                                        <button class="btn btn-outline btn-sm">Decline</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 19, 2023</td>
+                                    <td>Rahul Sharma</td>
+                                    <td>Electrical</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">View Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Dec 18, 2023</td>
+                                    <td>Anjali Singh</td>
+                                    <td>AC Repair</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">Accept</button>
+                                        <button class="btn btn-outline btn-sm">Decline</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page">
+        <div class="container">
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Admin Dashboard</h1>
+                    <div class="user-menu">
+                        <button class="btn-icon">
+                            <i data-lucide="bell"></i>
+                            <span class="notification-count">8</span>
+                        </button>
+                        <img src="https://picsum.photos/seed/admin/40/40.jpg" alt="Admin" class="user-avatar">
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Users</span>
+                            <div class="stat-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,245</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>12% from last month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Technicians</span>
+                            <div class="stat-icon">
+                                <i data-lucide="wrench"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">342</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>8% increase</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Leads</span>
+                            <div class="stat-icon">
+                                <i data-lucide="phone-call"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">5,678</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>23% increase</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Revenue</span>
+                            <div class="stat-icon">
+                                <i data-lucide="dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">₹2,45,600</div>
+                        <div class="stat-change positive">
+                            <i data-lucide="trending-up"></i>
+                            <span>18% this month</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-table">
+                    <div class="table-header">
+                        <h3 class="table-title">Pending KYC Verifications</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-outline">Filter</button>
+                            <button class="btn btn-primary">View All</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Technician</th>
+                                    <th>Service</th>
+                                    <th>Applied Date</th>
+                                    <th>Documents</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Vikram Singh</td>
+                                    <td>Carpentry</td>
+                                    <td>Dec 18, 2023</td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">View</button>
+                                    </td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">Approve</button>
+                                        <button class="btn btn-outline btn-sm">Reject</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Anil Gupta</td>
+                                    <td>Cleaning</td>
+                                    <td>Dec 17, 2023</td>
+                                    <td>
+                                        <button class="btn btn-outline btn-sm">View</button>
+                                    </td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-primary btn-sm">Approve</button>
+                                        <button class="btn btn-outline btn-sm">Reject</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ServiceConnect</h3>
+                    <p>Connecting you with trusted professionals for all your home service needs.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Become a Technician</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Plumbing</a></li>
+                        <li><a href="#">Electrical</a></li>
+                        <li><a href="#">AC Repair</a></li>
+                        <li><a href="#">Home Cleaning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">support@serviceconnect.com</a></li>
+                        <li><a href="#">+91 98765 43210</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ServiceConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Call Button (Mobile) -->
+    <button class="btn btn-primary sticky-call-btn" onclick="showEmergencyCall()">
+        <i data-lucide="phone"></i>
+        Emergency Call
+    </button>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Login to Your Account</h2>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email or Phone</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Login as</label>
+                    <select class="form-input" onchange="updateLoginRedirect(this.value)">
+                        <option value="customer">Customer</option>
+                        <option value="technician">Technician</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="form-submit">Login</button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <a href="#" class="auth-link" onclick="switchToRegister()">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create Your Account</h2>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Register as</label>
+                    <select class="form-input" onchange="toggleTechnicianFields(this.value)">
+                        <option value="customer">Customer</option>
+                        <option value="technician">Technician</option>
+                    </select>
+                </div>
+                <div id="technicianFields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Services Offered</label>
+                        <input type="text" class="form-input" placeholder="e.g., Plumbing, Electrical">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Experience (years)</label>
+                        <input type="number" class="form-input" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">KYC Documents</label>
+                        <input type="file" class="form-input" multiple>
+                    </div>
+                </div>
+                <button type="submit" class="form-submit">Register</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="#" class="auth-link" onclick="switchToLogin()">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle" class="toast-icon"></i>
+        <div class="toast-message">Action completed successfully!</div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sample technician data
+        const technicians = [
+            {
+                id: 1,
+                name: "Ramesh Kumar",
+                services: ["Plumbing", "Pipe Repair"],
+                rating: 4.8,
+                reviews: 124,
+                distance: "2.5 km",
+                verified: true,
+                image: "https://picsum.photos/seed/tech1/300/300.jpg",
+                phone: "+91 98765 43210"
+            },
+            {
+                id: 2,
+                name: "Suresh Patel",
+                services: ["Electrical", "Wiring"],
+                rating: 4.9,
+                reviews: 89,
+                distance: "3.2 km",
+                verified: true,
+                image: "https://picsum.photos/seed/tech2/300/300.jpg",
+                phone: "+91 98765 43211"
+            },
+            {
+                id: 3,
+                name: "Amit Sharma",
+                services: ["AC Repair", "Installation"],
+                rating: 4.7,
+                reviews: 156,
+                distance: "1.8 km",
+                verified: true,
+                image: "https://picsum.photos/seed/tech3/300/300.jpg",
+                phone: "+91 98765 43212"
+            },
+            {
+                id: 4,
+                name: "Vikram Singh",
+                services: ["Carpentry", "Furniture"],
+                rating: 4.6,
+                reviews: 67,
+                distance: "4.1 km",
+                verified: false,
+                image: "https://picsum.photos/seed/tech4/300/300.jpg",
+                phone: "+91 98765 43213"
+            },
+            {
+                id: 5,
+                name: "Rahul Verma",
+                services: ["Painting", "Wall Treatment"],
+                rating: 4.9,
+                reviews: 203,
+                distance: "2.9 km",
+                verified: true,
+                image: "https://picsum.photos/seed/tech5/300/300.jpg",
+                phone: "+91 98765 43214"
+            },
+            {
+                id: 6,
+                name: "Anil Gupta",
+                services: ["Cleaning", "Deep Clean"],
+                rating: 4.5,
+                reviews: 92,
+                distance: "3.5 km",
+                verified: true,
+                image: "https://picsum.photos/seed/tech6/300/300.jpg",
+                phone: "+91 98765 43215"
+            }
+        ];
+
+        // Current user role
+        let currentUserRole = null;
+
+        // Load technicians on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTechnicians();
+            initializeAnimations();
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Load page-specific content
+            if (pageId === 'search') {
+                loadSearchResults();
+            }
+            
+            // Reinitialize icons
+            lucide.createIcons();
+        }
+
+        // Load technicians into the grid
+        function loadTechnicians() {
+            const techGrid = document.getElementById('techGrid');
+            if (!techGrid) return;
+            
+            techGrid.innerHTML = '';
+
+            technicians.forEach(tech => {
+                const techCard = createTechCard(tech);
+                techGrid.appendChild(techCard);
+            });
+
+            // Reinitialize icons for dynamically added content
+            lucide.createIcons();
+        }
+
+        // Create technician card
+        function createTechCard(tech) {
+            const card = document.createElement('div');
+            card.className = 'tech-card';
+            card.innerHTML = `
+                <img src="${tech.image}" alt="${tech.name}" class="tech-image">
+                <div class="tech-info">
+                    <div class="tech-header">
+                        <h3 class="tech-name">${tech.name}</h3>
+                        ${tech.verified ? '<span class="verified-badge"><i data-lucide="check"></i> Verified</span>' : ''}
+                    </div>
+                    <div class="tech-rating">
+                        <span class="stars">${generateStars(tech.rating)}</span>
+                        <span class="rating-value">${tech.rating} (${tech.reviews} reviews)</span>
+                    </div>
+                    <div class="tech-distance">
+                        <i data-lucide="map-pin"></i>
+                        <span>${tech.distance} away</span>
+                    </div>
+                    <div class="tech-services">
+                        ${tech.services.map(service => `<span class="service-tag">${service}</span>`).join('')}
+                    </div>
+                    <button class="call-btn" onclick="callTechnician('${tech.phone}', '${tech.name}')">
+                        <i data-lucide="phone"></i>
+                        Call Now
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Generate star rating
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5 ? 1 : 0;
+            const emptyStars = 5 - fullStars - halfStar;
+            
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '★';
+            }
+            if (halfStar) {
+                stars += '☆';
+            }
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '☆';
+            }
+            return stars;
+        }
+
+        // Call technician
+        function callTechnician(phone, name) {
+            showToast(`Calling ${name} at ${phone}`, 'success');
+            // In a real app, this would initiate a call or open the dialer
+            setTimeout(() => {
+                window.location.href = `tel:${phone}`;
+            }, 1000);
+        }
+
+        // Search functionality
+        function performSearch() {
+            const service = document.getElementById('serviceSearch').value;
+            const location = document.getElementById('locationSearch').value;
+            
+            if (!service && !location) {
+                showToast('Please enter a service or location', 'warning');
+                return;
+            }
+            
+            // Navigate to search results
+            showPage('search');
+            
+            // Show loading state
+            const resultsList = document.getElementById('resultsList');
+            if (resultsList) {
+                resultsList.innerHTML = '<div class="skeleton skeleton-card"></div>'.repeat(3);
+            }
+            
+            // Simulate search delay
+            setTimeout(() => {
+                loadSearchResults();
+                showToast(`Found ${technicians.length} technicians for "${service || 'all services'}" in ${location || 'your area'}`, 'success');
+            }, 1000);
+        }
+
+        // Load search results
+        function loadSearchResults() {
+            const resultsList = document.getElementById('resultsList');
+            if (!resultsList) return;
+            
+            resultsList.innerHTML = '';
+
+            technicians.forEach(tech => {
+                const resultCard = createResultCard(tech);
+                resultsList.appendChild(resultCard);
+            });
+
+            // Reinitialize icons
+            lucide.createIcons();
+        }
+
+        // Create result card
+        function createResultCard(tech) {
+            const card = document.createElement('div');
+            card.className = 'result-card';
+            card.innerHTML = `
+                <img src="${tech.image}" alt="${tech.name}" class="result-image">
+                <div class="result-info">
+                    <div class="result-header">
+                        <div>
+                            <h3 class="tech-name">${tech.name}</h3>
+                            ${tech.verified ? '<span class="verified-badge"><i data-lucide="check"></i> Verified</span>' : ''}
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-icon" onclick="saveTechnician(${tech.id})">
+                                <i data-lucide="bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tech-rating">
+                        <span class="stars">${generateStars(tech.rating)}</span>
+                        <span class="rating-value">${tech.rating} (${tech.reviews} reviews)</span>
+                    </div>
+                    <div class="tech-distance">
+                        <i data-lucide="map-pin"></i>
+                        <span>${tech.distance} away</span>
+                    </div>
+                    <div class="tech-services">
+                        ${tech.services.map(service => `<span class="service-tag">${service}</span>`).join('')}
+                    </div>
+                    <div style="display: flex; gap: var(--spacing-sm);">
+                        <button class="btn btn-primary" onclick="callTechnician('${tech.phone}', '${tech.name}')">
+                            <i data-lucide="phone"></i>
+                            Call Now
+                        </button>
+                        <button class="btn btn-outline" onclick="viewProfile(${tech.id})">
+                            <i data-lucide="user"></i>
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        // Search by category
+        function searchByCategory(category) {
+            document.getElementById('serviceSearch').value = category.replace('-', ' ');
+            performSearch();
+        }
+
+        // View technician profile
+        function viewProfile(techId) {
+            showPage('profile');
+            // In a real app, load specific technician data
+        }
+
+        // Save technician
+        function saveTechnician(techId) {
+            showToast('Technician saved to your list', 'success');
+        }
+
+        // Toggle map
+        function toggleMap() {
+            const mapContainer = document.getElementById('mapContainer');
+            const mapToggle = document.querySelector('.map-toggle');
+            
+            if (mapContainer.classList.contains('active')) {
+                mapContainer.classList.remove('active');
+                mapToggle.innerHTML = '<i data-lucide="map"></i> Show Map';
+            } else {
+                mapContainer.classList.add('active');
+                mapToggle.innerHTML = '<i data-lucide="map-pin"></i> Hide Map';
+            }
+            
+            lucide.createIcons();
+        }
+
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function switchToRegister() {
+            closeModal('loginModal');
+            showRegisterModal();
+        }
+
+        function switchToLogin() {
+            closeModal('registerModal');
+            showLoginModal();
+        }
+
+        // Form handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            const role = event.target.querySelector('select').value;
+            currentUserRole = role;
+            
+            showToast('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                closeModal('loginModal');
+                
+                // Redirect to appropriate dashboard
+                if (role === 'customer') {
+                    showPage('userDashboard');
+                } else if (role === 'technician') {
+                    showPage('technicianDashboard');
+                } else if (role === 'admin') {
+                    showPage('adminDashboard');
+                }
+            }, 1500);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            showToast('Registration successful! Please check your email.', 'success');
+            setTimeout(() => {
+                closeModal('registerModal');
+            }, 1500);
+        }
+
+        // Update login redirect based on role
+        function updateLoginRedirect(role) {
+            currentUserRole = role;
+        }
+
+        // Toggle technician fields in registration form
+        function toggleTechnicianFields(value) {
+            const fields = document.getElementById('technicianFields');
+            fields.style.display = value === 'technician' ? 'block' : 'none';
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = toast.querySelector('.toast-message');
+            const toastIcon = toast.querySelector('.toast-icon');
+            
+            toastMessage.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            // Update icon based on type
+            if (type === 'success') {
+                toastIcon.setAttribute('data-lucide', 'check-circle');
+            } else if (type === 'error') {
+                toastIcon.setAttribute('data-lucide', 'x-circle');
+            } else if (type === 'warning') {
+                toastIcon.setAttribute('data-lucide', 'alert-circle');
+            }
+            
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+            
+            // Update icon
+            const icon = document.querySelector('.dark-mode-toggle i');
+            icon.setAttribute('data-lucide', isDarkMode ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            const icon = document.querySelector('.dark-mode-toggle i');
+            icon.setAttribute('data-lucide', 'sun');
+            lucide.createIcons();
+        }
+
+        // Initialize animations
+        function initializeAnimations() {
+            // Add intersection observer for fade-in animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe all cards
+            document.querySelectorAll('.tech-card, .category-card, .testimonial-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+        }
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = 'var(--spacing-md)';
+            navLinks.style.boxShadow = 'var(--shadow-lg)';
+        });
+
+        // Show/hide sticky call button on scroll
+        window.addEventListener('scroll', function() {
+            const stickyBtn = document.querySelector('.sticky-call-btn');
+            if (window.scrollY > 500 && window.innerWidth <= 768) {
+                stickyBtn.style.display = 'flex';
+            } else {
+                stickyBtn.style.display = 'none';
+            }
+        });
+
+        // Emergency call function
+        function showEmergencyCall() {
+            showToast('Connecting to emergency service...', 'warning');
+            setTimeout(() => {
+                window.location.href = 'tel:112';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

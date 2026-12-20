@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ProDirectory — Fast Local Search</title>
+<style>
+:root{
+  --bg:#f5f8ff; --card:#fff; --primary:#0b63ff; --accent:#00bfa6; --muted:#6b7280;
+  --danger:#ff4d4f;
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+body{margin:0;background:var(--bg);color:#072040}
+a{color:inherit}
+.container{max-width:1120px;margin:0 auto;padding:16px}
+header{background:#fff;padding:12px 16px;position:sticky;top:0;z-index:50;border-bottom:1px solid #eef5ff;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;color:var(--primary);font-size:20px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{background:var(--primary);color:#fff;border:none;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.btn-ghost{background:transparent;border:1px solid #e8f0ff;padding:8px 10px;border-radius:10px;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+.hero{padding:18px 0;text-align:center}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 10px 30px rgba(11,65,170,0.04)}
+input,select,textarea{padding:10px;border-radius:8px;border:1px solid #e6eefb}
+.chips{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.chip{background:#fff;padding:8px 12px;border-radius:999px;border:1px solid #eef4ff;cursor:pointer;font-weight:700;color:var(--primary)}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:12px}
+@media(max-width:980px){ .layout{grid-template-columns:1fr} }
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.place{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(11,65,170,0.04);display:flex;flex-direction:column}
+.thumb{height:150px;background:#eef3ff}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.title{font-weight:800}
+.meta{display:flex;justify-content:space-between;align-items:center}
+.badge{background:#eef4ff;color:var(--primary);padding:6px 8px;border-radius:8px;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#f3f6ff;padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted)}
+.right-col{display:flex;flex-direction:column;gap:12px}
+.list{padding:12px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(11,65,170,0.04)}
+.muted{color:var(--muted)}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.form-row input, .form-row select {flex:1;min-width:140px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;z-index:9999}
+.modal{width:min(920px,95%);background:#fff;border-radius:12px;padding:14px;box-shadow:0 20px 60px rgba(2,6,23,0.35);max-height:90vh;overflow:auto}
+.modal .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.open-now{padding:6px 8px;border-radius:8px;font-weight:800}
+.open{background:var(--accent);color:#fff}
+.closed{background:#ff8b5b;color:#fff}
+.rating{color:#f5a623;font-weight:800}
+.small-pad{padding:6px 8px;border-radius:8px;border:1px solid #eef4ff;background:transparent}
+.footer-note{margin-top:12px;color:var(--muted);font-size:13px;text-align:center}
+.inline-link{background:transparent;border:none;color:var(--primary);cursor:pointer;font-weight:700}
+hr{border:none;border-top:1px solid #f1f6ff;margin:12px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ProDirectory</div>
+  <div class="top-actions">
+    <div id="userInfo" class="small muted">Not logged in</div>
+    <button id="loginBtn" class="btn-ghost">Login</button>
+    <button id="adminBtn" class="btn-ghost">Admin</button>
+  </div>
+</header>
+
+<main class="container" id="app">
+  <!-- injected -->
+</main>
+
+<footer class="container footer-note">© 2025 ProDirectory — Professional local search (no backend). Data stored in your browser.</footer>
+
+<script>
+(() => {
+  // STORAGE KEYS
+  const DB_KEY = 'dir_prof_db';
+  const USER_KEY = 'dir_prof_user';
+  const ADMIN_PW = 'admin123';
+
+  // CATEGORY GROUPS & FACILITIES (for filters)
+  const GROUPS = {
+    "Services":["Electrician","Plumber","Carpenter","AC Repair","Mechanic","Cleaning","Salon","Beautician","Packers & Movers","Home Tutor"],
+    "Food":["Restaurant","Cafe","Fast Food","Bakery","Catering"],
+    "Healthcare":["Hospital","Clinic","Doctor","Pharmacy","Diagnostic Lab"],
+    "Education":["School","College","Coaching Class","English Speaking","Computer Class"],
+    "Shops":["Grocery Shop","Medical Store","Mobile Shop","Clothing Store","Electronics Shop"],
+    "Travel":["Taxi","Cab","Hotel","Bike Rental","Travel Agency"],
+    "Events":["Photographer","Event Planner","DJ","Decoration"],
+    "Living":["Hostel","PG","Paying Guest","Rent House","Real Estate Agent"]
+  };
+
+  // facilities per category (example)
+  const FACILITIES = {
+    "Hostel": ["AC","Non-AC","Mess","24/7 Security","Parking","Laundry","Attached Bathroom","WiFi"],
+    "PG": ["AC","Mess","Boys","Girls","WiFi","Laundry"],
+    "Restaurant": ["Veg","Non-Veg","Home Delivery","Takeaway","Card Accepted"],
+    "Hospital": ["Emergency","Ambulance","ICU","24/7"],
+    "Grocery Shop": ["Fresh Produce","Home Delivery","Open Late"],
+    "Electrician": ["Emergency","Home Service"],
+    // default small list for others
+  };
+
+  // helpers
+  function uid(){ return 'id'+Date.now()+Math.floor(Math.random()*999) }
+  function loadDB(){ try { return JSON.parse(localStorage.getItem(DB_KEY)) || []; } catch(e){ return []; } }
+  function saveDB(v){ localStorage.setItem(DB_KEY, JSON.stringify(v)); }
+  function currentUser(){ return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); }
+  function setUser(u){ localStorage.setItem(USER_KEY, JSON.stringify(u)); updateUserUI(); }
+
+  // seed if empty
+  function seed(){
+    const db = loadDB();
+    if(db.length) return;
+    const samples = [
+      { id:uid(), group:"Living", category:"Hostel", title:"Savera Hostel", phone:"+91 98765 11111", address:"MG Road, Rajkot", description:"Clean & secure hostel. Mess included.", priceFrom:4000, tags:["AC","Mess","24/7 Security"], facilities:["AC","Mess","24/7 Security"], hours:{open:8,close:22}, reviews:[{user:'Ravi',rating:5,text:'Good hostel',date:Date.now()}], image:'https://source.unsplash.com/900x600/?hostel' },
+      { id:uid(), group:"Food", category:"Cafe", title:"TasteBuds Cafe", phone:"+91 98765 55555", address:"Kalawad Road, Rajkot", description:"Cozy cafe with fresh coffee.", priceFrom:150, tags:["WiFi","Snacks"], facilities:["WiFi"], hours:{open:8,close:23}, reviews:[], image:'https://source.unsplash.com/900x600/?cafe' },
+      { id:uid(), group:"Healthcare", category:"Hospital", title:"City Hospital", phone:"+91 98765 66666", address:"Central Avenue", description:"24/7 emergency services.", priceFrom:0, tags:["Emergency","24/7"], facilities:["Emergency","24/7"], hours:{open:0,close:24}, reviews:[], image:'https://source.unsplash.com/900x600/?hospital' }
+    ];
+    saveDB(samples);
+  }
+
+  // escape
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+
+  // UI elements
+  const app = document.getElementById('app');
+  const loginBtn = document.getElementById('loginBtn');
+  const adminBtn = document.getElementById('adminBtn');
+  const userInfo = document.getElementById('userInfo');
+
+  loginBtn.addEventListener('click', handleLogin);
+  adminBtn.addEventListener('click', ()=> showPage('admin'));
+
+  function updateUserUI(){
+    const u = currentUser();
+    if(!u) { userInfo.innerText = 'Not logged in'; loginBtn.innerText='Login'; return; }
+    userInfo.innerText = u.username + (u.role === 'admin' ? ' (Admin)' : '');
+    loginBtn.innerText = 'Logout';
+  }
+
+  function handleLogin(){
+    const u = currentUser();
+    if(u){ if(confirm('Logout ' + u.username + '?')){ localStorage.removeItem(USER_KEY); updateUserUI(); alert('Logged out'); } return; }
+    const name = prompt('Enter your name (type "admin" to login as admin)');
+    if(!name) return;
+    if(name.trim().toLowerCase() === 'admin'){
+      const pw = prompt('Enter admin password:');
+      if(pw === ADMIN_PW){ setUser({ username:'admin', role:'admin', favorites:[] }); alert('Admin logged in'); return; }
+      alert('Wrong admin password'); return;
+    }
+    setUser({ username: name.trim(), role:'user', favorites:[] });
+    alert('Welcome ' + name.trim());
+  }
+
+  // PAGE: Home (search)
+  function renderHome(){
+    app.innerHTML = `
+      <section class="hero">
+        <h1>Find hostels, shops, services & more</h1>
+        <p class="small">Type what you need and where. Use quick chips or filters. Click View → details (map can be shown later).</p>
+
+        <div class="search-row" style="margin-top:12px">
+          <select id="groupSel" class="card">
+            <option value="">All Groups</option>
+            ${Object.keys(GROUPS).map(g=>`<option value="${g}">${g}</option>`).join('')}
+          </select>
+
+          <select id="catSel" class="card"><option value="">All Categories</option></select>
+
+          <input id="whatInput" class="card" placeholder="What (e.g., Hostel, Cafe, Electrician)" style="min-width:220px" />
+          <input id="whereInput" class="card" placeholder="Where (area/street/city)" style="min-width:220px" />
+
+          <button id="searchBtn" class="btn">Search</button>
+          <button id="resetBtn" class="btn-ghost">Reset</button>
+        </div>
+
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <div class="layout">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:8px 0">Results</h3>
+            <div id="resultCount" class="small muted"></div>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+            <div class="small muted">Facility Filters:</div>
+            <div id="facilityFilters" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <label class="small"><input type="checkbox" id="openNowCheck" /> Open Now</label>
+              <select id="sortSel" style="padding:8px;border-radius:8px;border:1px solid #eef4ff">
+                <option value="relevance">Relevance</option>
+                <option value="price_low">Price: Low → High</option>
+                <option value="price_high">Price: High → Low</option>
+                <option value="new">Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="grid" class="grid"></div>
+        </div>
+
+        <aside class="right-col">
+          <div class="list">
+            <strong>Quick</strong>
+            <div id="quickList" style="margin-top:8px"></div>
+          </div>
+
+          <div class="list">
+            <strong>Favorites</strong>
+            <div id="favList" style="margin-top:8px"></div>
+          </div>
+
+          <div class="list">
+            <strong>Tips</strong>
+            <div class="small muted" style="margin-top:8px">Admin add/edit/delete available in Admin panel (click Admin). Login to favorite or leave reviews.</div>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    // wire UI
+    document.getElementById('groupSel').addEventListener('change', onGroupChange);
+    populateCategories();
+    populateQuickChips();
+    document.getElementById('searchBtn').addEventListener('click', applyFilters);
+    document.getElementById('resetBtn').addEventListener('click', resetFilters);
+    document.getElementById('whatInput').addEventListener('input', onWhatInput);
+    document.getElementById('openNowCheck').addEventListener('change', applyFilters);
+    document.getElementById('sortSel').addEventListener('change', applyFilters);
+    renderFavorites();
+    applyFilters();
+    updateUserUI();
+  }
+
+  function populateCategories(){
+    const sel = document.getElementById('catSel');
+    const g = document.getElementById('groupSel').value;
+    sel.innerHTML = '<option value="">All Categories</option>';
+    if(g && GROUPS[g]) GROUPS[g].forEach(c => sel.appendChild(Object.assign(document.createElement('option'),{value:c,textContent:c})));
+    else Object.values(GROUPS).flat().forEach(c => sel.appendChild(Object.assign(document.createElement('option'),{value:c,textContent:c})));
+  }
+
+  function onGroupChange(){
+    populateCategories();
+    // update facility filters area
+    renderFacilityOptions();
+  }
+
+  function renderFacilityOptions(){
+    const facilityBox = document.getElementById('facilityFilters');
+    facilityBox.innerHTML = '';
+    const cat = document.getElementById('catSel').value || '';
+    // get facility list from FACILITIES by cat or fallback
+    let facs = [];
+    if(FACILITIES[cat]) facs = FACILITIES[cat];
+    else {
+      // find a matching facility list by category name fragment
+      for(const k in FACILITIES) if(cat.includes(k)) { facs = FACILITIES[k]; break; }
+    }
+    // if none, show small default set
+    if(!facs.length) facs = ["Card Accepted","Home Delivery","WiFi","Parking","24/7"];
+    // render checkboxes
+    facs.forEach(f=>{
+      const id = 'fac_'+f.replace(/\s+/g,'_');
+      const label = document.createElement('label');
+      label.className = 'small'; label.style.marginRight='6px'; label.innerHTML = `<input type="checkbox" id="${id}" value="${f}" /> ${f}`;
+      facilityBox.appendChild(label);
+      label.querySelector('input').addEventListener('change', applyFilters);
+    });
+  }
+
+  // quick chips
+  function populateQuickChips(){
+    const chips = document.getElementById('chips');
+    const popular = ["Hostel","PG","Restaurant","Hospital","School","Grocery Shop","Electrician","Plumber"];
+    chips.innerHTML = popular.map(p=>`<div class="chip" onclick="quickSearch('${p.replace("'", "\\'")}')">${p}</div>`).join('');
+    const qlist = document.getElementById('quickList');
+    qlist.innerHTML = popular.map(p=>`<div style="padding:8px;border-bottom:1px solid #f1f6ff;cursor:pointer" onclick="quickSearch('${p.replace("'", "\\'")}')">${p}</div>`).join('');
+  }
+
+  window.quickSearch = function(q){
+    const what = document.getElementById('whatInput');
+    what.value = q;
+    applyFilters();
+  };
+
+  // auto-suggest for whatInput (from categories, tags, titles)
+  let suggestTimer = null;
+  function onWhatInput(){
+    clearTimeout(suggestTimer);
+    suggestTimer = setTimeout(()=> {
+      const q = (document.getElementById('whatInput').value||'').trim().toLowerCase();
+      if(!q) return;
+      const db = loadDB();
+      const candidates = new Set();
+      Object.values(GROUPS).flat().forEach(c=> { if(c.toLowerCase().includes(q)) candidates.add(c); });
+      db.forEach(it => {
+        if(it.title.toLowerCase().includes(q)) candidates.add(it.title);
+        (it.tags||[]).forEach(t => { if(t.toLowerCase().includes(q)) candidates.add(t); });
+      });
+      // show top 6 suggestions
+      const list = Array.from(candidates).slice(0,6);
+      if(!list.length) return;
+      showSuggestions(list);
+    }, 220);
+  }
+
+  function showSuggestions(list){
+    // small dropdown under whatInput
+    const input = document.getElementById('whatInput');
+    let dd = document.getElementById('suggestBox');
+    if(!dd){
+      dd = document.createElement('div'); dd.id='suggestBox';
+      dd.style.position='absolute'; dd.style.background='#fff'; dd.style.border='1px solid #eef4ff';
+      dd.style.padding='8px'; dd.style.borderRadius='8px'; dd.style.boxShadow='0 8px 30px rgba(11,65,170,0.06)'; dd.style.zIndex=999;
+      document.body.appendChild(dd);
+    }
+    dd.innerHTML = list.map(x=>`<div style="padding:6px;cursor:pointer" onclick="selectSuggestion('${escJS(x)}')">${x}</div>`).join('');
+    const rect = input.getBoundingClientRect();
+    dd.style.left = rect.left + 'px';
+    dd.style.top = rect.bottom + window.scrollY + 'px';
+    dd.style.minWidth = rect.width + 'px';
+  }
+  window.selectSuggestion = function(v){
+    const input = document.getElementById('whatInput');
+    input.value = v;
+    const dd = document.getElementById('suggestBox'); if(dd) dd.remove();
+    applyFilters();
+  };
+  window.addEventListener('click', (e)=>{ if(!e.target.matches('#whatInput')) { const dd=document.getElementById('suggestBox'); if(dd) dd.remove(); } });
+
+  // apply filters & render grid
+  function applyFilters(){
+    const what = (document.getElementById('whatInput')?.value || '').toLowerCase().trim();
+    const where = (document.getElementById('whereInput')?.value || '').toLowerCase().trim();
+    const group = (document.getElementById('groupSel')?.value || '');
+    const cat = (document.getElementById('catSel')?.value || '');
+    const openOnly = document.getElementById('openNowCheck')?.checked;
+    const sort = document.getElementById('sortSel')?.value || 'relevance';
+
+    // facilities selected
+    const facChecks = Array.from(document.querySelectorAll('#facilityFilters input[type=checkbox]')).filter(i=>i.checked).map(i=>i.value);
+
+    let items = loadDB().filter(it=>{
+      if(group && it.group !== group) return false;
+      if(cat && it.category !== cat) return false;
+      if(what){
+        const hay = ((it.title||'')+' '+(it.address||'')+' '+(it.category||'')+' '+(it.tags||[]).join(' ')).toLowerCase();
+        if(!hay.includes(what)) return false;
+      }
+      if(where){
+        if(!((it.address||'').toLowerCase().includes(where))) return false;
+      }
+      // facilities: all selected must be present
+      for(const f of facChecks) if(!((it.facilities||[]).includes(f))) return false;
+
+      // open now check
+      if(openOnly){
+        if(!it.hours) return false;
+        if(!isOpenNow(it.hours)) return false;
+      }
+      return true;
+    });
+
+    // sort
+    if(sort === 'price_low') items.sort((a,b) => (a.priceFrom||0) - (b.priceFrom||0));
+    else if(sort === 'price_high') items.sort((a,b) => (b.priceFrom||0) - (a.priceFrom||0));
+    else if(sort === 'new') items.sort((a,b) => (b._created||0) - (a._created||0));
+
+    renderGrid(items);
+  }
+
+  function isOpenNow(hours){
+    if(!hours) return false;
+    const now = new Date(); const h = now.getHours();
+    const open = Number(hours.open); const close = Number(hours.close);
+    if(isNaN(open) || isNaN(close)) return false;
+    if(open <= close) return h >= open && h < close;
+    // overnight case
+    return (h >= open) || (h < close);
+  }
+
+  // render grid
+  function renderGrid(items){
+    const grid = document.getElementById('grid');
+    const rc = document.getElementById('resultCount');
+    if(!grid) return;
+    grid.innerHTML = '';
+    rc.innerText = items.length + (items.length === 1 ? ' result' : ' results');
+    if(!items.length){ grid.innerHTML = '<div class="muted">No results found. Add listings in Admin panel.</div>'; return; }
+    items.forEach(it=>{
+      const el = document.createElement('div'); el.className='place';
+      // compute average rating
+      const avg = (it.reviews && it.reviews.length) ? (it.reviews.reduce((s,r)=>s+r.rating,0)/it.reviews.length).toFixed(1) : null;
+      const openBadge = it.hours ? (isOpenNow(it.hours) ? `<span class="open-now open">Open</span>` : `<span class="open-now closed">Closed</span>`) : '';
+      el.innerHTML = `
+        <div class="thumb"><img src="${esc(it.image||'https://source.unsplash.com/900x600/?building')}" alt=""></div>
+        <div class="body">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="title">${esc(it.title)}</div>
+              <div class="small muted">${esc(it.address||'')}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="badge">${esc(it.category)}</div>
+              <div class="small">${it.priceFrom ? '₹'+it.priceFrom : ''}</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="tags">${(it.tags||[]).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              ${avg ? `<div class="rating">⭐ ${avg}</div>` : ''}
+              ${openBadge}
+              <button class="btn-ghost" onclick="openDetails(event,'${it.id}')">View</button>
+              <button class="btn" onclick="toggleFav(event,'${it.id}')">${isFav(it.id)?'Unfav':'Fav'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+  }
+
+  // details modal
+  function openDetails(e,id){
+    e && e.stopPropagation();
+    const db = loadDB();
+    const it = db.find(x=>x.id===id);
+    if(!it) return alert('Item not found');
+    const modalBg = document.createElement('div'); modalBg.className='modal-backdrop';
+    const modal = document.createElement('div'); modal.className='modal';
+    const avg = (it.reviews && it.reviews.length) ? (it.reviews.reduce((s,r)=>s+r.rating,0)/it.reviews.length).toFixed(1) : null;
+    modal.innerHTML = `
+      <div class="top">
+        <div>
+          <h2 style="margin:0">${esc(it.title)}</h2>
+          <div class="small muted">${esc(it.group)} › ${esc(it.category)} • ${esc(it.address||'')}</div>
+        </div>
+        <div style="text-align:right">
+          ${avg ? `<div class="rating">⭐ ${avg}</div>` : ''}
+          <div class="small muted">${it.priceFrom?('₹'+it.priceFrom):''}</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:260px">
+          <img src="${esc(it.image||'https://source.unsplash.com/900x600/?building')}" style="width:100%;height:260px;object-fit:cover;border-radius:8px" />
+          <div style="margin-top:8px" class="small">${esc(it.description||'')}</div>
+        </div>
+
+        <div style="flex:1;min-width:260px">
+          <div style="font-weight:700">Details</div>
+          <div class="small muted" style="margin-top:6px"><strong>Address:</strong> ${esc(it.address||'')}</div>
+          <div class="small muted" style="margin-top:6px"><strong>Phone:</strong> ${esc(it.phone||'')}</div>
+          <div class="small muted" style="margin-top:6px"><strong>Facilities:</strong> ${(it.facilities||[]).join(', ')}</div>
+          <div class="small muted" style="margin-top:6px"><strong>Opening Hours:</strong> ${it.hours? `${it.hours.open}:00 - ${it.hours.close}:00` : 'N/A'}</div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="callNumber('${encodeURIComponent(it.phone||'')}')">Call</button>
+            <button class="btn-ghost" id="reviewBtn">Add Review</button>
+            <button class="btn-ghost" id="editBtn">Edit</button>
+            <button class="btn-ghost" id="closeBtn">Close</button>
+          </div>
+
+          <hr />
+          <div><strong>Reviews</strong></div>
+          <div id="reviewsArea" style="margin-top:8px;max-height:220px;overflow:auto"></div>
+
+        </div>
+      </div>
+    `;
+    modalBg.appendChild(modal);
+    document.body.appendChild(modalBg);
+
+    // close
+    modal.querySelector('#closeBtn').onclick = ()=> modalBg.remove();
+
+    // edit — require admin
+    modal.querySelector('#editBtn').onclick = ()=>{
+      const u = currentUser();
+      if(!u || u.role !== 'admin'){ if(confirm('Only admin can edit. Login as admin?')) handleLogin(); return; }
+      modalBg.remove();
+      localStorage.setItem('dir_edit', id);
+      showPage('admin');
+      setTimeout(()=> window.dispatchEvent(new Event('fillEdit')), 200);
+    };
+
+    // add review
+    modal.querySelector('#reviewBtn').onclick = ()=>{
+      const u = currentUser();
+      if(!u){ if(confirm('Login to add review?')) handleLogin(); return; }
+      const rating = Number(prompt('Rating 1 to 5'));
+      if(!rating || rating < 1 || rating > 5) return alert('Invalid rating');
+      const text = prompt('Your review (optional)');
+      const db = loadDB(); const idx = db.findIndex(x=>x.id===id);
+      if(idx === -1) return alert('Not found');
+      db[idx].reviews = db[idx].reviews || [];
+      db[idx].reviews.unshift({ user: u.username, rating, text: text || '', date: Date.now() });
+      saveDB(db); renderReviewsFor(id);
+      applyFilters();
+      alert('Review added');
+    };
+
+    // render reviews
+    renderReviewsFor(id);
+
+    // close when clicking outside modal
+    modalBg.addEventListener('click', e => { if(e.target === modalBg) modalBg.remove(); });
+  }
+
+  function renderReviewsFor(id){
+    const db = loadDB(); const it = db.find(x=>x.id===id); if(!it) return;
+    const area = document.getElementById('reviewsArea'); if(!area) return;
+    if(!it.reviews || !it.reviews.length) { area.innerHTML = '<div class="small muted">No reviews yet</div>'; return; }
+    area.innerHTML = it.reviews.map(r=>`<div style="padding:8px;border-bottom:1px solid #f1f6ff"><strong>${esc(r.user)}</strong> — <span class="rating">⭐${r.rating}</span><div class="small muted">${new Date(r.date).toLocaleString()}</div><div style="margin-top:6px">${esc(r.text)}</div></div>`).join('');
+  }
+
+  // favorites
+  function isFav(id){
+    const u = currentUser(); return u && u.favorites && u.favorites.includes(id);
+  }
+  function toggleFav(e,id){
+    e && e.stopPropagation();
+    const u = currentUser();
+    if(!u){ if(confirm('Login to save favorites?')) handleLogin(); return; }
+    u.favorites = u.favorites || [];
+    if(u.favorites.includes(id)) u.favorites = u.favorites.filter(x=>x !== id);
+    else u.favorites.unshift(id);
+    setUser(u);
+    renderFavorites();
+    applyFilters();
+  }
+  function renderFavorites(){
+    const box = document.getElementById('favList'); if(!box) return;
+    const u = currentUser();
+    if(!u || !u.favorites || !u.favorites.length){ box.innerHTML = '<div class="muted">No favorites saved</div>'; return; }
+    const db = loadDB();
+    box.innerHTML = u.favorites.map(id=>{
+      const it = db.find(x=>x.id===id);
+      if(!it) return '';
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #f1f6ff"><div><strong>${esc(it.title)}</strong><div class="small muted">${esc(it.address||'')}</div></div><div style="display:flex;gap:6px"><button class="btn-ghost" onclick="openDetails(event,'${it.id}')">View</button><button class="btn-ghost" onclick="toggleFav(event,'${it.id}')">Unfav</button></div></div>`;
+    }).join('');
+  }
+
+  // call number
+  function callNumber(phoneEnc){
+    const p = decodeURIComponent(phoneEnc);
+    if(!p) return alert('Phone not available');
+    window.location.href = 'tel:'+p;
+  }
+  window.callNumber = callNumber;
+  window.openDetails = openDetails; // for inline
+
+  // ADMIN PAGE
+  function renderAdmin(){
+    app.innerHTML = `
+      <div style="padding:8px">
+        <h2>Admin Panel</h2>
+        <div class="small muted">Login as admin to add / edit / delete (password: admin123). Use Login button.</div>
+
+        <div class="list" style="margin-top:12px">
+          <div class="form-row">
+            <select id="aGroup">${Object.keys(GROUPS).map(g=>`<option value="${g}">${g}</option>`).join('')}</select>
+            <select id="aCategory"></select>
+          </div>
+
+          <div class="form-row" style="margin-top:8px">
+            <input id="aTitle" placeholder="Title (required)" />
+            <input id="aPhone" placeholder="Phone" />
+          </div>
+
+          <div class="form-row" style="margin-top:8px">
+            <input id="aAddress" placeholder="Address" />
+            <input id="aImage" placeholder="Image URL (optional)" />
+          </div>
+
+          <div class="form-row" style="margin-top:8px">
+            <input id="aPrice" placeholder="Starting Price (number)" />
+            <input id="aTags" placeholder="Tags (comma separated)" />
+          </div>
+
+          <div class="form-row" style="margin-top:8px">
+            <input id="aFac" placeholder="Facilities (comma separated)" />
+            <input id="aHoursOpen" placeholder="Open hour (0-23)" />
+            <input id="aHoursClose" placeholder="Close hour (0-23)" />
+          </div>
+
+          <div style="margin-top:8px">
+            <textarea id="aDesc" placeholder="Description"></textarea>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn" id="saveBtn">Add Listing</button>
+            <button class="btn-ghost" id="resetBtn">Reset</button>
+            <button class="btn-ghost" id="backBtn">Back to Search</button>
+          </div>
+
+          <div id="adminList" style="margin-top:12px"></div>
+        </div>
+      </div>
+    `;
+
+    // wire
+    document.getElementById('aGroup').addEventListener('change', populateAdminCats);
+    populateAdminCats();
+    document.getElementById('saveBtn').addEventListener('click', adminSave);
+    document.getElementById('resetBtn').addEventListener('click', adminReset);
+    document.getElementById('backBtn').addEventListener('click', ()=> showPage('home'));
+
+    window.addEventListener('fillEdit', fillEditIfExists);
+    fillEditIfExists();
+    renderAdminList();
+  }
+
+  function populateAdminCats(){
+    const sel = document.getElementById('aCategory');
+    sel.innerHTML = '';
+    const g = document.getElementById('aGroup').value;
+    (GROUPS[g]||[]).forEach(c=> sel.appendChild(Object.assign(document.createElement('option'), { value:c, textContent:c })));
+  }
+
+  let editingId = null;
+  function fillEditIfExists(){
+    const editId = localStorage.getItem('dir_edit');
+    if(!editId) return;
+    localStorage.removeItem('dir_edit');
+    const db = loadDB(); const it = db.find(x=>x.id === editId);
+    if(!it) return;
+    editingId = it.id;
+    document.getElementById('aGroup').value = it.group;
+    populateAdminCats();
+    setTimeout(()=> {
+      document.getElementById('aCategory').value = it.category;
+      document.getElementById('aTitle').value = it.title;
+      document.getElementById('aPhone').value = it.phone||'';
+      document.getElementById('aAddress').value = it.address||'';
+      document.getElementById('aImage').value = it.image||'';
+      document.getElementById('aPrice').value = it.priceFrom||'';
+      document.getElementById('aTags').value = (it.tags||[]).join(',');
+      document.getElementById('aFac').value = (it.facilities||[]).join(',');
+      document.getElementById('aHoursOpen').value = it.hours ? it.hours.open : '';
+      document.getElementById('aHoursClose').value = it.hours ? it.hours.close : '';
+      document.getElementById('aDesc').value = it.description||'';
+      document.getElementById('saveBtn').innerText = 'Update Listing';
+    },120);
+  }
+
+  function adminReset(){
+    editingId = null;
+    document.getElementById('saveBtn').innerText = 'Add Listing';
+    ['aTitle','aPhone','aAddress','aImage','aPrice','aTags','aFac','aHoursOpen','aHoursClose','aDesc'].forEach(id=>{ if(document.getElementById(id)) document.getElementById(id).value=''; });
+  }
+
+  function adminSave(){
+    const u = currentUser();
+    if(!u || u.role !== 'admin'){ if(confirm('You must be admin. Login as admin now?')) handleLogin(); return; }
+    const group = document.getElementById('aGroup').value;
+    const category = document.getElementById('aCategory').value;
+    const title = (document.getElementById('aTitle').value||'').trim();
+    if(!group || !category || !title) return alert('Group, category and title required');
+    const phone = document.getElementById('aPhone').value.trim();
+    const address = document.getElementById('aAddress').value.trim();
+    const image = document.getElementById('aImage').value.trim();
+    const priceFrom = Number(document.getElementById('aPrice').value) || 0;
+    const tags = (document.getElementById('aTags').value||'').split(',').map(s=>s.trim()).filter(Boolean);
+    const facilities = (document.getElementById('aFac').value||'').split(',').map(s=>s.trim()).filter(Boolean);
+    const open = document.getElementById('aHoursOpen').value;
+    const close = document.getElementById('aHoursClose').value;
+    const desc = document.getElementById('aDesc').value.trim();
+
+    const db = loadDB();
+    if(editingId){
+      const idx = db.findIndex(x=>x.id === editingId);
+      if(idx === -1) { alert('Item not found'); return; }
+      db[idx] = { ...db[idx], group, category, title, phone, address, image, priceFrom, tags, facilities, hours: { open: open?Number(open):undefined, close: close?Number(close):undefined }, description: desc };
+      saveDB(db);
+      alert('Updated');
+      editingId = null;
+      adminReset();
+      renderAdminList();
+      showPage('home');
+      applyFilters();
+    } else {
+      const item = { id: uid(), group, category, title, phone, address, image, priceFrom, tags, facilities, hours: { open: open?Number(open):undefined, close: close?Number(close):undefined }, description: desc, reviews: [], _created: Date.now() };
+      db.unshift(item); saveDB(db);
+      alert('Added');
+      adminReset();
+      renderAdminList();
+      showPage('home');
+      applyFilters();
+    }
+  }
+
+  function renderAdminList(){
+    const box = document.getElementById('adminList'); if(!box) return;
+    const db = loadDB();
+    if(!db.length) return box.innerHTML = '<div class="muted">No listings yet</div>';
+    box.innerHTML = db.map(it=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-top:1px solid #f1f6ff">
+        <div><strong>${esc(it.title)}</strong><div class="small muted">${esc(it.group)} › ${esc(it.category)} • ${esc(it.address||'')}</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-ghost" onclick="editItem('${it.id}')">Edit</button>
+          <button class="btn-ghost" onclick="deleteItem('${it.id}')">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.editItem = function(id){
+    localStorage.setItem('dir_edit', id);
+    showPage('admin');
+    setTimeout(()=> window.dispatchEvent(new Event('fillEdit')), 200);
+  };
+
+  window.deleteItem = function(id){
+    const u = currentUser();
+    if(!u || u.role !== 'admin'){ if(confirm('Only admin can delete. Login now?')) handleLogin(); return; }
+    if(!confirm('Delete listing?')) return;
+    const db = loadDB().filter(x=>x.id !== id);
+    saveDB(db);
+    renderAdminList();
+    applyFilters();
+  };
+
+  // navigation
+  function showPage(page){
+    if(page === 'admin') renderAdmin(); else renderHome();
+  }
+
+  // initial boot
+  seed();
+  updateUserUI();
+  showPage('home');
+
+  // ensure globals
+  window.showPage = showPage;
+  window.openDetails = openDetails;
+  window.callNumber = callNumber;
+  window.toggleFav = toggleFav;
+  window.quickSearch = quickSearch;
+
+  // small safety: remove suggest on unload
+  window.addEventListener('beforeunload', ()=> { const dd=document.getElementById('suggestBox'); if(dd) dd.remove(); });
+
+})();
+</script>
+</body>
+</html>

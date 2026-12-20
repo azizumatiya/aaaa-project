@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for welding theme */
+@layer base {
+  :root {
+    --primary: #3b82f6;
+    --secondary: #2563eb;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --welding-blue: #1e40af;
+    --welding-orange: #f97316;
+    --welding-yellow: #fbbf24;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-blue-500 text-white hover:bg-blue-600 focus:ring-blue-500 focus:ring-offset-blue-500;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-500 text-white hover:bg-gray-600 focus:ring-gray-500 focus:ring-offset-gray-500;
+  }
+
+  .btn-success {
+    @apply bg-green-500 text-white hover:bg-green-600 focus:ring-green-500 focus:ring-offset-green-500;
+  }
+
+  .btn-warning {
+    @apply bg-yellow-500 text-white hover:bg-yellow-600 focus:ring-yellow-500 focus:ring-offset-yellow-500;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 focus:ring-offset-red-500;
+  }
+
+  .form-control {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-md overflow-hidden;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-200 bg-gray-50;
+  }
+
+  .card-body {
+    @apply px-6 py-4;
+  }
+
+  .table {
+    @apply w-full border-collapse;
+  }
+
+  .table th,
+  .table td {
+    @apply px-4 py-2 text-left border-b border-gray-200;
+  }
+
+  .table th {
+    @apply font-semibold text-gray-700 bg-gray-50;
+  }
+
+  .invoice-header {
+    @apply flex justify-between items-start md:items-center mb-6;
+  }
+
+  .invoice-details {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6 mb-6;
+  }
+
+  .invoice-total {
+    @apply text-right font-semibold;
+  }
+
+  .invoice-paid {
+    @apply text-green-600 font-semibold;
+  }
+
+  .invoice-balance {
+    @apply text-red-600 font-semibold;
+  }
+
+  .payment-history {
+    @apply max-h-48 overflow-y-auto bg-gray-50 p-4 rounded;
+  }
+
+  .payment-row {
+    @apply border-b border-gray-200 py-2 flex justify-between items-center;
+  }
+
+  .payment-row:hover {
+    @apply bg-gray-100;
+  }
+
+  .qr-code {
+    @apply bg-white p-2 border border-gray-200 rounded;
+  }
+
+  .loading-spinner {
+    @apply animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto;
+  }
+
+  .error-message {
+    @apply bg-red-50 border-l-4 border-red-500 p-4 text-red-700;
+  }
+
+  .success-message {
+    @apply bg-green-50 border-l-4 border-green-500 p-4 text-green-700;
+  }
+
+  .welding-icon {
+    @apply text-blue-500;
+  }
+
+  .welding-header {
+    @apply bg-gradient-to-r from-welding-blue to-welding-orange text-white;
+  }
+
+  .feature-card {
+    @apply bg-white rounded-lg shadow-md p-6 text-center;
+  }
+
+  .feature-icon {
+    @apply mx-auto h-24 w-24 rounded-full bg-blue-500 flex items-center justify-center mb-4;
+  }
+
+  .feature-title {
+    @apply text-lg font-medium text-gray-900 mt-2;
+  }
+
+  .feature-description {
+    @apply text-base text-gray-600;
+  }
+}
+
+@layer utilities {
+  .no-print {
+    @apply hidden;
+  }
+
+  .print-invoice {
+    @apply bg-white p-8;
+    font-family: Arial, sans-serif;
+  }
+
+  .print-header {
+    @apply flex justify-between items-start md:items-center mb-6;
+  }
+
+  .print-title {
+    @apply text-2xl font-bold text-blue-600 mb-2;
+  }
+
+  .print-table {
+    @apply w-full border-collapse;
+  }
+
+  .print-table th,
+  .print-table td {
+    @apply border border-gray-300 px-4 py-2 text-left;
+  }
+
+  .print-table th {
+    @apply bg-gray-100;
+  }
+
+  .print-total {
+    @apply text-right font-semibold;
+  }
+
+  .print-footer {
+    @apply text-center mt-8 text-gray-600 italic;
+  }
+}
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+
+  .print-invoice {
+    @apply block;
+  }
+}
+@media (max-width: 640px) {
+  .invoice-details {
+    @apply grid-cols-1;
+  }
+
+  .invoice-header {
+    @apply flex-col items-start;
+  }
+}
+@media (min-width: 641px) {
+  .invoice-details {
+    @apply grid-cols-2;
+  }
+}

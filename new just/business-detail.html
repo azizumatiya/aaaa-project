@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Restaurant - LocalSearch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gallery-image {
+            transition: transform 0.3s ease;
+        }
+        .gallery-image:hover {
+            transform: scale(1.05);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">LocalSearch</a>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="categories.html" class="text-gray-700 hover:text-blue-600">Categories</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600">About</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a>
+                </nav>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-white z-40">
+        <div class="p-4">
+            <button onclick="toggleMobileMenu()" class="mb-4">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <nav class="flex flex-col space-y-4">
+                <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a href="categories.html" class="text-gray-700 hover:text-blue-600">Categories</a>
+                <a href="about.html" class="text-gray-700 hover:text-blue-600">About</a>
+                <a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Business Hero Section -->
+    <section class="bg-white">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Main Image -->
+                <div class="lg:w-2/3">
+                    <img src="https://picsum.photos/seed/grand-restaurant/800/400.jpg" alt="The Grand Restaurant" class="w-full h-96 object-cover rounded-lg">
+                    
+                    <!-- Image Gallery -->
+                    <div class="grid grid-cols-4 gap-2 mt-4">
+                        <img src="https://picsum.photos/seed/food1/150/100.jpg" alt="Food" class="gallery-image w-full h-24 object-cover rounded cursor-pointer">
+                        <img src="https://picsum.photos/seed/food2/150/100.jpg" alt="Food" class="gallery-image w-full h-24 object-cover rounded cursor-pointer">
+                        <img src="https://picsum.photos/seed/food3/150/100.jpg" alt="Food" class="gallery-image w-full h-24 object-cover rounded cursor-pointer">
+                        <img src="https://picsum.photos/seed/food4/150/100.jpg" alt="Food" class="gallery-image w-full h-24 object-cover rounded cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Business Info -->
+                <div class="lg:w-1/3">
+                    <div class="bg-white rounded-lg p-6 shadow-lg">
+                        <h1 class="text-3xl font-bold mb-2">The Grand Restaurant</h1>
+                        <p class="text-gray-600 mb-4">Multi-cuisine Restaurant</p>
+                        
+                        <div class="flex items-center mb-4">
+                            <span class="text-yellow-400 text-xl">★★★★★</span>
+                            <span class="ml-2 text-lg font-semibold">4.8</span>
+                            <span class="ml-2 text-gray-600">(324 reviews)</span>
+                        </div>
+
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-gray-400 w-6"></i>
+                                <span class="ml-3">Andheri West, Mumbai - 400053</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-gray-400 w-6"></i>
+                                <span class="ml-3">022-26789012</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-gray-400 w-6"></i>
+                                <span class="ml-3">Open: 11:00 AM - 11:00 PM</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button class="flex-1 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+                                <i class="fas fa-phone mr-2"></i>Call Now
+                            </button>
+                            <button class="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700">
+                                <i class="fas fa-directions mr-2"></i>Directions
+                            </button>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t">
+                            <h4 class="font-semibold mb-2">Features</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">AC</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Parking</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Home Delivery</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">Card Accepted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs Section -->
+    <section class="bg-white mt-8">
+        <div class="container mx-auto px-4">
+            <div class="border-b">
+                <nav class="flex space-x-8">
+                    <button onclick="showTab('overview')" class="tab-btn py-4 border-b-2 border-blue-600 text-blue-600 font-semibold">Overview</button>
+                    <button onclick="showTab('menu')" class="tab-btn py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-800">Menu</button>
+                    <button onclick="showTab('photos')" class="tab-btn py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-800">Photos</button>
+                    <button onclick="showTab('reviews')" class="tab-btn py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-800">Reviews</button>
+                </nav>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="py-8">
+                <!-- Overview Tab -->
+                <div id="overview" class="tab-content active">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4">About</h3>
+                            <p class="text-gray-600 mb-4">
+                                The Grand Restaurant is a premium multi-cuisine dining destination located in the heart of Andheri West. 
+                                With a capacity of 150 seats, we offer an elegant ambiance perfect for family dinners, business meetings, 
+                                and special occasions.
+                            </p>
+                            <p class="text-gray-600 mb-4">
+                                Our menu features a wide variety of dishes from Indian, Chinese, Continental, and Mughlai cuisines. 
+                                We use only the finest ingredients and our chefs are experts in creating authentic flavors.
+                            </p>
+                            
+                            <h4 class="text-xl font-semibold mb-3">Cuisines</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">North Indian</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Chinese</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Continental</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Mughlai</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4">Timings</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between py-2 border-b">
+                                    <span>Monday - Friday</span>
+                                    <span class="font-semibold">11:00 AM - 11:00 PM</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b">
+                                    <span>Saturday - Sunday</span>
+                                    <span class="font-semibold">11:00 AM - 12:00 AM</span>
+                                </div>
+                            </div>
+
+                            <h4 class="text-xl font-semibold mt-6 mb-3">Payment Methods</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 px-3 py-1 rounded">Cash</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded">Credit Card</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded">Debit Card</span>
+                                <span class="bg-gray-100 px-3 py-1 rounded">UPI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Tab -->
+                <div id="menu" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-6">Menu</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-4">Starters</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between py-2 border-b">
+                                    <div>
+                                        <p class="font-semibold">Paneer Tikka</p>
+                                        <p class="text-sm text-gray-600">Marinated cottage cheese grilled in tandoor</p>
+                                    </div>
+                                    <span class="font-semibold">₹250</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b">
+                                    <div>
+                                        <p class="font-semibold">Chicken 65</p>
+                                        <p class="text-sm text-gray-600">Spicy deep fried chicken</p>
+                                    </div>
+                                    <span class="font-semibold">₹320</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b">
+                                    <div>
+                                        <p class="font-semibold">Spring Rolls</p>
+                                        <p class="text-sm text-gray-600">Crispy vegetable spring rolls</p>
+                                    </div>
+                                    <span class="font-semibold">₹180</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-4">Main Course</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between py-2 border-b">
+                                    <div>
+                                        <p class="font-semibold">Butter Chicken</p>
+                                        <p class="text-sm text-gray-600">Tender chicken in creamy tomato gravy</p>
+                                    </div>
+                                    <span class="font-semibold">₹380</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b">
+                                    <div>
+                                        <p class="font-semibold">Dal Makhani</p>
+                                        <p class="text-sm text-gray-600">Slow cooked black lentils</p>
+                                    </div>
+                                    <span class="font-semibold">ₐ220</span>
+                                </div>
+                                <div class="flex justify-between py-2 border-b">
+                                    <div>
+                                        <p class="font-semibold">Biryani</p>
+                                        <p class="text-sm text-gray-600">Aromatic basmati rice with spices</p>
+                                    </div>
+                                    <span class="font-semibold">₹350</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photos Tab -->
+                <div id="photos" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-6">Photos</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <img src="https://picsum.photos/seed/photo1/300/200.jpg" alt="Restaurant" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                        <img src="https://picsum.photos/seed/photo2/300/200.jpg" alt="Food" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                        <img src="https://picsum.photos/seed/photo3/300/200.jpg" alt="Ambiance" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                        <img src="https://picsum.photos/seed/photo4/300/200.jpg" alt="Dish" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                        <img src="https://picsum.photos/seed/photo5/300/200.jpg" alt="Interior" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                        <img src="https://picsum.photos/seed/photo6/300/200.jpg" alt="Food" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                        <img src="https://picsum.photos/seed/photo7/300/200.jpg" alt="Restaurant" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                        <img src="https://picsum.photos/seed/photo8/300/200.jpg" alt="Dish" class="w-full h-48 object-cover rounded-lg cursor-pointer hover:opacity-90">
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div id="reviews" class="tab-content">
+                    <h3 class="text-2xl font-bold mb-6">Customer Reviews</h3>
+                    
+                    <!-- Review Summary -->
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="flex items-center">
+                                    <span class="text-4xl font-bold">4.8</span>
+                                    <div class="ml-4">
+                                        <div class="text-yellow-400 text-xl">★★★★★</div>
+                                        <p class="text-gray-600">Based on 324 reviews</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                                Write a Review
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Individual Reviews -->
+                    <div class="space-y-6">
+                        <div class="border-b pb-6">
+                            <div class="flex items-start">
+                                <img src="https://picsum.photos/seed/user1/50/50.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-semibold">Rahul Sharma</h4>
+                                        <span class="text-sm text-gray-500">2 days ago</span>
+                                    </div>
+                                    <div class="text-yellow-400 my-1">★★★★★</div>
+                                    <p class="text-gray-600 mt-2">
+                                        Excellent food and service! The ambiance is perfect for family dinners. 
+                                        The butter chicken was amazing and the staff was very attentive.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b pb-6">
+                            <div class="flex items-start">
+                                <img src="https://picsum.photos/seed/user2/50/50.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-semibold">Priya Patel</h4>
+                                        <span class="text-sm text-gray-500">1 week ago</span>
+                                    </div>
+                                    <div class="text-yellow-400 my-1">★★★★☆</div>
+                                    <p class="text-gray-600 mt-2">
+                                        Great place for special occasions. The food quality is top-notch and 
+                                        the presentation is beautiful. Slightly expensive but worth it.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b pb-6">
+                            <div class="flex items-start">
+                                <img src="https://picsum.photos/seed/user3/50/50.jpg" alt="User" class="w-12 h-12 rounded-full mr-4">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-semibold">Amit Kumar</h4>
+                                        <span class="text-sm text-gray-500">2 weeks ago</span>
+                                    </div>
+                                    <div class="text-yellow-400 my-1">★★★★★</div>
+                                    <p class="text-gray-600 mt-2">
+                                        One of the best restaurants in Andheri. The variety in menu is impressive 
+                                        and everything we tried was delicious. Will definitely visit again!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="bg-white mt-8">
+        <div class="container mx-auto px-4 py-8">
+            <h3 class="text-2xl font-bold mb-6">Location</h3>
+            <div class="bg-gray-200 h-96 rounded-lg flex items-center justify-center">
+                <div class="text-center">
+                    <i class="fas fa-map-marked-alt text-6xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600">Map will be displayed here</p>
+                    <p class="text-sm text-gray-500 mt-2">Andheri West, Mumbai - 400053</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">LocalSearch</h4>
+                    <p class="text-gray-400">Your trusted local business directory</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="categories.html" class="text-gray-400 hover:text-white">Categories</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Popular Cities</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Mumbai</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Delhi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Bangalore</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 LocalSearch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('border-blue-600', 'text-blue-600', 'font-semibold');
+                btn.classList.add('border-transparent', 'text-gray-600');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab button
+            event.target.classList.remove('border-transparent', 'text-gray-600');
+            event.target.classList.add('border-blue-600', 'text-blue-600', 'font-semibold');
+        }
+    </script>
+</body>
+</html>

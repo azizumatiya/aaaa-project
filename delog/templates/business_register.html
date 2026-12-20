@@ -1,0 +1,37 @@
+<!-- templates/business_register.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2>Register Your Business</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label>Business Name:</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Category:</label>
+                <input type="text" name="category" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Address:</label>
+                <textarea name="address" class="form-control" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label>Phone:</label>
+                <input type="text" name="phone" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Timings:</label>
+                <input type="text" name="timings" class="form-control" value="Mon-Sun: 9AM-9PM">
+            </div>
+            <div class="mb-3">
+                <label>Description:</label>
+                <textarea name="description" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Register Business</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

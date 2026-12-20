@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Technician Listings - Local Services{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3>My Listings</h3>
+                <a href="{{ url_for('technician_add_listing') }}" class="btn btn-primary">Add New Listing</a>
+            </div>
+            <div class="card-body">
+                {% if listings %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Price</th>
+                                    <th>Category</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for listing in listings %}
+                                <tr>
+                                    <td>{{ listing.title }}</td>
+                                    <td>{{ listing.description[:50] }}...</td>
+                                    <td>${{ "%.2f"|format(listing.price) }}</td>
+                                    <td>{{ listing.category.replace('_', ' ').title() }}</td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <a href="#" class="btn btn-sm btn-outline-danger">Delete</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <h5>No listings yet.</h5>
+                        <p>Get started by adding your first service listing.</p>
+                        <a href="{{ url_for('technician_add_listing') }}" class="btn btn-primary">Add Listing</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

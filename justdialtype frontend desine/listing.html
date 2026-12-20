@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Details - LocalSearch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #ff6b00;
+            --secondary-color: #003366;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background-color: var(--secondary-color) !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+        }
+        
+        .listing-detail-img {
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-btn {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background-color: #e55a00;
+            transform: translateY(-2px);
+        }
+        
+        .rating {
+            color: #ffc107;
+        }
+        
+        .feature-badge {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .review-card {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .map-container {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-geo-alt-fill"></i> LocalSearch</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cities.html">Cities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="search.html">Search Results</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Business Details</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Business Details -->
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm mb-4">
+                    <img id="listingImage" src="" class="card-img-top listing-detail-img" alt="Business Image">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h2 id="listingName" class="mb-1"></h2>
+                                <p id="listingCategory" class="text-muted mb-0"></p>
+                            </div>
+                            <div class="text-end">
+                                <div id="listingRating" class="rating mb-1"></div>
+                                <span id="listingReviews" class="text-muted"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="section-title">About</h5>
+                            <p id="listingDescription"></p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="section-title">Features & Amenities</h5>
+                            <div id="listingFeatures"></div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="section-title">Location</h5>
+                            <p id="listingAddress" class="mb-3"></p>
+                            <div class="map-container">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.1!2d-74.0059!3d40.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQyJzQ2LjEiTiA3NMKwMDAnMjEuNCJX!5e0!3m2!1sen!2sus!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="section-title">Reviews</h5>
+                            <div id="reviewsContainer">
+                                <!-- Reviews will be loaded here -->
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h6>Write a Review</h6>
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="reviewRating" class="form-label">Rating</label>
+                                        <select class="form-select" id="reviewRating">
+                                            <option value="5">5 Stars</option>
+                                            <option value="4">4 Stars</option>
+                                            <option value="3">3 Stars</option>
+                                            <option value="2">2 Stars</option>
+                                            <option value="1">1 Star</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="reviewComment" class="form-label">Your Review</label>
+                                        <textarea class="form-control" id="reviewComment" rows="3"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Contact Information</h5>
+                        
+                        <div class="mb-3">
+                            <p class="mb-1"><i class="bi bi-geo-alt-fill text-primary"></i> <strong>Address:</strong></p>
+                            <p id="listingAddress2" class="text-muted"></p>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <p class="mb-1"><i class="bi bi-telephone-fill text-primary"></i> <strong>Phone:</strong></p>
+                            <p id="listingPhone" class="text-muted"></p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="mb-1"><i class="bi bi-clock-fill text-primary"></i> <strong>Hours:</strong></p>
+                            <p class="text-muted">Mon-Fri: 9:00 AM - 8:00 PM<br>Sat-Sun: 10:00 AM - 6:00 PM</p>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary contact-btn"><i class="bi bi-telephone-fill"></i> Call Now</button>
+                            <button class="btn btn-outline-primary"><i class="bi bi-envelope-fill"></i> Send Message</button>
+                            <button class="btn btn-outline-primary"><i class="bi bi-share-fill"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4">Similar Businesses</h5>
+                        <div id="similarListings">
+                            <!-- Similar listings will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>LocalSearch</h5>
+                    <p>Your trusted local business directory to find services, products, and businesses near you.</p>
+                </div>
+                <div class="col-md-2">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="cities.html">Cities</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h6>Popular Categories</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="category.html?cat=restaurants">Restaurants</a></li>
+                        <li><a href="category.html?cat=hotels">Hotels</a></li>
+                        <li><a href="category.html?cat=hospitals">Hospitals</a></li>
+                        <li><a href="category.html?cat=plumbers">Plumbers</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6>Contact Us</h6>
+                    <p><i class="bi bi-envelope-fill"></i> info@localsearch.com</p>
+                    <p><i class="bi bi-telephone-fill"></i> +1 (555) 123-4567</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-white">
+            <div class="text-center">
+                <p>&copy; 2023 LocalSearch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <p>Don't have an account? <a href="#">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample data
+        const listings = [
+            {
+                id: 1,
+                name: 'The Grand Restaurant',
+                category: 'Restaurants',
+                city: 'New York',
+                address: '123 Main St, New York, NY',
+                phone: '(555) 123-4567',
+                rating: 4.5,
+                reviews: 128,
+                image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Fine dining restaurant serving Italian and French cuisine in an elegant setting. Established in 1985, The Grand Restaurant has been a cornerstone of New York\'s culinary scene for over three decades. Our chefs bring years of international experience to create dishes that celebrate both tradition and innovation.',
+                features: ['Outdoor Seating', 'Private Dining', 'Valet Parking', 'Wine Bar'],
+                reviewsData: [
+                    { user: 'John D.', rating: 5, comment: 'Absolutely fantastic dining experience! The food was exquisite and the service was impeccable.' },
+                    { user: 'Sarah M.', rating: 4, comment: 'Great atmosphere and delicious food. A bit pricey but worth it for special occasions.' },
+                    { user: 'Mike T.', rating: 5, comment: 'Best restaurant in the city! The pasta dishes are to die for.' }
+                ]
+            },
+            {
+                id: 2,
+                name: 'City Plaza Hotel',
+                category: 'Hotels',
+                city: 'Los Angeles',
+                address: '456 Park Ave, Los Angeles, CA',
+                phone: '(555) 987-6543',
+                rating: 4.2,
+                reviews: 95,
+                image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Luxury hotel in the heart of downtown with stunning city views. Located in the bustling financial district, City Plaza Hotel offers easy access to major attractions, shopping centers, and corporate offices.',
+                features: ['Free WiFi', 'Swimming Pool', 'Fitness Center', 'Spa'],
+                reviewsData: [
+                    { user: 'Emily R.', rating: 4, comment: 'Beautiful hotel with amazing views. The room was spacious and clean.' },
+                    { user: 'David L.', rating: 5, comment: 'Exceptional service and comfortable beds. Will definitely stay again.' },
+                    { user: 'Lisa K.', rating: 4, comment: 'Great location and amenities. The rooftop bar is a must-visit.' }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Metro General Hospital',
+                category: 'Hospitals',
+                city: 'Chicago',
+                address: '789 Health Blvd, Chicago, IL',
+                phone: '(555) 456-7890',
+                rating: 4.7,
+                reviews: 210,
+                image: 'https://images.unsplash.com/photo-1519494026892-80bbd2e6b0f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Leading healthcare facility with 24/7 emergency services and specialized care. Metro General Hospital has been serving the Chicago community for over 50 years with state-of-the-art medical technology and compassionate care.',
+                features: ['Emergency Room', 'Cardiology', 'Maternity', 'Surgery'],
+                reviewsData: [
+                    { user: 'Robert J.', rating: 5, comment: 'Top-notch medical care and professional staff. Saved my father\'s life.' },
+                    { user: 'Nancy P.', rating: 5, comment: 'Clean facility and caring nurses. Made a difficult situation much easier.' },
+                    { user: 'Tom H.', rating: 4, comment: 'Good hospital but long wait times in the emergency room.' }
+                ]
+            },
+            {
+                id: 4,
+                name: 'Style Studio Salon',
+                category: 'Salons',
+                city: 'Houston',
+                address: '321 Beauty Lane, Houston, TX',
+                phone: '(555) 234-5678',
+                rating: 4.3,
+                reviews: 87,
+                image: 'https://images.unsplash.com/photo-1521590832167-220acb8fc69a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Full-service salon offering haircuts, styling, coloring, and beauty treatments. Our team of experienced stylists is dedicated to helping you look and feel your best.',
+                features: ['Haircuts', 'Coloring', 'Manicure', 'Facial'],
+                reviewsData: [
+                    { user: 'Jessica B.', rating: 5, comment: 'Love my new haircut! The stylist really listened to what I wanted.' },
+                    { user: 'Amanda S.', rating: 4, comment: 'Great service and friendly staff. The salon is very clean and modern.' },
+                    { user: 'Rachel G.', rating: 4, comment: 'Always a good experience here. They do amazing highlights.' }
+                ]
+            },
+            {
+                id: 5,
+                name: 'Quick Fix Plumbing',
+                category: 'Plumbers',
+                city: 'Phoenix',
+                address: '654 Pipe St, Phoenix, AZ',
+                phone: '(555) 345-6789',
+                rating: 4.6,
+                reviews: 142,
+                image: 'https://images.unsplash.com/photo-1580984969071-a8da5656c2fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Reliable plumbing services for residential and commercial properties. We handle everything from leaky faucets to major pipe repairs with professionalism and efficiency.',
+                features: ['24/7 Service', 'Leak Repair', 'Drain Cleaning', 'Installation'],
+                reviewsData: [
+                    { user: 'Mark W.', rating: 5, comment: 'Fixed my burst pipe in the middle of the night. Lifesavers!' },
+                    { user: 'Jennifer L.', rating: 5, comment: 'Professional, fast, and affordable. Highly recommend their services.' },
+                    { user: 'Steve K.', rating: 4, comment: 'Good work but a bit expensive. Still, quality service.' }
+                ]
+            },
+            {
+                id: 6,
+                name: 'Bright Spark Electricians',
+                category: 'Electricians',
+                city: 'Philadelphia',
+                address: '987 Circuit Rd, Philadelphia, PA',
+                phone: '(555) 567-8901',
+                rating: 4.4,
+                reviews: 103,
+                image: 'https://images.unsplash.com/photo-1621905242508-47bf855badc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                description: 'Professional electrical services including installations, repairs, and inspections. Our licensed electricians ensure your electrical systems are safe and up to code.',
+                features: ['Installation', 'Repair', 'Inspection', 'Emergency'],
+                reviewsData: [
+                    { user: 'Daniel C.', rating: 5, comment: 'Excellent service! Fixed our electrical issues quickly and safely.' },
+                    { user: 'Patricia M.', rating: 4, comment: 'Reliable and professional. They installed our new lighting system perfectly.' },
+                    { user: 'Brian T.', rating: 4, comment: 'Good electricians but had to wait a few days for an appointment.' }
+                ]
+            }
+        ];
+
+        // Load listing details
+        function loadListingDetails() {
+            // Get listing ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const listingId = parseInt(urlParams.get('id'));
+            
+            // Find listing by ID
+            const listing = listings.find(l => l.id === listingId);
+            
+            if (!listing) {
+                document.getElementById('listingName').textContent = 'Business Not Found';
+                return;
+            }
+            
+            // Populate listing details
+            document.getElementById('listingImage').src = listing.image;
+            document.getElementById('listingName').textContent = listing.name;
+            document.getElementById('listingCategory').textContent = listing.category;
+            document.getElementById('listingRating').innerHTML = `${'★'.repeat(Math.floor(listing.rating))}${'☆'.repeat(5 - Math.floor(listing.rating))}`;
+            document.getElementById('listingReviews').textContent = `(${listing.reviews} reviews)`;
+            document.getElementById('listingDescription').textContent = listing.description;
+            document.getElementById('listingAddress').textContent = listing.address;
+            document.getElementById('listingAddress2').textContent = listing.address;
+            document.getElementById('listingPhone').textContent = listing.phone;
+            
+            // Populate features
+            const featuresContainer = document.getElementById('listingFeatures');
+            featuresContainer.innerHTML = '';
+            listing.features.forEach(feature => {
+                featuresContainer.innerHTML += `<span class="feature-badge">${feature}</span>`;
+            });
+            
+            // Populate reviews
+            const reviewsContainer = document.getElementById('reviewsContainer');
+            reviewsContainer.innerHTML = '';
+            listing.reviewsData.forEach(review => {
+                const reviewCard = `
+                    <div class="review-card">
+                        <div class="d-flex justify-content-between">
+                            <h6>${review.user}</h6>
+                            <div class="rating">
+                                ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}
+                            </div>
+                        </div>
+                        <p class="mb-0">${review.comment}</p>
+                    </div>
+                `;
+                reviewsContainer.innerHTML += reviewCard;
+            });
+            
+            // Populate similar listings
+            const similarContainer = document.getElementById('similarListings');
+            similarContainer.innerHTML = '';
+            
+            // Get similar listings (same category, excluding current listing)
+            const similarListings = listings
+                .filter(l => l.category === listing.category && l.id !== listingId)
+                .slice(0, 3);
+            
+            similarListings.forEach(similar => {
+                const similarCard = `
+                    <div class="d-flex mb-3">
+                        <img src="${similar.image}" class="img-fluid me-3" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;" alt="${similar.name}">
+                        <div>
+                            <h6>${similar.name}</h6>
+                            <div class="rating small">
+                                ${'★'.repeat(Math.floor(similar.rating))}${'☆'.repeat(5 - Math.floor(similar.rating))}
+                            </div>
+                            <a href="listing.html?id=${similar.id}" class="btn btn-sm btn-outline-primary mt-1">View</a>
+                        </div>
+                    </div>
+                `;
+                similarContainer.innerHTML += similarCard;
+            });
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadListingDetails();
+        });
+    </script>
+</body>
+</html>

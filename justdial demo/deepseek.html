@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub - Find the Best Services Near You</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f5f5f5; color: #202124; line-height: 1.6;">
+    <!-- Header -->
+    <header style="background-color: white; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); position: sticky; top: 0; z-index: 100;">
+        <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+                <div style="display: flex; align-items: center;">
+                    <h1 style="color: #1a73e8; font-size: 28px; font-weight: 700;">Service<span style="color: #fbbc04;">Hub</span></h1>
+                </div>
+                <div style="flex: 1; max-width: 600px; margin: 0 20px; position: relative;">
+                    <input type="text" placeholder="Search for services, businesses, or products..." style="width: 100%; padding: 12px 20px; border: 1px solid #ddd; border-radius: 24px; font-size: 16px; outline: none; transition: all 0.3s;">
+                    <button style="position: absolute; right: 5px; top: 5px; background: #1a73e8; color: white; border: none; border-radius: 20px; padding: 7px 20px; cursor: pointer; transition: background 0.3s;"><i class="fas fa-search"></i> Search</button>
+                </div>
+                <div>
+                    <a href="#" style="color: #5f6368; text-decoration: none; margin-left: 15px; font-weight: 500;" onclick="showPage('login-page')"><i class="fas fa-user"></i> Login</a>
+                    <a href="#" style="color: #5f6368; text-decoration: none; margin-left: 15px; font-weight: 500;" onclick="showPage('register-page')"><i class="fas fa-user-plus"></i> Register</a>
+                    <a href="#" style="background: #1a73e8; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; margin-left: 15px; font-weight: 500;" onclick="showPage('post-ad-page')"><i class="fas fa-plus"></i> Post Free Ad</a>
+                </div>
+            </div>
+        </div>
+        <nav style="background: #202124; padding: 10px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <ul style="display: flex; list-style: none;">
+                    <li style="margin-right: 25px;"><a href="#" style="color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center;" onclick="showPage('home-page')"><i class="fas fa-home" style="margin-right: 5px;"></i> Home</a></li>
+                    <li style="margin-right: 25px;"><a href="#" style="color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center;" onclick="showPage('categories-page')"><i class="fas fa-list" style="margin-right: 5px;"></i> Categories</a></li>
+                    <li style="margin-right: 25px;"><a href="#" style="color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center;" onclick="showPage('services-page')"><i class="fas fa-star" style="margin-right: 5px;"></i> Featured</a></li>
+                    <li style="margin-right: 25px;"><a href="#" style="color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center;" onclick="showPage('near-me-page')"><i class="fas fa-map-marker-alt" style="margin-right: 5px;"></i> Near Me</a></li>
+                    <li style="margin-right: 25px;"><a href="#" style="color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center;" onclick="showPage('contact-page')"><i class="fas fa-phone-alt" style="margin-right: 5px;"></i> Contact</a></li>
+                    <li style="margin-right: 25px;"><a href="#" style="color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center;" onclick="showPage('about-page')"><i class="fas fa-info-circle" style="margin-right: 5px;"></i> About</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center; color: white; padding: 80px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h2 style="font-size: 42px; margin-bottom: 20px;">Find the Best Services Near You</h2>
+                <p style="font-size: 18px; max-width: 700px; margin: 0 auto 30px;">Discover thousands of trusted service providers for home services, repairs, events, health, and more in your local area.</p>
+                <div style="display: flex; justify-content: center; gap: 15px;">
+                    <a href="#" style="padding: 12px 30px; border-radius: 4px; font-weight: 600; text-decoration: none; transition: all 0.3s; background: #1a73e8; color: white;" onclick="showPage('services-page')">Find Services</a>
+                    <a href="#" style="padding: 12px 30px; border-radius: 4px; font-weight: 600; text-decoration: none; transition: all 0.3s; background: white; color: #202124;" onclick="showPage('post-ad-page')">List Your Business</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section style="padding: 60px 0; background: white;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 32px; color: #202124; margin-bottom: 10px;">Popular Categories</h2>
+                    <p style="color: #5f6368; max-width: 600px; margin: 0 auto;">Browse services by category to find exactly what you need</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-tools"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Home Services</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Plumbers, Electricians, Cleaners</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-utensils"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Restaurants</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Food Delivery, Dining, Cafés</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-user-md"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Health & Fitness</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Doctors, Gyms, Yoga Centers</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-car"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Automotive</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Car Repair, Car Wash, Rentals</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-graduation-cap"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Education</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Tutors, Schools, Courses</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-paint-brush"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Beauty & Spa</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Salons, Spas, Makeup Artists</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-shopping-cart"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Retail</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Stores, Shopping, Products</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('categories-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-ellipsis-h"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">View All</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Explore all categories</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Services -->
+        <section style="padding: 60px 0; background: #f8f9fa;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 32px; color: #202124; margin-bottom: 10px;">Featured Services</h2>
+                    <p style="color: #5f6368; max-width: 600px; margin: 0 auto;">Top-rated service providers in your area</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px;">
+                    <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                        <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">Elite Home Cleaning</h3>
+                            <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Professional home cleaning services with eco-friendly products</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="color: #fbbc04;">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5</span>
+                                </div>
+                                <div style="color: #5f6368; font-size: 14px;">
+                                    <i class="fas fa-map-marker-alt"></i> 2.3 km away
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                        <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">TechFix Solutions</h3>
+                            <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Computer repair, laptop servicing, and IT support</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="color: #fbbc04;">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0</span>
+                                </div>
+                                <div style="color: #5f6368; font-size: 14px;">
+                                    <i class="fas fa-map-marker-alt"></i> 1.7 km away
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                        <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">FitLife Gym</h3>
+                            <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Modern fitness center with personal trainers</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="color: #fbbc04;">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0</span>
+                                </div>
+                                <div style="color: #5f6368; font-size: 14px;">
+                                    <i class="fas fa-map-marker-alt"></i> 3.1 km away
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section style="padding: 60px 0; background: white;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 32px; color: #202124; margin-bottom: 10px;">How It Works</h2>
+                    <p style="color: #5f6368; max-width: 600px; margin: 0 auto;">Find the right service provider in just a few simple steps</p>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+                    <div style="text-align: center; flex: 1; padding: 0 20px;">
+                        <div style="width: 60px; height: 60px; background: #1a73e8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin: 0 auto 20px;">1</div>
+                        <h3 style="margin-bottom: 10px;">Search</h3>
+                        <p style="color: #5f6368;">Search for the service you need by category or keyword</p>
+                    </div>
+                    <div style="text-align: center; flex: 1; padding: 0 20px;">
+                        <div style="width: 60px; height: 60px; background: #1a73e8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin: 0 auto 20px;">2</div>
+                        <h3 style="margin-bottom: 10px;">Compare</h3>
+                        <p style="color: #5f6368;">Compare service providers based on ratings, reviews, and prices</p>
+                    </div>
+                    <div style="text-align: center; flex: 1; padding: 0 20px;">
+                        <div style="width: 60px; height: 60px; background: #1a73e8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin: 0 auto 20px;">3</div>
+                        <h3 style="margin-bottom: 10px;">Contact</h3>
+                        <p style="color: #5f6368;">Contact the service provider directly or request a quote</p>
+                    </div>
+                    <div style="text-align: center; flex: 1; padding: 0 20px;">
+                        <div style="width: 60px; height: 60px; background: #1a73e8; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin: 0 auto 20px;">4</div>
+                        <h3 style="margin-bottom: 10px;">Hire</h3>
+                        <p style="color: #5f6368;">Hire the best service provider for your needs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section style="padding: 60px 0; background: #f8f9fa;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 32px; color: #202124; margin-bottom: 10px;">What Our Users Say</h2>
+                    <p style="color: #5f6368; max-width: 600px; margin: 0 auto;">Real experiences from people who found great services through us</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: white; border-radius: 8px; padding: 25px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);">
+                        <div style="font-style: italic; margin-bottom: 20px; color: #5f6368;">"I found an excellent plumber within minutes of searching. The platform made it so easy to compare prices and read reviews before making a decision."</div>
+                        <div style="display: flex; align-items: center;">
+                            <div style="width: 50px; height: 50px; border-radius: 50%; background: #ddd; margin-right: 15px;"></div>
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Sarah Johnson</h4>
+                                <p style="color: #5f6368; font-size: 14px;">Homeowner</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: white; border-radius: 8px; padding: 25px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);">
+                        <div style="font-style: italic; margin-bottom: 20px; color: #5f6368;">"As a small business owner, listing my services on this platform has significantly increased my customer base. The interface is user-friendly and effective."</div>
+                        <div style="display: flex; align-items: center;">
+                            <div style="width: 50px; height: 50px; border-radius: 50%; background: #ddd; margin-right: 15px;"></div>
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Michael Chen</h4>
+                                <p style="color: #5f6368; font-size: 14px;">Electrician</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="background: white; border-radius: 8px; padding: 25px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);">
+                        <div style="font-style: italic; margin-bottom: 20px; color: #5f6368;">"I needed a last-minute caterer for a small event, and this service helped me find the perfect match. The rating system is accurate and reliable."</div>
+                        <div style="display: flex; align-items: center;">
+                            <div style="width: 50px; height: 50px; border-radius: 50%; background: #ddd; margin-right: 15px;"></div>
+                            <div>
+                                <h4 style="margin-bottom: 5px;">Priya Sharma</h4>
+                                <p style="color: #5f6368; font-size: 14px;">Event Planner</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Categories Page -->
+    <div id="categories-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">All Categories</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;">Categories</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-tools"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Home Services</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Plumbers, Electricians, Cleaners</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-utensils"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Restaurants</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Food Delivery, Dining, Cafés</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-user-md"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Health & Fitness</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Doctors, Gyms, Yoga Centers</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-car"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Automotive</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Car Repair, Car Wash, Rentals</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-graduation-cap"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Education</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Tutors, Schools, Courses</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-paint-brush"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Beauty & Spa</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Salons, Spas, Makeup Artists</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-shopping-cart"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Retail</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Stores, Shopping, Products</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-home"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Real Estate</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Agents, Properties, Rentals</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-plane"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Travel</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Hotels, Tours, Travel Agents</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-camera"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Photography</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Photographers, Studios, Events</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-music"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Entertainment</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Events, Artists, Performers</p>
+                    </a>
+                    <a href="#" style="background: #f8f9fa; border-radius: 8px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit;" onclick="showPage('category-detail-page')">
+                        <div style="font-size: 30px; color: #1a73e8; margin-bottom: 15px;"><i class="fas fa-paw"></i></div>
+                        <h3 style="font-size: 18px; margin-bottom: 5px;">Pets</h3>
+                        <p style="color: #5f6368; font-size: 14px;">Veterinarians, Grooming, Pet Care</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Listing Page -->
+    <div id="services-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">All Services</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;">Services</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="display: flex; margin: 40px 0;">
+                    <div style="width: 250px; margin-right: 30px; flex-shrink: 0;">
+                        <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                            <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">Filter by Category</h3>
+                            <div>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> Home Services</label>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> Restaurants</label>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> Health & Fitness</label>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> Automotive</label>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> Education</label>
+                            </div>
+                        </div>
+                        <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                            <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">Filter by Rating</h3>
+                            <div>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> 4+ Stars</label>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> 3+ Stars</label>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> 2+ Stars</label>
+                                <label style="display: block; margin-bottom: 10px; cursor: pointer;"><input type="checkbox" style="margin-right: 8px;"> Any Rating</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+                            <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                                <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                                <div style="padding: 20px;">
+                                    <h3 style="font-size: 18px; margin-bottom: 10px;">Elite Home Cleaning</h3>
+                                    <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Professional home cleaning services with eco-friendly products</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="color: #fbbc04;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                            <span>4.5</span>
+                                        </div>
+                                        <div style="color: #5f6368; font-size: 14px;">
+                                            <i class="fas fa-map-marker-alt"></i> 2.3 km away
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                                <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                                <div style="padding: 20px;">
+                                    <h3 style="font-size: 18px; margin-bottom: 10px;">TechFix Solutions</h3>
+                                    <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Computer repair, laptop servicing, and IT support</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="color: #fbbc04;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <span>4.0</span>
+                                        </div>
+                                        <div style="color: #5f6368; font-size: 14px;">
+                                            <i class="fas fa-map-marker-alt"></i> 1.7 km away
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                                <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                                <div style="padding: 20px;">
+                                    <h3 style="font-size: 18px; margin-bottom: 10px;">FitLife Gym</h3>
+                                    <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Modern fitness center with personal trainers</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="color: #fbbc04;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <span>5.0</span>
+                                        </div>
+                                        <div style="color: #5f6368; font-size: 14px;">
+                                            <i class="fas fa-map-marker-alt"></i> 3.1 km away
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                                <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                                <div style="padding: 20px;">
+                                    <h3 style="font-size: 18px; margin-bottom: 10px;">Green Thumb Landscaping</h3>
+                                    <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Professional landscaping and garden maintenance</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="color: #fbbc04;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <span>4.0</span>
+                                        </div>
+                                        <div style="color: #5f6368; font-size: 14px;">
+                                            <i class="fas fa-map-marker-alt"></i> 4.2 km away
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                                <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1581578021470-9c8c6b1d67c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                                <div style="padding: 20px;">
+                                    <h3 style="font-size: 18px; margin-bottom: 10px;">QuickFix Plumbing</h3>
+                                    <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Emergency plumbing services and repairs</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="color: #fbbc04;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                            <i class="far fa-star"></i>
+                                            <span>3.5</span>
+                                        </div>
+                                        <div style="color: #5f6368; font-size: 14px;">
+                                            <i class="fas fa-map-marker-alt"></i> 1.2 km away
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s; text-decoration: none; color: inherit;" onclick="showPage('service-detail-page')">
+                                <div style="height: 180px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                                <div style="padding: 20px;">
+                                    <h3 style="font-size: 18px; margin-bottom: 10px;">Sparkle Cleaners</h3>
+                                    <p style="color: #5f6368; font-size: 14px; margin-bottom: 15px;">Professional office and commercial cleaning</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="color: #fbbc04;">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <span>5.0</span>
+                                        </div>
+                                        <div style="color: #5f6368; font-size: 14px;">
+                                            <i class="fas fa-map-marker-alt"></i> 2.8 km away
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div style="display: flex; justify-content: center; margin-top: 40px;">
+                            <a href="#" style="display: inline-block; padding: 8px 16px; margin: 0 4px; border-radius: 4px; background: white; color: #202124; text-decoration: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">1</a>
+                            <a href="#" style="display: inline-block; padding: 8px 16px; margin: 0 4px; border-radius: 4px; background: #1a73e8; color: white; text-decoration: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">2</a>
+                            <a href="#" style="display: inline-block; padding: 8px 16px; margin: 0 4px; border-radius: 4px; background: white; color: #202124; text-decoration: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">3</a>
+                            <a href="#" style="display: inline-block; padding: 8px 16px; margin: 0 4px; border-radius: 4px; background: white; color: #202124; text-decoration: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">Next</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Detail Page -->
+    <div id="service-detail-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">Elite Home Cleaning</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('categories-page')">Categories</a></li>
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('services-page')">Services</a></li>
+                    <li style="margin: 0 5px;">Elite Home Cleaning</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="display: flex; gap: 30px;">
+                    <div style="flex: 1;">
+                        <div style="height: 400px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'); border-radius: 8px; margin-bottom: 15px;"></div>
+                        <div style="display: flex; gap: 10px;">
+                            <div style="width: 80px; height: 80px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'); border-radius: 4px; cursor: pointer;"></div>
+                            <div style="width: 80px; height: 80px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1581578021470-9c8c6b1d67c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'); border-radius: 4px; cursor: pointer;"></div>
+                            <div style="width: 80px; height: 80px; background-size: cover; background-position: center; background-image: url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'); border-radius: 4px; cursor: pointer;"></div>
+                        </div>
+                        <div style="background: white; border-radius: 8px; padding: 25px; margin-top: 30px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h2 style="margin-bottom: 15px;">About This Service</h2>
+                            <p style="color: #5f6368; margin-bottom: 20px;">Elite Home Cleaning provides professional residential cleaning services using eco-friendly products and advanced cleaning techniques. Our team of trained professionals ensures your home is spotless and sanitized.</p>
+                            <h3 style="margin-bottom: 10px;">Services Offered</h3>
+                            <ul style="color: #5f6368; margin-bottom: 20px; padding-left: 20px;">
+                                <li>Regular home cleaning</li>
+                                <li>Deep cleaning services</li>
+                                <li>Move-in/move-out cleaning</li>
+                                <li>Carpet and upholstery cleaning</li>
+                                <li>Window cleaning</li>
+                                <li>Post-construction cleaning</li>
+                            </ul>
+                            <h3 style="margin-bottom: 10px;">Why Choose Us</h3>
+                            <ul style="color: #5f6368; margin-bottom: 20px; padding-left: 20px;">
+                                <li>Eco-friendly cleaning products</li>
+                                <li>Fully insured and bonded</li>
+                                <li>Background-checked staff</li>
+                                <li>100% satisfaction guarantee</li>
+                                <li>Flexible scheduling</li>
+                            </ul>
+                        </div>
+                        <div style="background: white; border-radius: 8px; padding: 25px; margin-top: 30px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h2 style="margin-bottom: 15px;">Customer Reviews</h2>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <h4 style="margin: 0;">Sarah Johnson</h4>
+                                    <div style="color: #fbbc04;">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p style="color: #5f6368; margin: 0;">"Elite Home Cleaning did an amazing job on my apartment. They were thorough, professional, and used eco-friendly products. Highly recommended!"</p>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <h4 style="margin: 0;">Michael Chen</h4>
+                                    <div style="color: #fbbc04;">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                                <p style="color: #5f6368; margin: 0;">"Great service! The team was punctual and did a fantastic job cleaning my house. Will definitely use them again."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="width: 300px; flex-shrink: 0;">
+                        <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">Contact Information</h3>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><i class="fas fa-phone" style="margin-right: 10px;"></i> (555) 123-4567</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@elitehomecleaning.com</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Main Street, City, State 12345</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><i class="fas fa-globe" style="margin-right: 10px;"></i> www.elitehomecleaning.com</p>
+                            <a href="#" style="display: block; text-align: center; background: #34a853; color: white; padding: 12px; border-radius: 4px; text-decoration: none; font-weight: 600; margin-top: 15px;">Contact Now</a>
+                        </div>
+                        <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">Business Hours</h3>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><strong>Saturday:</strong> 9:00 AM - 4:00 PM</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><strong>Sunday:</strong> Closed</p>
+                        </div>
+                        <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">Service Area</h3>
+                            <p style="color: #5f6368; margin-bottom: 10px;">Serving the greater metropolitan area including:</p>
+                            <ul style="color: #5f6368; padding-left: 20px;">
+                                <li>Downtown</li>
+                                <li>Northside</li>
+                                <li>Southside</li>
+                                <li>East End</li>
+                                <li>West Hills</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">Login to Your Account</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;">Login</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                        <input type="email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Password</label>
+                        <input type="password" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;"><input type="checkbox" style="margin-right: 8px;"> Remember me</label>
+                    </div>
+                    <button style="display: block; width: 100%; padding: 12px 24px; background: #1a73e8; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background 0.3s;">Login</button>
+                    <p style="text-align: center; margin-top: 20px;">Don't have an account? <a href="#" style="color: #1a73e8; text-decoration: none;" onclick="showPage('register-page')">Register here</a></p>
+                    <p style="text-align: center; margin-top: 10px;"><a href="#" style="color: #1a73e8; text-decoration: none;">Forgot your password?</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">Create an Account</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;">Register</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                        <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                        <input type="email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Password</label>
+                        <input type="password" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Confirm Password</label>
+                        <input type="password" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Account Type</label>
+                        <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                            <option value="customer">Customer</option>
+                            <option value="business">Business Owner</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;"><input type="checkbox" style="margin-right: 8px;"> I agree to the <a href="#" style="color: #1a73e8; text-decoration: none;">Terms of Service</a> and <a href="#" style="color: #1a73e8; text-decoration: none;">Privacy Policy</a></label>
+                    </div>
+                    <button style="display: block; width: 100%; padding: 12px 24px; background: #1a73e8; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background 0.3s;">Create Account</button>
+                    <p style="text-align: center; margin-top: 20px;">Already have an account? <a href="#" style="color: #1a73e8; text-decoration: none;" onclick="showPage('login-page')">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Ad Page -->
+    <div id="post-ad-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">Post Your Service</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;">Post Ad</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Service Title</label>
+                        <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;" placeholder="e.g., Professional Home Cleaning Services">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Category</label>
+                        <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                            <option value="">Select a category</option>
+                            <option value="home-services">Home Services</option>
+                            <option value="restaurants">Restaurants</option>
+                            <option value="health-fitness">Health & Fitness</option>
+                            <option value="automotive">Automotive</option>
+                            <option value="education">Education</option>
+                            <option value="beauty-spa">Beauty & Spa</option>
+                            <option value="retail">Retail</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Description</label>
+                        <textarea style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; min-height: 150px;" placeholder="Describe your service in detail"></textarea>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Contact Information</label>
+                        <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; margin-bottom: 10px;" placeholder="Phone Number">
+                        <input type="email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; margin-bottom: 10px;" placeholder="Email Address">
+                        <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;" placeholder="Address">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Service Area</label>
+                        <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;" placeholder="e.g., Downtown, Northside, Entire City">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Upload Images</label>
+                        <input type="file" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                    </div>
+                    <button style="display: block; width: 100%; padding: 12px 24px; background: #1a73e8; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background 0.3s;">Submit Service</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">About ServiceHub</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;">About</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="background: white; border-radius: 8px; padding: 30px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                    <h2 style="margin-bottom: 20px;">Our Mission</h2>
+                    <p style="color: #5f6368; margin-bottom: 20px;">ServiceHub is dedicated to connecting people with the best local service providers. Our mission is to make it easy for customers to find reliable services and for businesses to reach new customers.</p>
+                    
+                    <h2 style="margin-bottom: 20px;">Our Story</h2>
+                    <p style="color: #5f6368; margin-bottom: 20px;">Founded in 2020, ServiceHub started as a small directory for home services in our local community. Today, we've grown to become one of the leading service platforms, connecting thousands of customers with trusted service providers across multiple categories.</p>
+                    
+                    <h2 style="margin-bottom: 20px;">What We Offer</h2>
+                    <ul style="color: #5f6368; margin-bottom: 20px; padding-left: 20px;">
+                        <li>Comprehensive directory of local service providers</li>
+                        <li>Verified reviews and ratings from real customers</li>
+                        <li>Easy-to-use search and filtering options</li>
+                        <li>Secure platform for both customers and businesses</li>
+                        <li>Dedicated customer support</li>
+                    </ul>
+                    
+                    <h2 style="margin-bottom: 20px;">Our Team</h2>
+                    <p style="color: #5f6368; margin-bottom: 20px;">Our team is composed of passionate individuals dedicated to improving how people find and connect with local services. We're constantly working to enhance our platform and provide the best experience for our users.</p>
+                    
+                    <h2 style="margin-bottom: 20px;">Contact Us</h2>
+                    <p style="color: #5f6368; margin-bottom: 10px;"><strong>Email:</strong> info@servicehub.com</p>
+                    <p style="color: #5f6368; margin-bottom: 10px;"><strong>Phone:</strong> (555) 123-4567</p>
+                    <p style="color: #5f6368; margin-bottom: 10px;"><strong>Address:</strong> 123 Business Ave, Suite 100, City, State 12345</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page">
+        <div style="background: #1a73e8; color: white; padding: 40px 0; text-align: center;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <h1 style="font-size: 36px; margin-bottom: 10px;">Contact Us</h1>
+                <ul style="display: flex; justify-content: center; list-style: none;">
+                    <li style="margin: 0 5px;"><a href="#" style="color: white; text-decoration: none;" onclick="showPage('home-page')">Home</a></li>
+                    <li style="margin: 0 5px;">Contact</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="min-height: calc(100vh - 400px); padding: 40px 0;">
+            <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+                <div style="display: flex; gap: 30px;">
+                    <div style="flex: 1;">
+                        <div style="background: white; border-radius: 8px; padding: 30px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h2 style="margin-bottom: 20px;">Get In Touch</h2>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Your Name</label>
+                                <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Your Email</label>
+                                <input type="email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Subject</label>
+                                <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Message</label>
+                                <textarea style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; min-height: 150px;"></textarea>
+                            </div>
+                            <button style="display: block; width: 100%; padding: 12px 24px; background: #1a73e8; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background 0.3s;">Send Message</button>
+                        </div>
+                    </div>
+                    <div style="width: 300px; flex-shrink: 0;">
+                        <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">Contact Information</h3>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><i class="fas fa-phone" style="margin-right: 10px;"></i> (555) 123-4567</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@servicehub.com</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Business Ave, Suite 100<br>City, State 12345</p>
+                        </div>
+                        <div style="background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <h3 style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">Business Hours</h3>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><strong>Saturday:</strong> 10:00 AM - 4:00 PM</p>
+                            <p style="color: #5f6368; margin-bottom: 10px;"><strong>Sunday:</strong> Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #202124; color: white; padding: 60px 0 20px;">
+        <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">ServiceHub</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">About Us</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Careers</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Press</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Blog</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">For Customers</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Search Services</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Book Services</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Post Requirements</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Customer Support</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">For Businesses</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Add Your Business</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Business Login</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Advertise With Us</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Business Resources</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 20px; position: relative; padding-bottom: 10px;">Connect With Us</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;"><i class="fab fa-facebook" style="margin-right: 10px;"></i> Facebook</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;"><i class="fab fa-twitter" style="margin-right: 10px;"></i> Twitter</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;"><i class="fab fa-instagram" style="margin-right: 10px;"></i> Instagram</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;"><i class="fab fa-linkedin" style="margin-right: 10px;"></i> LinkedIn</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: #b0b3b8; text-decoration: none; transition: color 0.3s;"><i class="fab fa-youtube" style="margin-right: 10px;"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 20px; border-top: 1px solid #3a3b3c; color: #b0b3b8; font-size: 14px;">
+                <p>&copy; 2023 ServiceHub. All rights reserved. | <a href="#" style="color: #b0b3b8; text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: #b0b3b8; text-decoration: none;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation function
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            return false;
+        }
+
+        // Add hover effects for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const interactiveElements = document.querySelectorAll('a, button, .category-card, .service-card');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    if (this.classList.contains('category-card') || this.classList.contains('service-card')) {
+                        this.style.transform = 'translateY(-5px)';
+                        this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+                    }
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    if (this.classList.contains('category-card') || this.classList.contains('service-card')) {
+                        this.style.transform = 'translateY(0)';
+                        this.style.boxShadow = '0 3px 10px rgba(0, 0, 0, 0.1)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

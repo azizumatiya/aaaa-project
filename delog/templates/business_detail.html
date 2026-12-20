@@ -1,0 +1,43 @@
+<!-- templates/business_detail.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ business.name }}</h1>
+        <p><strong>Category:</strong> {{ business.category }}</p>
+        <p><strong>Address:</strong> {{ business.address }}</p>
+        <p><strong>Phone:</strong> {{ business.phone }}</p>
+        <p><strong>Timings:</strong> {{ business.timings }}</p>
+        <p><strong>Description:</strong> {{ business.description }}</p>
+        <p><strong>Rating:</strong> {{ "%.1f"|format(business.rating) }}/5</p>
+
+        <h3>Reviews</h3>
+        {% for review in reviews %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <p>Rating: {{ review.rating }}/5</p>
+                <p>{{ review.comment }}</p>
+            </div>
+        </div>
+        {% endfor %}
+
+        <h4>Add Review</h4>
+        <form method="POST" action="{{ url_for('add_review', business_id=business.id) }}">
+            <div class="mb-3">
+                <label>Rating (1-5):</label>
+                <input type="number" name="rating" min="1" max="5" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Comment:</label>
+                <textarea name="comment" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <a href="tel:{{ business.phone }}" class="btn btn-success btn-lg w-100 mb-2">Call</a>
+        <a href="{{ url_for('home') }}" class="btn btn-secondary btn-lg w-100">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

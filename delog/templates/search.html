@@ -1,0 +1,35 @@
+<!-- templates/search.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <form method="GET">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" name="q" placeholder="Search businesses..." value="{{ query }}">
+                <select class="form-select" name="category" style="max-width: 200px;">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                    <option value="{{ category }}" {% if category == category %}selected{% endif %}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+                <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    {% for business in businesses %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ business.name }}</h5>
+                <p class="card-text">{{ business.category }}<br>{{ business.address[:50] }}...</p>
+                <a href="{{ url_for('business_detail', id=business.id) }}" class="btn btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

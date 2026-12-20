@@ -1,0 +1,1 @@
+<nav class="nav"><a class="logo" href="/">Servora</a><div class="navlinks"><a href="/">Services</a><% if(user){ %><a href="/<%= user.role %>">Dashboard</a><form method="post" action="/logout"><button class="btn alt">Logout</button></form><% }else{ %><a href="/login">Login</a><a class="btn" href="/signup">Get Started</a><% } %></div></nav>

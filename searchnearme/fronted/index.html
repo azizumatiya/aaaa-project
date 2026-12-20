@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DirectoryPro — Professional Backend Edition</title>
+<style>
+  /* --- CSS Variables for Theming & Consistency --- */
+  :root{
+    --bg:#f6f9ff; --card:#fff; --primary:#1766ff; --primary-dark:#1449d3; --muted:#6b7280;
+    --success:#22c55e; --danger:#ef4444; --warning:#f59e0b; --border:#e9f0ff;
+    --shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+  
+  /* --- Global Styles & Resets --- */
+  *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, margin:0; padding:0;}
+  body{margin:0;background:var(--bg);color:#072040; line-height:1.6;}
+  a{color:var(--primary); text-decoration:none;}
+  .container{max-width:1100px;margin:0 auto;padding:16px}
+  
+  /* --- Header & Navigation --- */
+  header{background:var(--card);position:sticky;top:0;z-index:50;box-shadow:var(--shadow); border-bottom:1px solid var(--border);}
+  .hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+  .logo{font-weight:800;color:var(--primary);font-size:22px; display: flex; align-items: center; gap: 8px;}
+  .nav{display:flex;gap:8px;align-items:center}
+  .nav button{background:transparent;border:1px solid transparent;padding:8px 12px;border-radius:8px;cursor:pointer; font-weight: 500; transition: all 0.2s ease-in-out;}
+  .nav button:hover{background:var(--bg); color: var(--primary-dark);}
+  .nav button.active{background:var(--primary); color: white;}
+
+  /* --- Hero Section & Search --- */
+  .hero{padding:24px 0;text-align:center}
+  .search-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center; align-items: flex-end;}
+  .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow); transition: transform 0.2s ease-in-out;}
+  .card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-lg);}
+  input,select,textarea{padding:10px;border-radius:8px;border:1px solid var(--border); width: 100%; font-family: inherit; transition: border-color 0.2s ease-in-out;}
+  input:focus,select:focus,textarea:focus{outline:none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(23, 102, 255, 0.1);}
+  button.btn{background:var(--primary);color:white;border:none;padding:10px 18px;border-radius:8px;cursor:pointer; font-weight: 600; transition: background-color 0.2s ease-in-out;}
+  button.btn:hover{background:var(--primary-dark);}
+  button.ghost{background:transparent;border:1px solid var(--border);padding:8px 12px;border-radius:8px; cursor: pointer; transition: all 0.2s ease-in-out;}
+  button.ghost:hover{background:var(--bg); color: var(--primary-dark);}
+  
+  /* --- Chips & Tags --- */
+  .chips{display:flex;gap:8px;overflow:auto;padding:16px 0; scrollbar-width: thin; scrollbar-color: var(--primary) var(--bg);}
+  .chips::-webkit-scrollbar{height: 8px;}
+  .chips::-webkit-scrollbar-track{background: var(--bg); border-radius: 4px;}
+  .chips::-webkit-scrollbar-thumb{background: var(--primary); border-radius: 4px;}
+  .chip{background:var(--card);padding:10px 16px;border-radius:999px;border:1px solid var(--border);cursor:pointer;font-weight:600;color:var(--primary); white-space: nowrap; transition: all 0.2s ease-in-out;}
+  .chip:hover{background:var(--primary); color: white; transform: scale(1.05);}
+  .tag{background:#f3f6ff;padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted); white-space: nowrap;}
+
+  /* --- Layout & Grid --- */
+  .layout{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:20px}
+  @media(max-width:980px){ .layout{grid-template-columns:1fr} }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+
+  /* --- Place Cards --- */
+  .place{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
+  .place:hover{transform: translateY(-8px); box-shadow: var(--shadow-lg);}
+  .thumb{height:160px;background:var(--bg); position: relative; overflow: hidden;}
+  .thumb img{width:100%;height:100%;object-fit:cover; transition: transform 0.3s ease-in-out;}
+  .place:hover .thumb img{ transform: scale(1.1);}
+  .pbody{padding:16px;display:flex;flex-direction:column;gap:10px; flex-grow: 1;}
+  .title{font-weight:700; font-size: 1.1rem;}
+  .meta{display:flex;justify-content:space-between;align-items:center; margin-top: auto;}
+  .badge{background:var(--primary);color:var(--card);padding:6px 10px;border-radius:8px;font-weight:600; font-size: 0.8rem;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap; margin-top: 8px;}
+  
+  /* --- Right Column (Map & Quick List) --- */
+  .right-col{display:flex;flex-direction:column;gap:16px; position: sticky; top: 120px; height: fit-content;}
+  #map{height:320px;border-radius:12px;overflow:hidden; background: var(--bg);}
+  .list{padding:16px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);}
+  .list .row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--border); cursor: pointer; transition: background-color 0.2s ease-in-out;}
+  .list .row:hover{ background-color: var(--bg);}
+  .list .row:last-child{ border-bottom: none;}
+
+  /* --- Detail Page --- */
+  .detail{background:var(--card);padding:24px;border-radius:12px;box-shadow:var(--shadow-lg);}
+  .detail h2{ margin-bottom: 8px; color: var(--primary-dark);}
+  .detail img{ border-radius: 8px; box-shadow: var(--shadow);}
+
+  /* --- Admin Panel --- */
+  .admin-form-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end;}
+  .admin-form-grid textarea{ grid-column: 1 / -1; }
+
+  /* --- Footer --- */
+  footer{padding:20px;text-align:center;color:var(--muted);margin-top:32px; border-top: 1px solid var(--border);}
+
+  /* --- Utility Classes --- */
+  .muted{color:var(--muted);font-size:14px}
+  .text-center{ text-align: center; }
+  .flex-center{ display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .favorite-btn{ background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.2rem; transition: color 0.2s ease-in-out; padding: 4px;}
+  .favorite-btn.is-favorite{ color: var(--danger); }
+  .favorite-btn:hover{ color: var(--danger); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container hdr">
+    <div class="logo">
+      <i class="fas fa-map-marked-alt"></i>
+      DirectoryPro
+    </div>
+    <div class="nav">
+      <button onclick="route('#home')" class="ghost" id="homeBtn">Home</button>
+      <button onclick="route('#admin')" class="ghost" id="adminBtn">Admin</button>
+      <button onclick="route('#favorites')" class="ghost" id="favBtn">Favorites</button>
+      <button id="loginBtn" onclick="toggleLogin()" class="ghost">Login</button>
+      <button id="mapToggle" onclick="toggleMap()" class="ghost">Show Map</button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="container"></main>
+
+<footer>© 2025 DirectoryPro — Professional Backend Edition</footer>
+
+<script>
+/* ===========================
+   BACKEND-CONNECTED Directory
+   - Home / Admin / Details / Favorites (hash routing)
+   - Fetches data from Flask API
+   - Map lazy-load (Leaflet) on demand
+   - User Login & Favorites System (simulated)
+   - Polished UI/UX with animations
+   =========================== */
+
+(() => {
+  // --- CONFIGURATION ---
+  const API_BASE_URL = 'http://127.0.0.1:5000/api'; // તમારા Flask બેકએન્ડનો એડ્રેસ
+  const ADMIN_PASSWORD = 'admin123';
+
+  // --- DATA & GROUPS ---
+  const GROUPS = {
+    "Services":["Electrician","Plumber","Carpenter","AC Repair","Mechanic","Cleaning","Salon","Beautician","Packers & Movers","Home Tutor"],
+    "Food":["Restaurant","Cafe","Fast Food","Bakery","Catering"],
+    "Healthcare":["Hospital","Clinic","Doctor","Pharmacy","Diagnostic Lab"],
+    "Education":["School","College","Coaching Class","English Speaking","Computer Class"],
+    "Shops":["Grocery Shop","Medical Store","Mobile Shop","Clothing Store","Electronics Shop"],
+    "Travel":["Taxi","Cab","Hotel","Bike Rental","Travel Agency"],
+    "Events":["Photographer","Event Planner","DJ","Sound System","Decoration Service"],
+    "Living":["Hostel","PG","Paying Guest","Rent House","Real Estate Agent"]
+  };
+
+  // --- DOM ELEMENTS ---
+  const app = document.getElementById('app');
+  const loginBtn = document.getElementById('loginBtn');
+  const mapToggleBtn = document.getElementById('mapToggle');
+  const homeBtn = document.getElementById('homeBtn');
+  const adminBtn = document.getElementById('adminBtn');
+  const favBtn = document.getElementById('favBtn');
+
+  // --- MAP STATE (Lazy Load) ---
+  let leafletLoaded = false;
+  let mapInitialized = false;
+  let mapInstance = null;
+  let markerLayer = null;
+
+  // --- APPLICATION STATE ---
+  let userCoords = null; // For geolocation distance sorting
+  let allListings = []; // Cache all listings from backend
+
+  // --- UTILITY FUNCTIONS ---
+  function uid(){ return 'i'+Date.now()+Math.floor(Math.random()*999) }
+  function currentUser(){ return JSON.parse(localStorage.getItem('dir_user')||'null') }
+  function setUser(u){ localStorage.setItem('dir_user', JSON.stringify(u)); updateLoginBtn(); updateNavButtons(); }
+  function escape(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])) }
+  function updateActiveNavButton(hash) {
+    document.querySelectorAll('.nav button').forEach(btn => btn.classList.remove('active'));
+    if (hash === '#home') homeBtn.classList.add('active');
+    else if (hash === '#admin') adminBtn.classList.add('active');
+    else if (hash === '#favorites') favBtn.classList.add('active');
+  }
+
+  // --- API HELPER FUNCTIONS ---
+  async function apiFetch(endpoint, options = {}) {
+    const url = `${API_BASE_URL}${endpoint}`;
+    const defaultOptions = {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    };
+    const config = { ...defaultOptions, ...options };
+
+    try {
+      const response = await fetch(url, config);
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+      }
+      return await response.json();
+    } catch (error) {
+      console.error("API Fetch Error:", error);
+      alert(`Failed to fetch data: ${error.message}`);
+      // નેટવર્ક ભૂલ હોય તો ખાલી એરે રિટર્ન કરો
+      if (endpoint === '/listings') return [];
+      if (endpoint.startsWith('/listings/')) return null;
+      throw error;
+    }
+  }
+  
+  async function loadListingsFromAPI() {
+    try {
+      allListings = await apiFetch('/listings');
+      console.log("Listings loaded from API:", allListings);
+    } catch (error) {
+      allListings = []; // ભૂલ હોય તો ખાલી કરો
+    }
+  }
+
+  // --- SEED DATABASE (No longer needed here, done in backend) ---
+  // function seed() { /* Removed */ }
+
+  // --- ROUTING ---
+  function route(h){
+    location.hash = h;
+    renderRoute();
+  }
+
+  function renderRoute(){
+    const hash = (location.hash || '#home').slice(1).split('?')[0];
+    updateActiveNavButton('#' + hash);
+    if(hash === 'admin') renderAdmin();
+    else if(hash === 'details') renderDetails();
+    else if(hash === 'favorites') renderFavorites();
+    else renderHome();
+  }
+
+  // --- HOME PAGE ---
+  function buildHome(){
+    return `
+      <section class="hero">
+        <div>
+          <h1 style="margin:6px 0; font-size: 2.2rem;">Find Everything You Need</h1>
+          <div class="muted">Search by group, category, address, or name. Powered by a professional backend.</div>
+        </div>
+        <div class="flex-center" style="margin-top: 16px;">
+          <button class="btn" onclick="route('#admin')">Add Your Business</button>
+          <button class="ghost" id="locBtn" onclick="detectLocation()"><i class="fas fa-location-arrow"></i> Use My Location</button>
+        </div>
+
+        <div class="search-row" style="margin-top:20px">
+          <div class="card">
+            <label class="muted">Group</label>
+            <select id="groupFilter"><option value="">All Groups</option>${Object.keys(GROUPS).map(g=>`<option>${g}</option>`).join('')}</select>
+          </div>
+          <div class="card">
+            <label class="muted">Category</label>
+            <select id="catFilter"><option value="">All Categories</option></select>
+          </div>
+          <div class="card">
+            <label class="muted">Address / Area</label>
+            <input id="addrFilter" placeholder="e.g., MG Road" />
+          </div>
+          <div class="card" style="flex:1;min-width:200px">
+            <label class="muted">Search (name/phone)</label>
+            <input id="textFilter" placeholder="e.g., electrician, cafe, 98765..." />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <button class="btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+            <button class="ghost" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <div class="layout" style="margin-top:20px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:8px 0">Results</h3>
+            <div class="muted" id="info"></div>
+          </div>
+          <div id="grid" class="grid"></div>
+        </div>
+
+        <div class="right-col">
+          <div class="list">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong><i class="fas fa-map"></i> Map View</strong>
+              <small class="muted" id="mapNote">Map not loaded</small>
+            </div>
+            <div id="map" style="margin-top:12px;display:none"></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="ghost" onclick="toggleMap()" id="mapButton">Show Map</button>
+              <button class="ghost" onclick="fitAllMarkers()">Fit All Markers</button>
+            </div>
+          </div>
+
+          <div class="list" style="margin-top:12px">
+            <strong><i class="fas fa-bolt"></i> Quick Access</strong>
+            <div id="quickList" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function renderHome(){
+    app.innerHTML = buildHome();
+    await loadListingsFromAPI(); // API પરથી ડેટા લોડ કરો
+    populateCatFilter();
+    renderQuickChips();
+    document.getElementById('searchBtn').onclick = applyFilters;
+    document.getElementById('groupFilter').onchange = populateCatFilter;
+    // Debounced search for better performance
+    document.getElementById('textFilter').oninput = ()=>{ clearTimeout(window._t); window._t=setTimeout(applyFilters,300) }
+    applyFilters(); // Initial render
+    updateLoginBtn();
+    updateMapButton();
+  }
+
+  function populateCatFilter(){
+    const g = document.getElementById('groupFilter').value;
+    const sel = document.getElementById('catFilter');
+    sel.innerHTML = '<option value="">All Categories</option>';
+    const cats = g && GROUPS[g] ? GROUPS[g] : Object.values(GROUPS).flat();
+    cats.forEach(c=> sel.appendChild(Object.assign(document.createElement('option'),{value:c,textContent:c})));
+  }
+
+  function renderQuickChips(){
+    const popular = ['Electrician','Plumber','Restaurant','Hospital','School','Grocery Shop','Hostel','Taxi','Photographer','AC Repair'];
+    const chips = document.getElementById('chips');
+    chips.innerHTML = popular.map(p=>`<div class="chip" onclick="quickSearch('${p}')">${p}</div>`).join('');
+    const qlist = document.getElementById('quickList');
+    qlist.innerHTML = popular.map(p=>`<div class="row" onclick="quickSearch('${p}')">${p}</div>`).join('');
+  }
+
+  function quickSearch(cat){
+    document.getElementById('catFilter').value = cat;
+    applyFilters();
+  }
+
+  // --- FILTERING & SORTING ---
+  function applyFilters(){
+    const g = document.getElementById('groupFilter').value;
+    const c = document.getElementById('catFilter').value;
+    const addr = (document.getElementById('addrFilter').value || '').toLowerCase();
+    const txt = (document.getElementById('textFilter').value || '').toLowerCase();
+
+    let items = allListings.filter(it => { // API પરથી લોડ કરેલી લિસ્ટને ફિલ્ટર કરો
+      if(g && it.group_name !== g) return false;
+      if(c && it.category !== c) return false;
+      if(addr && !(it.address||'').toLowerCase().includes(addr)) return false;
+      if(txt){
+        const hay = ((it.title||'')+' '+(it.address||'')+' '+(it.phone||'')+' '+(it.category||'')).toLowerCase();
+        if(!hay.includes(txt)) return false;
+      }
+      return true;
+    });
+
+    // Compute distance if user location is available
+    items = items.map(it => {
+      const copy = {...it};
+      if(userCoords && it.latitude && it.longitude){
+        copy.distance = haversine(userCoords.lat,userCoords.lon,it.latitude,it.longitude);
+      } else copy.distance = null;
+      return copy;
+    });
+
+    // Sort by distance if available, otherwise by newest
+    items.sort((a,b)=> {
+      if(a.distance !== null && b.distance !== null) return a.distance - b.distance;
+      return (b.created_at||0) - (a.created_at||0); // created_at નો ઉપયોગ કરો
+    });
+
+    renderGrid(items);
+    if(mapInitialized) updateMapMarkers(items);
+    document.getElementById('info').innerText = `${items.length} result${items.length !== 1 ? 's' : ''} found`;
+  }
+
+  function renderGrid(items){
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    if(!items.length){ grid.innerHTML = '<div class="text-center muted" style="grid-column: 1/-1; padding: 2rem;">No results found. Try adjusting your filters or add a new listing in the Admin panel.</div>'; return; }
+    
+    const user = currentUser();
+    const favIds = user && user.favorites ? user.favorites : [];
+
+    items.forEach(it=>{
+      const isFavorite = favIds.includes(it.id);
+      const div = document.createElement('div'); div.className='place';
+      div.innerHTML = `
+        <div class="thumb"><img src="${escape(it.image_url||'https://source.unsplash.com/900x600/?building,architecture')}" alt="${escape(it.title)}" /></div>
+        <div class="pbody">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div class="title">${escape(it.title)}</div>
+              <div class="muted"><i class="fas fa-map-marker-alt"></i> ${escape(it.address||'N/A')}</div>
+            </div>
+            <div style="text-align:right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+              <div class="badge">${escape(it.category)}</div>
+              ${it.price_from ? `<div class="muted"><i class="fas fa-tag"></i> From ₹${it.price_from}</div>` : ''}
+              ${it.distance !== null ? `<div class="muted"><i class="fas fa-route"></i> ${it.distance.toFixed(1)} km</div>` : ''}
+            </div>
+          </div>
+          <div class="tags">${(it.tags||[]).slice(0,3).map(t=>`<span class="tag">${escape(t)}</span>`).join('')}</div>
+          <div class="meta">
+            <button class="favorite-btn ${isFavorite ? 'is-favorite' : ''}" onclick="toggleFavorite('${it.id}')" title="${isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}">
+              <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i>
+            </button>
+            <div style="display:flex;gap:8px">
+              <button class="ghost" onclick="viewDetails(event,'${it.id}')"><i class="fas fa-info-circle"></i> Details</button>
+              <button class="btn" onclick="callNumber(event,'${encodeURIComponent(it.phone||'')}')"><i class="fas fa-phone"></i> Call</button>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  // --- DETAILS PAGE ---
+  async function renderDetails(){
+    const id = localStorage.getItem('dir_current');
+    if (!id) { app.innerHTML = '<div class="container text-center"><div class="muted">Item not found. <button class="ghost" onclick="route(\'#home\')">Back to Home</button></div></div>'; return; }
+    
+    const it = await apiFetch(`/listings/${id}`);
+    if (!it) { app.innerHTML = '<div class="container text-center"><div class="muted">Item not found. <button class="ghost" onclick="route(\'#home\')">Back to Home</button></div></div>'; return; }
+    
+    const user = currentUser();
+    const isFavorite = user && user.favorites && user.favorites.includes(it.id);
+
+    app.innerHTML = `
+      <div class="container">
+        <div class="detail">
+          <div style="display:flex;justify-content:space-between;align-items:center; margin-bottom: 16px;">
+            <div>
+              <h2>${escape(it.title)}</h2>
+              <div class="muted">${escape(it.group_name)} › ${escape(it.category)}</div>
+            </div>
+            <button class="favorite-btn ${isFavorite ? 'is-favorite' : ''}" onclick="toggleFavorite('${it.id}')" style="font-size: 1.8rem;" title="${isFavorite ? 'Remove from Favorites' : 'Add to Favorites'}">
+              <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i>
+            </button>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
+            <div style="flex:2;min-width:300px"><img src="${escape(it.image_url||'https://source.unsplash.com/900x600/?building,architecture')}" style="width:100%;border-radius:8px;object-fit:cover;height:400px" alt="${escape(it.title)} Image"/></div>
+            <div style="flex:3; min-width: 300px;">
+              <div style="margin-bottom: 12px;"><strong><i class="fas fa-info-circle"></i> Details</strong>
+                <div class="muted" style="margin-top: 4px;">${escape(it.description||'No description available.')}</div>
+              </div>
+              <div style="margin-bottom: 12px;"><strong><i class="fas fa-map-marker-alt"></i> Address</strong>
+                <div class="muted" style="margin-top: 4px;">${escape(it.address||'N/A')}</div>
+              </div>
+              <div style="margin-bottom: 12px;"><strong><i class="fas fa-phone"></i> Contact</strong>
+                <div class="muted" style="margin-top: 4px;">${escape(it.phone||'N/A')}</div>
+              </div>
+              <div style="margin-bottom: 12px;"><strong><i class="fas fa-tag"></i> Pricing</strong>
+                <div class="muted" style="margin-top: 4px;">${it.price_from ? `Starts from ₹${it.price_from}` : 'Contact for pricing'}</div>
+              </div>
+              <div style="margin-bottom: 12px;"><strong><i class="fas fa-tags"></i> Tags</strong>
+                <div class="muted" style="margin-top: 4px;">${(it.tags||[]).length ? it.tags.map(t=>escape(t)).join(', ') : 'N/A'}</div>
+              </div>
+              <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn" onclick="window.location.href='tel:${encodeURIComponent(it.phone||'')}'"><i class="fas fa-phone"></i> Call Now</button>
+                <button class="ghost" onclick="openInAdmin('${it.id}')"><i class="fas fa-edit"></i> Edit in Admin</button>
+                <button class="ghost" onclick="route('#home')"><i class="fas fa-arrow-left"></i> Back to Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  
+  // --- FAVORITES PAGE ---
+  function renderFavorites(){
+    const user = currentUser();
+    if(!user){ app.innerHTML = `<div class="container text-center"><div class="muted" style="font-size: 1.2rem; padding: 2rem;">Please <button class="ghost" onclick="toggleLogin()">Login</button> to view your favorites.</div></div>`; return; }
+    if(!user.favorites || user.favorites.length === 0){ app.innerHTML = `<div class="container text-center"><div class="muted" style="font-size: 1.2rem; padding: 2rem;">You haven't favorited anything yet. <button class="ghost" onclick="route('#home')">Browse Listings</button></div></div>`; return; }
+
+    const favItems = allListings.filter(it => user.favorites.includes(it.id));
+    
+    app.innerHTML = `
+      <section class="hero">
+        <h1>Your Favorites</h1>
+        <div class="muted">Quick access to the places you love.</div>
+      </section>
+      <div id="grid" class="grid" style="margin-top: 20px;"></div>
+    `;
+    renderGrid(favItems); // Re-use the grid rendering function
+  }
+
+  // --- FAVORITES LOGIC ---
+  function toggleFavorite(id){
+    const user = currentUser();
+    if(!user) { alert('Please login to add favorites.'); return; }
+    
+    const fav = user.favorites || [];
+    if(fav.includes(id)) {
+      user.favorites = fav.filter(x=>x!==id);
+    } else {
+      user.favorites = [id, ...fav]; // Add to beginning
+    }
+    setUser(user);
+    // Re-render current view to update heart icon
+    renderRoute();
+  }
+
+  // --- ADMIN PANEL ---
+  function buildAdmin(){
+    const user = currentUser();
+    const isAdmin = user && user.role === 'admin';
+    return `
+      <div class="container">
+        <h2><i class="fas fa-tools"></i> Admin Panel</h2>
+        ${!isAdmin ? '<div class="muted" style="background: var(--warning); color: white; padding: 12px; border-radius: 8px; margin-bottom: 16px;">Access Denied. Please login as an administrator.</div>' : ''}
+        <div class="list" style="margin-top:16px">
+          <div class="admin-form-grid">
+            <select id="aGroup"><option value="">Select Group</option>${Object.keys(GROUPS).map(g=>`<option value="${g}">${g}</option>`).join('')}</select>
+            <select id="aCategory"><option value="">Select Category</option></select>
+            <input id="aTitle" placeholder="Title (required)" />
+            <input id="aPhone" placeholder="Phone Number" />
+            <input id="aAddress" placeholder="Address" />
+            <input id="aImage" placeholder="Image URL (optional)" />
+            <input id="aPrice" placeholder="Starting Price (₹)" type="number"/>
+            <input id="aTags" placeholder="Tags (comma separated)" />
+            <input id="aLat" placeholder="Latitude (optional)" type="number" step="any"/>
+            <input id="aLon" placeholder="Longitude (optional)" type="number" step="any"/>
+            <textarea id="aDesc" placeholder="Description (optional)" rows="3"></textarea>
+            <div style="display:flex;gap:8px; grid-column: 1 / -1; justify-content: flex-end;">
+              <button class="btn" id="saveBtn" ${!isAdmin ? 'disabled' : ''}><i class="fas fa-save"></i> Add Listing</button>
+              <button class="ghost" onclick="adminReset()"><i class="fas fa-redo"></i> Reset Form</button>
+            </div>
+          </div>
+          <div id="adminList" style="margin-top: 24px;"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  let editingId = null;
+  async function renderAdmin(){
+    app.innerHTML = buildAdmin();
+    await loadListingsFromAPI(); // એડમિન લિસ્ટ માટે ડેટા લોડ કરો
+    document.getElementById('aGroup').onchange = populateAdminCats;
+    populateAdminCats();
+    document.getElementById('saveBtn').onclick = adminSave;
+    renderAdminList();
+  }
+
+  function populateAdminCats(){
+    const group = document.getElementById('aGroup').value;
+    const sel = document.getElementById('aCategory');
+    sel.innerHTML = '<option value="">Select Category</option>';
+    (GROUPS[group]||[]).forEach(c=> sel.appendChild(Object.assign(document.createElement('option'),{value:c,textContent:c})));
+  }
+
+  function adminReset(){
+    editingId = null;
+    document.getElementById('saveBtn').innerHTML = '<i class="fas fa-save"></i> Add Listing';
+    ['aTitle','aPhone','aAddress','aImage','aPrice','aTags','aLat','aLon','aDesc'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('aGroup').value = '';
+    populateAdminCats();
+  }
+
+  async function adminSave(){
+    const user = currentUser();
+    if(!user || user.role!=='admin'){ return alert('Access denied. Admin login required.'); }
+    const group = document.getElementById('aGroup').value;
+    const category = document.getElementById('aCategory').value;
+    const title = document.getElementById('aTitle').value.trim();
+    if(!group || !category || !title) return alert('Group, category, and title are required fields.');
+    
+    const itemData = {
+      group_name: group, // API માટે group_name
+      category,
+      title,
+      phone: document.getElementById('aPhone').value.trim(),
+      address: document.getElementById('aAddress').value.trim(),
+      image_url: document.getElementById('aImage').value.trim(),
+      price_from: Number(document.getElementById('aPrice').value) || 0,
+      tags: (document.getElementById('aTags').value||'').split(',').map(s=>s.trim()).filter(Boolean),
+      latitude: (document.getElementById('aLat').value && document.getElementById('aLon').value) ? {lat: Number(document.getElementById('aLat').value), lon: Number(document.getElementById('aLon').value)} : null, // API માટે latitude, longitude
+      description: document.getElementById('aDesc').value.trim(),
+    };
+
+    try {
+      if(editingId){
+        const updatedItem = await apiFetch(`/listings/${editingId}`, {
+          method: 'PUT',
+          body: JSON.stringify(itemData)
+        });
+        alert('Listing updated successfully!');
+        editingId = null;
+        adminReset();
+      } else {
+        const newItem = await apiFetch('/listings', {
+          method: 'POST',
+          body: JSON.stringify(itemData)
+        });
+        alert('Listing added successfully!');
+        adminReset();
+      }
+      renderAdminList();
+      await loadListingsFromAPI(); // ડેટાબેસમાં ફેરફાર થયા પછી ફરીથી લોડ કરો
+      if (location.hash === '#home' || location.hash === '') {
+        applyFilters(); // જો હોમપેજ હોય તો તેને અપડેટ કરો
+      }
+    } catch (error) {
+      alert(`Failed to save listing: ${error.message}`);
+    }
+  }
+
+  function renderAdminList(){
+    const list = document.getElementById('adminList');
+    if(!list) return;
+    if(!allListings.length) return list.innerHTML = '<div class="text-center muted">No listings in the database yet.</div>';
+    
+    list.innerHTML = `<h4 style="margin-bottom: 12px;">Manage Listings (${allListings.length})</h4>` + allListings.map(it=>`
+      <div class="row">
+        <div><strong>${escape(it.title)}</strong><div class="muted">${escape(it.group_name)} › ${escape(it.category)} • ${escape(it.address||'N/A')}</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="ghost" onclick="adminEdit('${it.id}')"><i class="fas fa-edit"></i> Edit</button>
+          <button class="ghost" onclick="adminDelete('${it.id}')" style="color: var(--danger);"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function adminEdit(id){
+    const user = currentUser(); if(!user || user.role!=='admin') return alert('Access denied');
+    const it = allListings.find(x=>x.id===id);
+    if(!it) return alert('Listing not found');
+    editingId = id;
+    document.getElementById('saveBtn').innerHTML = '<i class="fas fa-save"></i> Update Listing';
+    document.getElementById('aGroup').value = it.group_name; populateAdminCats();
+    document.getElementById('aCategory').value = it.category;
+    document.getElementById('aTitle').value = it.title;
+    document.getElementById('aPhone').value = it.phone||'';
+    document.getElementById('aAddress').value = it.address||'';
+    document.getElementById('aImage').value = it.image_url||'';
+    document.getElementById('aPrice').value = it.price_from||'';
+    document.getElementById('aTags').value = (it.tags||[]).join(',');
+    document.getElementById('aLat').value = it.latitude ? it.latitude : '';
+    document.getElementById('aLon').value = it.longitude ? it.longitude : '';
+    document.getElementById('aDesc').value = it.description || '';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  async function adminDelete(id){
+    const user = currentUser(); if(!user || user.role!=='admin') return alert('Access denied');
+    if(!confirm('Are you sure you want to delete this listing? This action cannot be undone.')) return;
+    try {
+      await apiFetch(`/listings/${id}`, { method: 'DELETE' });
+      alert('Listing deleted successfully!');
+      renderAdminList();
+      await loadListingsFromAPI(); // ફરીથી લોડ કરો
+      if (location.hash === '#home' || location.hash === '') {
+        applyFilters(); // જો હોમપેજ હોય તો અપડેટ કરો
+    }
+    } catch(error) {
+      alert(`Failed to delete listing: ${error.message}`);
+    }
+  }
+
+  function openInAdmin(id){
+    localStorage.setItem('dir_edit', id);
+    route('#admin');
+    setTimeout(()=> {
+      const pending = localStorage.getItem('dir_edit');
+      if(pending){ localStorage.removeItem('dir_edit'); adminEdit(pending); }
+    }, 300);
+  }
+
+  // --- USER AUTHENTICATION (Simulated) ---
+  function toggleLogin(){
+    const u = currentUser();
+    if(u){ if(confirm(`Logout ${u.username}?`)){ localStorage.removeItem('dir_user'); setUser(null); alert('You have been logged out.'); } return; }
+    const name = prompt('Enter your name to login or register:');
+    if(!name || !name.trim()) return;
+    const username = name.trim();
+    if(username.toLowerCase() === 'admin'){
+      const pw = prompt('Enter admin password:');
+      if(pw === ADMIN_PASSWORD){ setUser({username:'admin', role:'admin'}); alert('Welcome, Admin!'); return; }
+      alert('Incorrect admin password.'); return;
+    }
+    setUser({username, role:'user'}); alert(`Welcome, ${username}!`);
+  }
+
+  function updateLoginBtn(){
+    const u = currentUser();
+    loginBtn.innerHTML = u ? `<i class="fas fa-user-circle"></i> ${u.username}` : '<i class="fas fa-sign-in-alt"></i> Login';
+  }
+  
+  function updateNavButtons() {
+    const u = currentUser();
+    favBtn.style.display = u ? 'block' : 'none';
+  }
+
+  // --- MAP FUNCTIONALITY (Lazy Load) ---
+  function loadLeaflet(cb){
+    if(leafletLoaded){ return cb && cb(); }
+    const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(link);
+    const script = document.createElement('script'); script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.onload = () => { leafletLoaded = true; cb && cb(); };
+    script.onerror = ()=> alert('Failed to load map library. Please check your internet connection.');
+    document.body.appendChild(script);
+  }
+
+  function toggleMap(){
+    const mapEl = document.getElementById('map');
+    const note = document.getElementById('mapNote');
+    if(!leafletLoaded){
+      loadLeaflet(()=> {
+        mapEl.style.display = 'block';
+        initMap();
+        note.innerText = 'Map Loaded';
+        mapToggleBtn.innerText = 'Hide Map';
+      });
+    } else {
+      if(mapEl.style.display === 'none' || mapEl.style.display === ''){ mapEl.style.display = 'block'; mapToggleBtn.innerText = 'Hide Map'; }
+      else { mapEl.style.display = 'none'; mapToggleBtn.innerText = 'Show Map'; }
+    }
+  }
+
+  function updateMapButton() {
+    mapToggleBtn.style.display = leafletLoaded ? 'block' : 'none';
+  }
+
+  function initMap(){
+    if(mapInitialized) return;
+    mapInstance = L.map('map').setView([22.3039,70.8022],13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mapInstance);
+    markerLayer = L.layerGroup().addTo(mapInstance);
+    mapInitialized = true;
+    applyFilters(); // Re-apply filters to add markers
+  }
+
+  function updateMapMarkers(items){
+    if(!mapInitialized) return;
+    markerLayer.clearLayers();
+    items.forEach(it=>{
+      if(it.latitude && it.longitude){ // API માંથી latitude, longitude
+        const m = L.marker([it.latitude, it.longitude]).addTo(markerLayer);
+        m.bindPopup(`<b>${escape(it.title)}</b><br>${escape(it.address||'')}`);
+        m.on('click', ()=> { localStorage.setItem('dir_current', it.id); route('#details'); });
+      }
+    });
+  }
+
+  function fitAllMarkers(){
+    if(!mapInitialized) return alert('Please load the map first.');
+    const items = allListings.filter(it=>it.latitude && it.longitude);
+    if(!items.length) return alert('No listings with coordinates found to fit on the map.');
+    const latlngs = items.map(i=>[i.latitude, i.longitude]);
+    mapInstance.fitBounds(latlngs, {padding:[40,40]});
+  }
+
+  // --- GEOLOCATION ---
+  function detectLocation(){
+    if(!navigator.geolocation) return alert('Geolocation is not supported by your browser.');
+    const locBtn = document.getElementById('locBtn');
+    locBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Detecting...';
+    navigator.geolocation.getCurrentPosition(pos=>{
+      userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      locBtn.innerHTML = '<i class="fas fa-check-circle"></i> Location Set';
+      applyFilters();
+      if(mapInitialized) mapInstance.setView([userCoords.lat,userCoords.lon],13);
+    }, err => {
+      alert('Could not get your location. Please ensure you have granted permission.');
+      locBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+    });
+  }
+
+  // --- UTILITY & HELPERS ---
+  function haversine(lat1,lon1,lat2,lon2){ // Distance in KM
+    const R=6371; const dLat=(lat2-lat1)*Math.PI/180; const dLon=(lon2-lon1)*Math.PI/180;
+    const a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    const c = 2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)); return R*c;
+  }
+
+  // --- GLOBAL FUNCTIONS FOR INLINE EVENT HANDLERS ---
+  window.route = route;
+  window.toggleMap = toggleMap;
+  window.viewDetails = (e,id)=>{ e && e.stopPropagation(); viewDetails(null,id) };
+  window.callNumber = (e, phone)=>{ e && e.stopPropagation(); if(!phone) return alert('No phone number available.'); window.location.href = 'tel:'+decodeURIComponent(phone); };
+  window.openInAdmin = openInAdmin;
+  window.toggleFavorite = toggleFavorite;
+  window.quickSearch = quickSearch;
+  window.resetFilters = () => { document.getElementById('groupFilter').value=''; document.getElementById('catFilter').value=''; document.getElementById('addrFilter').value=''; document.getElementById('textFilter').value=''; populateCatFilter(); applyFilters(); };
+
+  // --- INITIALIZE APPLICATION ---
+  // seed(); // No longer needed
+  updateLoginBtn();
+  updateNavButtons();
+  renderRoute();
+
+})();
+</script>
+</body>
+</html>

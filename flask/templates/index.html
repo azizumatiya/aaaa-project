@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Local Services{% endblock %}
+
+{% block content %}
+<div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+    <div class="container">
+        <h1 class="display-4">Find Local Services</h1>
+        <p class="lead">Connect with trusted technicians and service providers in your area</p>
+        <a class="btn btn-light btn-lg" href="{{ url_for('register') }}" role="button">Get Started</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-user-cog me-2"></i>For Technicians</h5>
+                <p class="card-text">Register as a technician and showcase your services to potential customers.</p>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Register as Technician</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-users me-2"></i>For Users</h5>
+                <p class="card-text">Find and book trusted technicians for all your service needs.</p>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Register as User</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-shield-alt me-2"></i>For Admins</h5>
+                <p class="card-text">Manage users, technicians, and monitor platform activities.</p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Admin Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5">
+    <h2 class="text-center mb-4">Popular Services</h2>
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-wrench fa-3x mb-3 text-primary"></i>
+                    <h5 class="card-title">Plumbing</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-bolt fa-3x mb-3 text-warning"></i>
+                    <h5 class="card-title">Electrical</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-hammer fa-3x mb-3 text-success"></i>
+                    <h5 class="card-title">Carpentry</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-paint-roller fa-3x mb-3 text-danger"></i>
+                    <h5 class="card-title">Painting</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

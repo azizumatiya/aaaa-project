@@ -1,0 +1,21 @@
+<!-- templates/business_dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Business Dashboard</h2>
+{% if business %}
+    <p>Your Business: {{ business.name }}</p>
+    <p>Views: Analytics to be added | Leads: To be added</p>
+
+    <h3>Reviews</h3>
+    {% for review in reviews %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <p>Rating: {{ review.rating }}/5 - {{ review.comment }}</p>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No business registered. <a href="{{ url_for('business_register') }}">Register Now</a></p>
+{% endif %}
+{% endblock %}

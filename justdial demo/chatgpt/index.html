@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ServiceFinder — Find Local Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SF</div>
+        <div>
+          <h1 style="margin:0">ServiceFinder</h1>
+          <small class="small">Trusted local services</small>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="provider-register.html" class="btn ghost">Register as Provider</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <h2 style="margin:0;font-size:28px">Find Trusted Services Near You</h2>
+        <p class="small">Book service providers for home, business & personal needs</p>
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <input id="q" type="text" placeholder="Service (e.g. Plumber, Electrician)" style="flex:1;padding:12px;border-radius:10px;border:1px solid #e6edf0" />
+          <input id="loc" type="text" placeholder="Location (city, area)" style="width:220px;padding:12px;border-radius:10px;border:1px solid #e6edf0" />
+          <button id="searchBtn" class="btn">Search</button>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+          <div class="card" style="padding:10px;text-align:center">
+            <strong>120K+</strong><div class="small">Verified providers</div>
+          </div>
+          <div class="card" style="padding:10px;text-align:center">
+            <strong>2M+</strong><div class="small">Bookings completed</div>
+          </div>
+          <div class="card" style="padding:10px;text-align:center">
+            <strong>4.6 ★</strong><div class="small">Avg. customer rating</div>
+          </div>
+        </div>
+      </div>
+
+      <aside style="min-width:260px">
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Become a Provider</h3>
+          <p class="small">Grow your business — join our platform.</p>
+          <a href="provider-register.html" class="btn" style="display:block;text-align:center">Register as Provider</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="section">
+      <div class="heading">
+        <h3>Popular Categories</h3>
+        <a href="category.html?cat=all" class="small">View All Categories →</a>
+      </div>
+
+      <div class="grid" id="categoriesGrid">
+        <!-- categories inserted by JS -->
+      </div>
+    </section>
+
+    <!-- Featured Providers -->
+    <section class="section">
+      <div class="heading">
+        <h3>Top Service Providers</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="prevProv" class="btn ghost" style="padding:6px 10px">◀</button>
+          <button id="nextProv" class="btn ghost" style="padding:6px 10px">▶</button>
+        </div>
+      </div>
+
+      <div class="providers" id="featuredProviders"></div>
+    </section>
+
+    <!-- Service by location -->
+    <section class="section card">
+      <div class="heading">
+        <h3>Service By Location</h3>
+        <a href="category.html?city=all" class="small">View all cities →</a>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="category.html?city=Ahmedabad" class="chip">Ahmedabad</a>
+        <a href="category.html?city=Surat" class="chip">Surat</a>
+        <a href="category.html?city=Vadodara" class="chip">Vadodara</a>
+        <a href="category.html?city=Rajkot" class="chip">Rajkot</a>
+        <a href="category.html?city=Mumbai" class="chip">Mumbai</a>
+        <a href="category.html?city=Pune" class="chip">Pune</a>
+      </div>
+    </section>
+
+    <!-- Trending -->
+    <section class="section">
+      <div class="heading"><h3>Trending Services</h3><a class="small">See more →</a></div>
+      <div class="chips" id="trending"></div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section">
+      <div class="heading"><h3>Reviews & Ratings</h3><small class="small">Real customer feedback</small></div>
+      <div class="reviews" id="reviewTrack"></div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="heading"><h3>How It Works</h3></div>
+      <div class="how">
+        <div class="step"><div style="font-size:22px">🔎</div><h4>Search Service</h4><p class="small">Find service & location</p></div>
+        <div class="step"><div style="font-size:22px">⚖️</div><h4>Compare Providers</h4><p class="small">Ratings, price & reviews</p></div>
+        <div class="step"><div style="font-size:22px">📅</div><h4>Book Instantly</h4><p class="small">Call / WhatsApp provider directly</p></div>
+      </div>
+    </section>
+
+    <!-- Real-time connect -->
+    <section class="section">
+      <div class="heading"><h3>Real-Time Services Near You</h3><small class="small">Live availability · Instant connect</small></div>
+      <div id="liveStats" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px"></div>
+      <div id="liveProviders" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"></div>
+    </section>
+
+    <!-- Why choose us -->
+    <section class="section card">
+      <div class="heading"><h3>Why Choose Us</h3></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="card"><strong>Verified Providers</strong><div class="small">Document based verification</div></div>
+        <div class="card"><strong>Instant Booking</strong><div class="small">Call / WhatsApp directly</div></div>
+        <div class="card"><strong>24/7 Support</strong><div class="small">Help & advice</div></div>
+      </div>
+    </section>
+
+    <!-- Provider signup banner -->
+    <section class="section card" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div>
+        <h3 style="margin:0">Grow your business — Join our platform</h3>
+        <div class="small">List your services and get direct customers</div>
+      </div>
+      <a href="provider-register.html" class="btn">Register as Provider</a>
+    </section>
+
+    <!-- Blog / Tips -->
+    <section class="section">
+      <div class="heading"><h3>From Our Blog</h3><a class="small">Read all posts →</a></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="card"><h4 style="margin:0">Best Electricians in Ahmedabad</h4><p class="small">Short writeup for SEO</p></div>
+        <div class="card"><h4 style="margin:0">Tips for AC Maintenance</h4><p class="small">Keep AC running longer</p></div>
+        <div class="card"><h4 style="margin:0">How to choose a Plumber</h4><p class="small">Checklist & questions</p></div>
+      </div>
+    </section>
+
+    <!-- App download (optional) -->
+    <section class="section card" style="display:flex;align-items:center;gap:12px;justify-content:space-between">
+      <div>
+        <h3 style="margin:0">Get our App</h3>
+        <div class="small">Scan QR or download from stores (coming soon)</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div style="width:120px;height:40px;background:#000;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center">Play Store</div>
+        <div style="width:120px;height:40px;background:#000;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center">App Store</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="cols">
+        <div class="col"><strong>ServiceFinder</strong><p class="small">Find trusted local businesses & professionals.</p></div>
+        <div class="col"><strong>Services</strong><p class="small">Electrician<br/>Plumber<br/>AC Repair<br/>Salon</p></div>
+        <div class="col"><strong>Support</strong><p class="small">Help Center<br/>Terms & Privacy<br/>Contact</p></div>
+      </div>
+      <div class="small" style="margin-top:18px">© 2025 ServiceFinder. All rights reserved.</div>
+    </footer>
+  </div>
+
+  <script src="category-data.js"></script>
+  <script>
+    /* Home page scripts to populate dynamic bits */
+
+    // categories array (icon letter, name)
+    const CATS = [
+      {icon:'E',key:'electrician',name:'Electrician'},
+      {icon:'P',key:'plumber',name:'Plumber'},
+      {icon:'AC',key:'ac-repair',name:'AC Repair'},
+      {icon:'S',key:'salon',name:'Salon'},
+      {icon:'C',key:'car-bike',name:'Car Bike Service'},
+      {icon:'T',key:'tutor',name:'Tuition / Coaching'},
+      {icon:'EV',key:'event',name:'Event Management'},
+      {icon:'M',key:'medical',name:'Medical / Health'}
+    ];
+
+    const catGrid = document.getElementById('categoriesGrid');
+    CATS.forEach(c=>{
+      const el = document.createElement('div'); el.className='cat';
+      el.innerHTML = `<div class="icon">${c.icon}</div><div><strong>${c.name}</strong><small class="small">${c.name}</small></div>`;
+      el.addEventListener('click', ()=>{ window.location.href = `category.html?cat=${c.key}`; });
+      catGrid.appendChild(el);
+    });
+
+    // Trending chips
+    const trending = ['AC Repair (500+ bookings)','Home Cleaning','Laptop Repair','Beauty at Home','Packers & Movers','Painting Work'];
+    const trendEl = document.getElementById('trending');
+    trending.forEach(t=>{ const c=document.createElement('div'); c.className='chip'; c.textContent=t; trendEl.appendChild(c); });
+
+    // Reviews sample
+    const reviews = [
+      {text:'Excellent electrician, arrived on time and fixed everything quickly.',name:'Ravi',service:'Electrician',rating:5},
+      {text:'Good service and fair price. Will call again.',name:'Sneha',service:'Plumber',rating:4},
+      {text:'AC technician was professional and helpful.',name:'Karan',service:'AC Repair',rating:5},
+      {text:'Very satisfied with cleaning. My home looks new!',name:'Jaya',service:'Home Clean',rating:5}
+    ];
+    const reviewTrack = document.getElementById('reviewTrack');
+    reviews.forEach(r=>{
+      const el = document.createElement('div'); el.className='card review';
+      el.innerHTML = `<div style="font-weight:700">${r.name} <span style="color:#f59e0b">★${r.rating}</span></div><div class="small" style="margin-top:6px">${r.text}</div><div class="small" style="margin-top:10px">${r.service}</div>`;
+      reviewTrack.appendChild(el);
+    });
+
+    // Featured providers - show first 6 from CATEGORY_DATA (mix)
+    const featuredProvidersEl = document.getElementById('featuredProviders');
+    let allProvidersFlat = [];
+    Object.values(CATEGORY_DATA).forEach(arr=> allProvidersFlat = allProvidersFlat.concat(arr));
+    function renderFeatured(start=0){
+      featuredProvidersEl.innerHTML = '';
+      for(let i=0;i<3;i++){
+        const p = allProvidersFlat[(start+i) % allProvidersFlat.length];
+        const card = document.createElement('div'); card.className='card provider';
+        card.innerHTML = `<div class="avatar">${p.name.charAt(0)}</div><div style="flex:1"><div class="prov-name">${p.name}</div><div class="small">${p.city} · <span class="rating">★ ${p.rating}</span></div></div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><div class="small">From ₹${p.price}</div><a class="btn ghost" href="provider.html?id=${p.id}">View</a></div>`;
+        featuredProvidersEl.appendChild(card);
+      }
+    }
+    let featStart = 0;
+    document.getElementById('prevProv').addEventListener('click', ()=>{ featStart = (featStart - 1 + allProvidersFlat.length) % allProvidersFlat.length; renderFeatured(featStart); });
+    document.getElementById('nextProv').addEventListener('click', ()=>{ featStart = (featStart + 1) % allProvidersFlat.length; renderFeatured(featStart); });
+    renderFeatured(0);
+
+    // Real-time live stats & providers (demo)
+    const liveCategoryStats = [
+      { category: "Plumber", count: 12 },
+      { category: "Electrician", count: 7 },
+      { category: "AC Technician", count: 4 },
+      { category: "Home Cleaning", count: 9 }
+    ];
+    const liveProviders = [
+      { name:"Raj Electricals", city:"Ahmedabad", rating:4.7, category:"Electrician", phone:"9999999999", id:"live-raj" },
+      { name:"Shree Plumbers", city:"Surat", rating:4.6, category:"Plumber", phone:"8888888888", id:"live-shree" },
+      { name:"CoolTech AC", city:"Vadodara", rating:4.8, category:"AC Technician", phone:"7777777777", id:"live-cool" }
+    ];
+    const statsBox = document.getElementById("liveStats");
+    liveCategoryStats.forEach(item => {
+      const box = document.createElement("div"); box.className='card'; box.style.padding='12px'; box.style.flex='1';
+      box.innerHTML = `<div style="display:flex;align-items:center;gap:8px"><span style="color:green;font-size:18px">●</span><strong>${item.category}</strong></div><div class="small" style="margin-top:6px">${item.count} available now</div>`;
+      statsBox.appendChild(box);
+    });
+    const providerBox = document.getElementById("liveProviders");
+    liveProviders.forEach(p => {
+      const el = document.createElement("div"); el.className='card';
+      el.innerHTML = `<div style="flex:1"><div style="font-weight:700;font-size:18px">${p.name}</div><div style="color:#f59e0b;font-weight:600">★ ${p.rating}</div><div class="small">${p.category} · ${p.city}</div><div style="margin-top:6px;color:green;font-weight:600">🟢 Available Now</div></div><div style="display:flex;flex-direction:column;gap:8px"><a href="tel:${p.phone}" class="btn" style="padding:6px 10px;text-align:center">Call</a><a href="https://wa.me/${p.phone}" class="btn ghost" style="padding:6px 10px;text-align:center">WhatsApp</a></div>`;
+      providerBox.appendChild(el);
+    });
+
+    // Search demo
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('q').value.trim(); const l = document.getElementById('loc').value.trim();
+      if(!q && !l){ alert('Please enter a service or location to search'); return; }
+      const key = q ? q.toLowerCase().replace(/\s+/g,'-') : 'all';
+      const cityQ = l ? `&city=${encodeURIComponent(l)}` : '';
+      window.location.href = `category.html?cat=${key}${cityQ}`;
+    });
+  </script>
+</body>
+</html>

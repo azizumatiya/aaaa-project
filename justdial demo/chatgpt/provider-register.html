@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register as Provider</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header style="margin-bottom:20px"><div class="brand"><div class="logo">SF</div><div style="margin-left:10px"><h1 style="margin:0">Provider Registration</h1><div class="small">List your service & get customers</div></div></div></header>
+
+    <div class="card" style="max-width:720px;margin:auto">
+      <label>Business Name</label>
+      <input id="bname" placeholder="Your business name" />
+      <label>Category</label>
+      <select id="bcat">
+        <option value="plumber">Plumber</option>
+        <option value="electrician">Electrician</option>
+        <option value="ac-repair">AC Repair</option>
+        <option value="salon">Salon</option>
+        <option value="car-bike">Car Bike Service</option>
+      </select>
+      <label>City</label>
+      <input id="bcity" placeholder="City (e.g. Ahmedabad)" />
+      <label>Phone (for customers)</label>
+      <input id="bphone" placeholder="Mobile number" />
+      <label>Starting Price (₹)</label>
+      <input id="bprice" type="number" placeholder="e.g. 250" />
+      <label>About / Services</label>
+      <textarea id="babout" placeholder="Short about your services" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd"></textarea>
+
+      <button class="btn" style="margin-top:12px" onclick="registerProvider()">Register</button>
+      <div id="regMsg" class="small" style="margin-top:8px;color:green"></div>
+    </div>
+  </div>
+
+  <script>
+    function registerProvider(){
+      const data = {
+        name: document.getElementById('bname').value.trim(),
+        category: document.getElementById('bcat').value,
+        city: document.getElementById('bcity').value.trim(),
+        phone: document.getElementById('bphone').value.trim(),
+        price: document.getElementById('bprice').value.trim(),
+        about: document.getElementById('babout').value.trim()
+      };
+      if(!data.name || !data.phone){ alert('Please enter name and phone'); return; }
+      // Demo: in real app send to backend. Here we show success.
+      document.getElementById('regMsg').innerText = 'Registration submitted. We will contact you soon (demo).';
+      // Reset form optionally
+    }
+  </script>
+</body>
+</html>

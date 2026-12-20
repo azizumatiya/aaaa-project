@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Stores - LocalFinder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #4a90e2;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .location-selector {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #fff;
+        }
+
+        .location-selector select {
+            border: none;
+            background: transparent;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .auth-buttons button {
+            margin-left: 10px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .login-btn {
+            background: #fff;
+            color: #4a90e2;
+        }
+
+        .signup-btn {
+            background: #ff6b6b;
+            color: #fff;
+        }
+
+        /* Page Title */
+        .page-title {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .page-title h2 {
+            font-size: 32px;
+        }
+
+        /* Filters Section */
+        .filters-section {
+            background: #fff;
+            padding: 30px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .filters-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #4a90e2;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .filter-group input[type="range"] {
+            width: 150px;
+        }
+
+        .reset-btn {
+            background: #ff6b6b;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Shopping Listings */
+        .shopping-listings {
+            padding: 60px 0;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .store-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .store-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .store-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .store-info {
+            padding: 20px;
+        }
+
+        .store-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4a90e2;
+            margin-bottom: 10px;
+        }
+
+        .store-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .store-rating i {
+            color: #ffa500;
+        }
+
+        .store-details {
+            margin-bottom: 15px;
+        }
+
+        .store-details p {
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        .store-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .store-actions button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .call-btn {
+            background: #4a90e2;
+            color: #fff;
+        }
+
+        .directions-btn {
+            background: #28a745;
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #4a90e2;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 5px;
+        }
+
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .social-links a {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>LocalFinder</h1>
+            </div>
+            <div class="location-selector">
+                <i class="fas fa-map-marker-alt"></i>
+                <select>
+                    <option>Ahmedabad</option>
+                    <option>Surat</option>
+                    <option>Vadodara</option>
+                    <option>Rajkot</option>
+                </select>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="login-btn">Login</button>
+                <button class="signup-btn">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h2>Shopping Stores Near You</h2>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>Area</label>
+                    <select id="area-filter">
+                        <option value="">All Areas</option>
+                        <option value="cg-road">C.G. Road</option>
+                        <option value="sg-highway">S.G. Highway</option>
+                        <option value="bopal">Bopal</option>
+                        <option value="navrangpura">Navrangpura</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Price Range</label>
+                    <input type="range" id="price-range" min="0" max="10000" value="5000">
+                    <span id="price-value">₹5000</span>
+                </div>
+                <div class="filter-group">
+                    <label>Rating</label>
+                    <select id="rating-filter">
+                        <option value="">All Ratings</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3">3+ Stars</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Store Type</label>
+                    <select id="type-filter">
+                        <option value="">All Types</option>
+                        <option value="supermarket">Supermarket</option>
+                        <option value="mall">Shopping Mall</option>
+                        <option value="local">Local Store</option>
+                    </select>
+                </div>
+                <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Listings -->
+    <section class="shopping-listings">
+        <div class="container">
+            <div class="listings-grid" id="listings-grid">
+                <!-- Store cards will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>We are the easiest platform to find local services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: support@localfinder.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 LocalFinder. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const storesData = [
+            {
+                name: "Big Bazaar",
+                area: "cg-road",
+                rating: 4.2,
+                price: 3000,
+                type: "supermarket",
+                image: "https://via.placeholder.com/300x200",
+                phone: "+91 98765 43210",
+                address: "C.G. Road, Ahmedabad"
+            },
+            {
+                name: "DMart",
+                area: "sg-highway",
+                rating: 4.5,
+                price: 2500,
+                type: "supermarket",
+                image: "https://via.placeholder.com/300x200",
+                phone: "+91 98765 43211",
+                address: "S.G. Highway, Ahmedabad"
+            },
+            {
+                name: "Alpha One Mall",
+                area: "bopal",
+                rating: 4.7,
+                price: 8000,
+                type: "mall",
+                image: "https://via.placeholder.com/300x200",
+                phone: "+91 98765 43212",
+                address: "Bopal, Ahmedabad"
+            },
+            {
+                name: "Local Kirana Store",
+                area: "navrangpura",
+                rating: 3.8,
+                price: 1000,
+                type: "local",
+                image: "https://via.placeholder.com/300x200",
+                phone: "+91 98765 43213",
+                address: "Navrangpura, Ahmedabad"
+            },
+            {
+                name: "Reliance Fresh",
+                area: "cg-road",
+                rating: 4.0,
+                price: 2000,
+                type: "supermarket",
+                image: "https://via.placeholder.com/300x200",
+                phone: "+91 98765 43214",
+                address: "C.G. Road, Ahmedabad"
+            },
+            {
+                name: "Himalaya Mall",
+                area: "sg-highway",
+                rating: 4.3,
+                price: 7000,
+                type: "mall",
+                image: "https://via.placeholder.com/300x200",
+                phone: "+91 98765 43215",
+                address: "S.G. Highway, Ahmedabad"
+            }
+        ];
+
+        function displayStores(stores) {
+            const listingsGrid = document.getElementById('listings-grid');
+            listingsGrid.innerHTML = '';
+
+            stores.forEach(store => {
+                const storeCard = document.createElement('div');
+                storeCard.className = 'store-card';
+                storeCard.innerHTML = `
+                    <img src="${store.image}" alt="${store.name}" class="store-image">
+                    <div class="store-info">
+                        <h3 class="store-name">${store.name}</h3>
+                        <div class="store-rating">
+                            ${generateStars(store.rating)}
+                            <span>${store.rating}</span>
+                        </div>
+                        <div class="store-details">
+                            <p><i class="fas fa-map-marker-alt"></i> ${store.address}</p>
+                            <p><i class="fas fa-tag"></i> Avg. Price: ₹${store.price}</p>
+                            <p><i class="fas fa-store"></i> Type: ${store.type}</p>
+                        </div>
+                        <div class="store-actions">
+                            <button class="call-btn" onclick="callStore('${store.phone}')">
+                                <i class="fas fa-phone"></i> Call
+                            </button>
+                            <button class="directions-btn" onclick="getDirections('${store.address}')">
+                                <i class="fas fa-directions"></i> Directions
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listingsGrid.appendChild(storeCard);
+            });
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+
+        function filterStores() {
+            const areaFilter = document.getElementById('area-filter').value;
+            const priceFilter = document.getElementById('price-range').value;
+            const ratingFilter = document.getElementById('rating-filter').value;
+            const typeFilter = document.getElementById('type-filter').value;
+
+            let filtered = storesData.filter(store => {
+                return (!areaFilter || store.area === areaFilter) &&
+                       (!priceFilter || store.price <= priceFilter) &&
+                       (!ratingFilter || store.rating >= ratingFilter) &&
+                       (!typeFilter || store.type === typeFilter);
+            });
+
+            displayStores(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('area-filter').value = '';
+            document.getElementById('price-range').value = 5000;
+            document.getElementById('rating-filter').value = '';
+            document.getElementById('type-filter').value = '';
+            document.getElementById('price-value').textContent = '₹5000';
+            displayStores(storesData);
+        }
+
+        function callStore(phone) {
+            window.open(`tel:${phone}`, '_self');
+        }
+
+        function getDirections(address) {
+            window.open(`https://maps.google.com/?q=${encodeURIComponent(address)}`, '_blank');
+        }
+
+        // Event listeners
+        document.getElementById('area-filter').addEventListener('change', filterStores);
+        document.getElementById('price-range').addEventListener('input', function() {
+            document.getElementById('price-value').textContent = `₹${this.value}`;
+            filterStores();
+        });
+        document.getElementById('rating-filter').addEventListener('change', filterStores);
+        document.getElementById('type-filter').addEventListener('change', filterStores);
+
+        // Initial display
+        displayStores(storesData);
+    </script>
+</body>
+</html>

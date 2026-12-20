@@ -1,0 +1,44 @@
+<!-- templates/home.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Welcome to Local Finder</h1>
+        <p>Find local businesses near you.</p>
+        <a href="{{ url_for('search') }}" class="btn btn-primary">Start Searching</a>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h3>Featured Businesses</h3>
+        <div class="row">
+            {% for business in businesses %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ business.name }}</h5>
+                        <p class="card-text">{{ business.category }} - Rating: {{ "%.1f"|format(business.rating) }}/5</p>
+                        <a href="{{ url_for('business_detail', id=business.id) }}" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h3>Categories</h3>
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-3 mb-3">
+                <a href="{{ url_for('search', category=category) }}" class="btn btn-outline-primary">{{ category }}</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

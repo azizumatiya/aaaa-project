@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}Technician Bookings - Local Services{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3>My Bookings</h3>
+                <a href="{{ url_for('technician_dashboard') }}" class="btn btn-outline-primary">Back to Dashboard</a>
+            </div>
+            <div class="card-body">
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body text-center">
+                                <h5>Pending</h5>
+                                <h3>{{ pending_bookings|length }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body text-center">
+                                <h5>Confirmed</h5>
+                                <h3>{{ confirmed_bookings|length }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body text-center">
+                                <h5>In Progress</h5>
+                                <h3>{{ in_progress_bookings|length }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-secondary text-white">
+                            <div class="card-body text-center">
+                                <h5>Completed</h5>
+                                <h3>{{ completed_bookings|length }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs for Different Booking Stages -->
+                <ul class="nav nav-tabs" id="bookingTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button" role="tab">Pending Requests ({{ pending_bookings|length }})</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="confirmed-tab" data-bs-toggle="tab" data-bs-target="#confirmed" type="button" role="tab">Confirmed ({{ confirmed_bookings|length }})</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="inprogress-tab" data-bs-toggle="tab" data-bs-target="#inprogress" type="button" role="tab">In Progress ({{ in_progress_bookings|length }})</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button" role="tab">Completed ({{ completed_bookings|length }})</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="bookingTabContent">
+                    <!-- Pending Requests Tab (Step 1: New Requests) -->
+                    <div class="tab-pane fade show active" id="pending" role="tabpanel">
+                        {% if pending_bookings %}
+                            <div class="table-responsive mt-3">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Service</th>
+                                            <th>Date & Time</th>
+                                            <th>Address</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for booking in pending_bookings %}
+                                        <tr>
+                                            <td>{{ booking.user.name }}</td>
+                                            <td>{{ booking.listing.title }}</td>
+                                            <td>{{ booking.date }} at {{ booking.time }}</td>
+                                            <td>{{ booking.address[:30] }}...</td>
+                                            <td>
+                                                <form method="POST" action="{{ url_for('technician_accept_booking', booking_id=booking.id) }}" style="display: inline;">
+                                                    <button type="submit" class="btn btn-sm btn-success">Accept</button>
+                                                </form>
+                                                <a href="{{ url_for('technician_reject_booking', booking_id=booking.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Reject?')">Reject</a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-clock fa-3x text-muted mb-3"></i>
+                                <h5>No pending requests.</h5>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Confirmed Tab (Step 2: After Accept - Start Work) -->
+                    <div class="tab-pane fade" id="confirmed" role="tabpanel">
+                        {% if confirmed_bookings %}
+                            <div class="table-responsive mt-3">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Service</th>
+                                            <th>Date & Time</th>
+                                            <th>Address</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for booking in confirmed_bookings %}
+                                        <tr>
+                                            <td>{{ booking.user.name }}</td>
+                                            <td>{{ booking.listing.title }}</td>
+                                            <td>{{ booking.date }} at {{ booking.time }}</td>
+                                            <td>{{ booking.address[:30] }}...</td>
+                                            <td>
+                                                <form method="POST" action="{{ url_for('technician_start_work', booking_id=booking.id) }}" style="display: inline;">
+                                                    <button type="submit" class="btn btn-sm btn-info">Start Work</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-handshake fa-3x text-success mb-3"></i>
+                                <h5>No confirmed bookings.</h5>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- In Progress Tab (Step 3: During Work - Mark Complete) -->
+                    <div class="tab-pane fade" id="inprogress" role="tabpanel">
+                        {% if in_progress_bookings %}
+                            <div class="table-responsive mt-3">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Service</th>
+                                            <th>Date & Time</th>
+                                            <th>Address</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for booking in in_progress_bookings %}
+                                        <tr>
+                                            <td>{{ booking.user.name }}</td>
+                                            <td>{{ booking.listing.title }}</td>
+                                            <td>{{ booking.date }} at {{ booking.time }}</td>
+                                            <td>{{ booking.address[:30] }}...</td>
+                                            <td>
+                                                <form method="POST" action="{{ url_for('technician_complete_booking', booking_id=booking.id) }}" style="display: inline;">
+                                                    <button type="submit" class="btn btn-sm btn-warning">Mark Complete</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-tools fa-3x text-info mb-3"></i>
+                                <h5>No bookings in progress.</h5>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Completed Tab (Step 4: After Complete - Close & Rate) -->
+                    <div class="tab-pane fade" id="completed" role="tabpanel">
+                        {% if completed_bookings %}
+                            <div class="table-responsive mt-3">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Service</th>
+                                            <th>Date & Time</th>
+                                            <th>Address</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for booking in completed_bookings %}
+                                        <tr>
+                                            <td>{{ booking.user.name }}</td>
+                                            <td>{{ booking.listing.title }}</td>
+                                            <td>{{ booking.date }} at {{ booking.time }}</td>
+                                            <td>{{ booking.address[:30] }}...</td>
+                                            <td>
+                                                <form method="POST" action="{{ url_for('technician_close_booking', booking_id=booking.id) }}" style="display: inline;">
+                                                    <button type="submit" class="btn btn-sm btn-secondary">Close & Rate</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-check-circle fa-3x text-secondary mb-3"></i>
+                                <h5>No completed bookings.</h5>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Optional: Auto-refresh for new requests (every 30 seconds)
+    setInterval(function() {
+        location.reload();
+    }, 30000);
+</script>
+{% endblock %}

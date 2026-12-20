@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard - Local Services{% endblock %}
+
+{% block content %}
+<h2>User Dashboard</h2>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>My Bookings</h5>
+            </div>
+            <div class="card-body">
+                {% if bookings %}
+                    <div class="list-group">
+                        {% for booking in bookings %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <h6>{{ booking.listing.title }}</h6>
+                                    <span class="badge bg-{{ 'success' if booking.status == 'confirmed' else 'warning' }}">
+                                        {{ booking.status }}
+                                    </span>
+                                </div>
+                                <p class="mb-1">{{ booking.date }} at {{ booking.time }}</p>
+                                <p class="mb-1"><i class="fas fa-map-marker-alt"></i> {{ booking.address }}</p>
+                                <small>Technician: {{ booking.technician.user.name }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>No bookings yet. <a href="{{ url_for('user_search') }}">Search for services</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('user_search') }}" class="btn btn-primary">Search Services</a>
+                    <a href="{{ url_for('user_search', category='plumbing') }}" class="btn btn-outline-primary">Find Plumbers</a>
+                    <a href="{{ url_for('user_search', category='electrical') }}" class="btn btn-outline-warning">Find Electricians</a>
+                    <a href="{{ url_for('user_search', category='carpentry') }}" class="btn btn-outline-success">Find Carpenters</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

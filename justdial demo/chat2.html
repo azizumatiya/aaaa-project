@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plumbers | ServiceFinder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f4f7fa; --card:#fff; --muted:#6b7280; --accent:#06b6d4; --shadow:0 6px 14px rgba(0,0,0,0.06); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); font-family:Inter; color:#111; }
+
+    header { background:#fff; padding:12px 20px; box-shadow:var(--shadow); display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-weight:700; font-size:20px; color:var(--accent); }
+
+    .container { max-width:1180px; margin:20px auto; padding:0 20px; }
+
+    .title { font-size:28px; margin-bottom:12px; }
+
+    /* Layout */
+    .layout { display:grid; grid-template-columns:260px 1fr; gap:20px; }
+
+    /* Filters */
+    .filter-box { background:var(--card); padding:16px; border-radius:12px; box-shadow:var(--shadow); }
+    .filter-title { font-weight:700; margin-bottom:10px; }
+
+    .filter-box label { font-size:14px; display:block; margin:8px 0 4px; color:var(--muted); }
+    .filter-box input, .filter-box select { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; outline:none; }
+    .filter-box button { width:100%; margin-top:12px; padding:10px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; font-weight:600; }
+
+    /* Provider Cards */
+    .providers { display:grid; gap:14px; }
+    .card { background:var(--card); padding:14px; border-radius:12px; display:flex; gap:14px; align-items:center; box-shadow:var(--shadow); }
+    .avatar { width:70px; height:70px; background:#e0fbff; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; color:var(--accent); }
+    .prov-name { font-weight:700; font-size:18px; }
+    .rating { color:#f59e0b; font-weight:600; }
+    .price { font-weight:700; color:var(--muted); margin-top:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ServiceFinder</div>
+    <div>Plumber Listings</div>
+  </header>
+
+  <div class="container">
+    <h2 class="title">Plumbers Near You</h2>
+    <div class="layout">
+
+      <!-- FILTERS -->
+      <div class="filter-box">
+        <div class="filter-title">Filters</div>
+
+        <label>Address / City</label>
+        <input type="text" id="filterAddress" placeholder="e.g. Ahmedabad" />
+
+        <label>Minimum Rating</label>
+        <select id="filterRating">
+          <option value="0">All Ratings</option>
+          <option value="4.5">4.5 ★ & above</option>
+          <option value="4">4 ★ & above</option>
+          <option value="3.5">3.5 ★ & above</option>
+        </select>
+
+        <label>Max Price (₹)</label>
+        <input type="number" id="filterPrice" placeholder="e.g. 500" />
+
+        <button onclick="applyFilters()">Apply Filters</button>
+      </div>
+
+      <!-- PROVIDER LIST -->
+      <div class="providers" id="providerList"></div>
+
+    </div>
+  </div>
+
+  <script>
+    // DEMO PROVIDERS (Replace with API data)
+    const plumbers = [
+      { name:'Shree Plumbing Works', city:'Ahmedabad', rating:4.7, price:250 },
+      { name:'SuperFix Plumbers', city:'Surat', rating:4.4, price:200 },
+      { name:'QuickTap Plumbing', city:'Vadodara', rating:4.9, price:350 },
+      { name:'Metro Plumbing Service', city:'Ahmedabad', rating:4.6, price:300 },
+      { name:'BlueDrop Plumbing', city:'Rajkot', rating:4.2, price:180 },
+      { name:'HouseCare Plumbers', city:'Surat', rating:4.8, price:400 }
+    ];
+
+    const providerList = document.getElementById('providerList');
+
+    // INITIAL LOAD
+    renderProviders(plumbers);
+
+    function renderProviders(list) {
+      providerList.innerHTML = '';
+      if(list.length === 0) {
+        providerList.innerHTML = '<p>No plumbers match the filters.</p>';
+        return;
+      }
+
+      list.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="avatar">${p.name.charAt(0)}</div>
+          <div style="flex:1">
+            <div class="prov-name">${p.name}</div>
+            <div class="rating">★ ${p.rating}</div>
+            <div style="font-size:14px; color:var(--muted)">${p.city}</div>
+            <div class="price">Starting: ₹${p.price}</div>
+          </div>
+        `;
+        providerList.appendChild(el);
+      });
+    }
+
+    // FILTER FUNCTION
+    function applyFilters() {
+      const addressVal = document.getElementById('filterAddress').value.toLowerCase();
+      const ratingVal = parseFloat(document.getElementById('filterRating').value);
+      const priceVal = parseFloat(document.getElementById('filterPrice').value);
+
+      const filtered = plumbers.filter(p => {
+        return (
+          (addressVal === '' || p.city.toLowerCase().includes(addressVal)) &&
+          (isNaN(ratingVal) || p.rating >= ratingVal) &&
+          (isNaN(priceVal) || p.price <= priceVal)
+        );
+      });
+
+      renderProviders(filtered);
+    }
+  </script>
+</body>
+</html>

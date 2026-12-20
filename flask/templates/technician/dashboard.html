@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block title %}Technician Dashboard - Local Services{% endblock %}
+
+{% block content %}
+<h2>Technician Dashboard</h2>
+
+<div class="row mt-4">
+    <div class="col-md-3 mb-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Listings</h5>
+                <h3>{{ listings|length }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Pending Requests</h5>
+                <h3>{{ pending_bookings|length }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Confirmed Bookings</h5>
+                <h3>{{ confirmed_bookings|length }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h5 class="card-title">My Service</h5>
+                <h3>{{ technician.service }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Requests Section (Step 1: Show New Requests) -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5>New Booking Requests</h5>
+                <a href="{{ url_for('technician_bookings') }}" class="btn btn-outline-primary btn-sm">View All Bookings</a>
+            </div>
+            <div class="card-body">
+                {% if pending_bookings %}
+                    <div class="list-group">
+                        {% for booking in pending_bookings %}
+                            <div class="list-group-item border-bottom">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <h6>{{ booking.listing.title }}</h6>
+                                        <p class="mb-1 text-muted">{{ booking.user.name }} - {{ booking.date }} at {{ booking.time }}</p>
+                                        <p class="mb-1"><i class="fas fa-map-marker-alt"></i> {{ booking.address }}</p>
+                                        <small class="text-warning">New Request - Action Required</small>
+                                    </div>
+                                    <div class="ms-3">
+                                        <!-- Step 1: Accept the Request -->
+                                        <form method="POST" action="{{ url_for('technician_accept_booking', booking_id=booking.id) }}" style="display: inline;" onsubmit="return confirm('Accept this booking? Customer will be notified.')">
+                                            <button type="submit" class="btn btn-sm btn-success me-1">Accept</button>
+                                        </form>
+                                        <!-- Step 1: Reject the Request -->
+                                        <a href="{{ url_for('technician_reject_booking', booking_id=booking.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Reject this booking?')">Reject</a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
+                        <h6>No new requests yet.</h6>
+                        <p>Share your listings to get more bookings!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmed Bookings Section (Step 2: After Accept - Mark as Complete) -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Confirmed Bookings (Complete the Work)</h5>
+            </div>
+            <div class="card-body">
+                {% if confirmed_bookings %}
+                    <div class="list-group">
+                        {% for booking in confirmed_bookings %}
+                            <div class="list-group-item border-bottom">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <h6>{{ booking.listing.title }}</h6>
+                                        <p class="mb-1 text-muted">{{ booking.user.name }} - {{ booking.date }} at {{ booking.time }}</p>
+                                        <p class="mb-1"><i class="fas fa-map-marker-alt"></i> {{ booking.address }}</p>
+                                        <small class="text-success">Confirmed - Ready to Complete</small>
+                                    </div>
+                                    <div class="ms-3">
+                                        <!-- Step 2: Mark as Complete (After Work Done) -->
+                                        <form method="POST" action="{{ url_for('technician_complete_booking', booking_id=booking.id) }}" style="display: inline;" onsubmit="return confirm('Mark this booking as completed? Customer will be notified.')">
+                                            <button type="submit" class="btn btn-sm btn-info me-1">Complete Work</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h6>No confirmed bookings.</h6>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Completed Bookings Section (Step 3: After Complete - Close/Feedback) -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Completed Bookings (Close & Rate)</h5>
+            </div>
+            <div class="card-body">
+                {% if completed_bookings %}
+                    <div class="list-group">
+                        {% for booking in completed_bookings %}
+                            <div class="list-group-item border-bottom">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <h6>{{ booking.listing.title }}</h6>
+                                        <p class="mb-1 text-muted">{{ booking.user.name }} - {{ booking.date }} at {{ booking.time }}</p>
+                                        <p class="mb-1"><i class="fas fa-map-marker-alt"></i> {{ booking.address }}</p>
+                                        <small class="text-secondary">Work Done - Close Session</small>
+                                    </div>
+                                    <div class="ms-3">
+                                        <!-- Step 3: Close Booking (Final Step - Mark as Closed) -->
+                                        <form method="POST" action="{{ url_for('technician_close_booking', booking_id=booking.id) }}" style="display: inline;" onsubmit="return confirm('Close this booking? It will be archived and rated.')">
+                                            <button type="submit" class="btn btn-sm btn-secondary me-1">Close Booking</button>
+                                        </form>
+                                        <!-- Optional: Add Feedback Link -->
+                                        <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#feedbackModal{{ booking.id }}">Rate Customer</a>
+                                    </div>
+                                </div>
+                                <!-- Feedback Modal (Optional Enhancement) -->
+                                <div class="modal fade" id="feedbackModal{{ booking.id }}" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Rate {{ booking.user.name }}'s Experience</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Booking ID: {{ booking.id }}</p>
+                                                <form method="POST" action="{{ url_for('technician_rate_customer', booking_id=booking.id) }}">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Rating (1-5 Stars)</label>
+                                                        <select name="rating" class="form-control">
+                                                            <option value="5">★ ★ ★ ★ ★</option>
+                                                            <option value="4">★ ★ ★ ★</option>
+                                                            <option value="3">★ ★ ★</option>
+                                                            <option value="2">★ ★</option>
+                                                            <option value="1">★</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Comments</label>
+                                                        <textarea name="comments" class="form-control" rows="3" placeholder="Optional feedback..."></textarea>
+                                                    </div>
+                                                    <button type="submit" class="btn btn-primary">Submit Rating</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-clipboard-check fa-3x text-secondary mb-3"></i>
+                            <h6>No completed bookings yet.</h6>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- My Listings Section (Unchanged) -->
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>My Active Listings</h5>
+            </div>
+            <div class="card-body">
+                {% if listings %}
+                    <div class="list-group">
+                        {% for listing in listings[:3] %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <h6>{{ listing.title }}</h6>
+                                    <span class="badge bg-primary">{{ listing.category.replace('_', ' ').title() }}</span>
+                                </div>
+                                <p class="mb-1">{{ listing.description[:50] }}...</p>
+                                <small>${{ "%.2f"|format(listing.price) }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ url_for('technician_listings') }}" class="btn btn-primary mt-3">Manage Listings</a>
+                {% else %}
+                    <p>No listings yet. <a href="{{ url_for('technician_add_listing') }}">Add your first listing</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Profile Info</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ technician.user.name }}</p>
+                <p><strong>Experience:</strong> {{ technician.experience }}</p>
+                <p><strong>Phone:</strong> {{ technician.phone }}</p>
+                <a href="#" class="btn btn-outline-secondary btn-sm">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add New Listing Button -->
+<div class="mt-4 text-center">
+    <a href="{{ url_for('technician_add_listing') }}" class="btn btn-success btn-lg">+ Add New Listing</a>
+</div>
+
+<!-- Notifications (Optional - For Real-time Updates) -->
+{% if flash_messages %}
+    <div class="alert alert-info mt-3" role="alert">
+        {{ flash_messages }}
+    </div>
+{% endif %}
+{% endblock %}

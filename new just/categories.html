@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - LocalSearch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .category-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header (Same as Home) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">LocalSearch</a>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="categories.html" class="text-blue-600 font-semibold">Categories</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600">About</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a>
+                </nav>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-white z-40">
+        <div class="p-4">
+            <button onclick="toggleMobileMenu()" class="mb-4">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <nav class="flex flex-col space-y-4">
+                <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a href="categories.html" class="text-blue-600 font-semibold">Categories</a>
+                <a href="about.html" class="text-gray-700 hover:text-blue-600">About</a>
+                <a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Page Title -->
+    <section class="bg-blue-600 text-white py-12">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-center">Browse Categories</h1>
+            <p class="text-center mt-2">Find the service you need from our extensive categories</p>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Food & Dining -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('restaurants')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-utensils text-3xl text-orange-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Food & Dining</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Restaurants, Cafes, Fast Food, Bakeries</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Pizza</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Chinese</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Biryani</span>
+                    </div>
+                </div>
+
+                <!-- Hotels & Travel -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('hotels')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-bed text-3xl text-blue-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Hotels & Travel</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Hotels, Resorts, Guest Houses, Travel Agents</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Luxury</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Budget</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Resorts</span>
+                    </div>
+                </div>
+
+                <!-- Health & Wellness -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('health')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-heartbeat text-3xl text-red-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Health & Wellness</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Doctors, Hospitals, Clinics, Pharmacies</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Dentist</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Gynecologist</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Physiotherapy</span>
+                    </div>
+                </div>
+
+                <!-- Beauty & Salons -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('beauty')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-cut text-3xl text-pink-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Beauty & Salons</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Beauty Parlors, Salons, Spas, Makeup Artists</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Hair Salon</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Bridal Makeup</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Massage</span>
+                    </div>
+                </div>
+
+                <!-- Home Services -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('home')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-home text-3xl text-green-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Home Services</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Plumbers, Electricians, Carpenters, Painters</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">AC Repair</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Plumbing</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Interior Design</span>
+                    </div>
+                </div>
+
+                <!-- Automotive -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('automotive')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-car text-3xl text-gray-600 mr-4"></i>
+                        <h3 class="text-xl font-bold">Automotive</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Car Dealers, Mechanics, Car Wash, Tires</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Car Service</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Bike Repair</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Driving School</span>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('education')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-graduation-cap text-3xl text-purple-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Education</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Schools, Colleges, Tutorials, Coaching Classes</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Engineering</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Medical</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">MBA</span>
+                    </div>
+                </div>
+
+                <!-- Shopping -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('shopping')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-shopping-bag text-3xl text-indigo-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Shopping</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Malls, Clothing Stores, Electronics, Furniture</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Clothing</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Electronics</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Jewelry</span>
+                    </div>
+                </div>
+
+                <!-- Entertainment -->
+                <div class="category-item bg-white rounded-lg p-6 cursor-pointer transition" onclick="goToCategory('entertainment')">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-film text-3xl text-yellow-500 mr-4"></i>
+                        <h3 class="text-xl font-bold">Entertainment</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Cinemas, Theaters, Amusement Parks, Gaming</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Movies</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Theater</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-sm">Gaming Zone</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Home) -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">LocalSearch</h4>
+                    <p class="text-gray-400">Your trusted local business directory</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="categories.html" class="text-gray-400 hover:text-white">Categories</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Popular Cities</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Mumbai</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Delhi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Bangalore</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 LocalSearch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function goToCategory(category) {
+            window.location.href = `listings.html?category=${category}&city=Mumbai`;
+        }
+    </script>
+</body>
+</html>

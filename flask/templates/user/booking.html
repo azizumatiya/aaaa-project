@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Book Service - Local Services{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h3>Book {{ listing.title }}</h3>
+            </div>
+            <div class="card-body">
+                <!-- Listing Details -->
+                <div class="mb-4 p-3 bg-light rounded">
+                    <h5>Service Details</h5>
+                    <p><strong>Description:</strong> {{ listing.description }}</p>
+                    <p><strong>Price:</strong> ${{ "%.2f"|format(listing.price) }}</p>
+                    <p><strong>Category:</strong> {{ listing.category.replace('_', ' ').title() }}</p>
+                    <p><strong>Technician:</strong> {{ listing.technician.user.name }}</p>
+                    <p><strong>Service:</strong> {{ listing.technician.service }}</p>
+                    <p><strong>Experience:</strong> {{ listing.technician.experience }}</p>
+                    <p><strong>Phone:</strong> {{ listing.technician.phone }}</p>
+                </div>
+
+                <!-- Booking Form -->
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.date.label(class="form-label") }}
+                        {{ form.date(class="form-control") }}
+                        {% if form.date.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.date.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.time.label(class="form-label") }}
+                        {{ form.time(class="form-control") }}
+                        {% if form.time.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.time.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.address.label(class="form-label") }}
+                        {{ form.address(class="form-control", rows=3) }}
+                        {% if form.address.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.address.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Book Now</button>
+                    <a href="{{ url_for('user_search') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

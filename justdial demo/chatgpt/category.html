@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category | ServiceFinder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="category-data.js"></script>
+</head>
+<body>
+<header style="background:#fff;padding:12px 20px;box-shadow:0 4px 10px rgba(0,0,0,0.06)">
+  <div class="brand">
+    <div class="logo">SF</div>
+    <div style="margin-left:10px"><strong id="catTitle">Category</strong><div class="small">ServiceFinder</div></div>
+  </div>
+  <div><a href="index.html" class="small">Home</a></div>
+</header>
+
+<div class="container">
+  <h2 class="title" id="pageTitle">Loading...</h2>
+  <div style="margin-bottom:12px" class="small" id="pageSub"></div>
+
+  <div style="display:grid;grid-template-columns:260px 1fr;gap:20px">
+    <div class="card">
+      <div style="font-weight:700">Filters</div>
+      <label>City</label>
+      <input id="filterCity" placeholder="Ahmedabad, Surat..." />
+      <label>Minimum Rating</label>
+      <select id="filterRating">
+        <option value="0">All Ratings</option>
+        <option value="4.5">4.5 ★ & above</option>
+        <option value="4">4 ★ & above</option>
+        <option value="3.5">3.5 ★ & above</option>
+      </select>
+      <label>Max Price (₹)</label>
+      <input id="filterPrice" type="number" placeholder="500" />
+      <label>Sort</label>
+      <select id="sortBy">
+        <option value="">Best Match</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="rating-desc">Rating: High → Low</option>
+      </select>
+      <button onclick="applyFilters()" style="margin-top:12px;width:100%;padding:10px;border:0;border-radius:8px;background:#06b6d4;color:white;font-weight:600;">Apply Filters</button>
+    </div>
+
+    <div id="providerList" class="providers"></div>
+  </div>
+</div>
+
+<script>
+  // read URL params
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat') || 'all';
+  const cityParam = params.get('city') || '';
+  const providers = CATEGORY_DATA[cat] || CATEGORY_DATA['all'] || [];
+
+  function humanCat(k){ return k==='all' ? 'All Services' : k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()); }
+  document.getElementById('pageTitle').innerText = humanCat(cat);
+  document.getElementById('catTitle').innerText = humanCat(cat);
+  document.getElementById('pageSub').innerText = cityParam ? `Showing providers in ${cityParam}` : `Showing ${providers.length} providers`;
+
+  // initial render
+  renderProviders(providers);
+
+  function renderProviders(list){
+    const box = document.getElementById('providerList');
+    box.innerHTML = '';
+    if(list.length===0){ box.innerHTML = '<p>No providers match the filters.</p>'; return; }
+    list.forEach(p=>{
+      const el = document.createElement('div'); el.className='card provider';
+      el.innerHTML = `<div class="avatar">${p.name.charAt(0)}</div>
+        <div style="flex:1">
+          <div class="prov-name">${p.name} <span class="small" style="margin-left:8px">• ${p.city}</span></div>
+          <div class="small" style="margin-top:6px">${p.about || ''}</div>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+            <div class="rating">★ ${p.rating}</div>
+            <div class="small">Starting ₹${p.price}</div>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <a class="btn" href="tel:${p.phone}">Call</a>
+              <a class="btn ghost" href="https://wa.me/${p.phone}">WhatsApp</a>
+              <a class="btn ghost" href="provider.html?id=${p.id}">Profile</a>
+            </div>
+          </div>
+        </div>`;
+      box.appendChild(el);
+    });
+  }
+
+  function applyFilters(){
+    const city = document.getElementById('filterCity').value.toLowerCase();
+    const minRating = parseFloat(document.getElementById('filterRating').value);
+    const maxPrice = parseFloat(document.getElementById('filterPrice').value);
+    const sortBy = document.getElementById('sortBy').value;
+
+    let filtered = (CATEGORY_DATA[cat] || CATEGORY_DATA['all']).filter(p=>{
+      return (city==='' || p.city.toLowerCase().includes(city)) &&
+             (isNaN(minRating) || p.rating >= minRating) &&
+             (isNaN(maxPrice) || p.price <= maxPrice);
+    });
+
+    if(sortBy==='price-asc') filtered.sort((a,b)=>a.price-b.price);
+    if(sortBy==='price-desc') filtered.sort((a,b)=>b.price-a.price);
+    if(sortBy==='rating-desc') filtered.sort((a,b)=>b.rating-a.rating);
+
+    renderProviders(filtered);
+  }
+
+  // if ?city= passed prefill and filter
+  if(cityParam){ document.getElementById('filterCity').value = cityParam; applyFilters(); }
+</script>
+</body>
+</html>

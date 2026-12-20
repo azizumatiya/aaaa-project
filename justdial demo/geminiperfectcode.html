@@ -1,0 +1,518 @@
+import { Component, computed, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+// --- Interfaces ---
+interface TechnicianService {
+  name: string;
+  image?: string; // Optional image for the detail page
+  description?: string;
+  price?: string;
+}
+
+interface ServiceCategory {
+  id: number;
+  title: string;
+  icon: string;
+  services: TechnicianService[];
+}
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  template: `
+    <div class="min-h-screen bg-white font-sans text-gray-800">
+      
+      <!-- ================= NAVIGATION ================= -->
+      <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between h-16 items-center">
+            <!-- Logo Area -->
+            <div class="flex items-center gap-2 cursor-pointer" (click)="goHome()">
+              <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-sm">
+                TS
+              </div>
+              <span class="font-bold text-xl text-gray-900 tracking-tight">TechServices</span>
+            </div>
+            
+            <!-- Desktop Location Filter -->
+            <div class="hidden md:flex items-center bg-gray-50 border border-gray-200 rounded-full px-4 py-2 text-sm text-gray-600 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
+              <span class="mr-2 text-red-500">📍</span>
+              <input 
+                type="text" 
+                [(ngModel)]="locationSearch" 
+                placeholder="Ahmedabad, Gujarat" 
+                class="bg-transparent border-none outline-none w-48 placeholder-gray-400 text-gray-700"
+              />
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+              <button class="hidden sm:block text-gray-500 hover:text-blue-600 font-medium text-sm transition">Login</button>
+              <button class="bg-gray-900 hover:bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium transition shadow-sm hover:shadow-md">
+                Book Service
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ================= HERO / SCREENSHOT AREA 1 (Banner) ================= -->
+      <div *ngIf="!selectedService()" class="relative bg-blue-900 text-white overflow-hidden">
+        <!-- Abstract Background Pattern -->
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff33_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+          <div class="md:w-1/2">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-800 border border-blue-700 text-blue-200 text-xs font-semibold mb-4">
+              #1 Home Service App
+            </span>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+              Quality Repairs <br/> <span class="text-blue-300">Right at Home</span>
+            </h1>
+            <p class="text-blue-100 text-lg mb-8 max-w-md">
+              Expert technicians for AC, Electrical, Plumbing, and Vehicles. Verified professionals, transparent pricing.
+            </p>
+            <div class="flex gap-4">
+               <button class="bg-white text-blue-900 px-6 py-3 rounded-lg font-bold shadow-lg hover:bg-gray-50 transition">Get Started</button>
+            </div>
+          </div>
+          
+          <!-- Visual Placeholder for Screenshot 1 -->
+          <div class="md:w-5/12 w-full">
+            <div class="aspect-video bg-gradient-to-tr from-blue-800 to-indigo-700 rounded-xl shadow-2xl border border-white/10 flex items-center justify-center relative overflow-hidden group">
+               <div class="absolute inset-0 bg-black/10"></div>
+               <div class="text-center p-6 relative z-10">
+                  <div class="text-5xl mb-2">👨‍🔧</div>
+                  <h3 class="text-xl font-bold text-white">Technician App Preview</h3>
+                  <p class="text-sm text-blue-200">Screenshot Area 1</p>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= HERO / SCREENSHOT AREA 2 (Search Strip) ================= -->
+      <div *ngIf="!selectedService()" class="bg-white border-b border-gray-100 shadow-sm sticky top-16 z-40">
+         <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+              
+              <!-- Offer Badge -->
+              <div class="hidden md:flex items-center gap-3 px-4 py-2 bg-green-50 rounded-lg border border-green-100">
+                 <span class="text-xl">🏷️</span>
+                 <div>
+                   <span class="block font-bold text-green-800 text-sm">Flat ₹100 OFF</span>
+                   <span class="block text-xs text-green-600">On your first booking</span>
+                 </div>
+              </div>
+
+              <!-- Main Search -->
+              <div class="flex w-full md:max-w-xl bg-gray-100 rounded-lg border border-transparent focus-within:border-blue-500 focus-within:bg-white transition-all overflow-hidden">
+                 <span class="pl-4 pr-2 py-3 text-gray-400">🔍</span>
+                 <input 
+                    type="text" 
+                    [(ngModel)]="searchQuery" 
+                    placeholder="Search for 'AC', 'Plumber', 'Car Repair'..." 
+                    class="flex-1 bg-transparent outline-none text-gray-700 placeholder-gray-500"
+                 />
+                 <button *ngIf="searchQuery()" (click)="searchQuery.set('')" class="px-3 text-gray-400 hover:text-gray-600">✕</button>
+              </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- ================= MAIN CONTENT ================= -->
+      <main class="max-w-7xl mx-auto px-4 py-8 min-h-[60vh]">
+
+        <!-- VIEW 1: CATEGORY LIST (Based on Screenshot Design) -->
+        <div *ngIf="!selectedService()" class="animate-fade-in pb-12">
+          
+          <!-- Loop through Categories -->
+          <div *ngFor="let category of filteredData()" class="mb-12">
+            
+            <!-- Category Header -->
+            <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-2">
+               <span class="text-2xl">{{ category.icon }}</span>
+               <h2 class="text-xl md:text-2xl font-bold text-gray-900">{{ category.title }}</h2>
+            </div>
+
+            <!-- Grid Layout mimicking the screenshot -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              
+              <!-- Service Card -->
+              <div *ngFor="let service of category.services" 
+                   (click)="selectService(service)"
+                   class="group cursor-pointer flex flex-col">
+                
+                <!-- Image Container (Rounded Rectangle) -->
+                <div class="w-full aspect-[4/3] bg-gray-100 rounded-2xl overflow-hidden relative mb-3 shadow-sm group-hover:shadow-md transition-all duration-300">
+                   
+                   <!-- Gradient Placeholder (Replaces Image) -->
+                   <div class="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-200 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                      <!-- Center Icon acting as image subject -->
+                      <div class="w-16 h-16 rounded-full bg-white/60 flex items-center justify-center text-3xl shadow-sm text-gray-600 group-hover:text-blue-600 group-hover:bg-white transition-colors">
+                        {{ getServiceIcon(service.name) }}
+                      </div>
+                   </div>
+
+                   <!-- Overlay on hover -->
+                   <div class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300"></div>
+                </div>
+                
+                <!-- Service Name -->
+                <h3 class="font-semibold text-gray-800 text-lg text-center md:text-left group-hover:text-blue-600 transition-colors px-1">
+                  {{ service.name }}
+                </h3>
+                
+                <!-- Optional Subtext -->
+                <p class="text-xs text-gray-400 mt-1 text-center md:text-left px-1">
+                   Starts at ₹199
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- No Results State -->
+          <div *ngIf="filteredData().length === 0" class="text-center py-20 bg-gray-50 rounded-2xl border border-dashed border-gray-300">
+            <div class="text-gray-300 text-6xl mb-4">🌪️</div>
+            <h3 class="text-lg font-bold text-gray-600">No services found</h3>
+            <p class="text-gray-500 mb-4">We couldn't find any match for "{{ searchQuery() }}"</p>
+            <button (click)="searchQuery.set('')" class="text-blue-600 font-medium hover:underline">Clear Filters</button>
+          </div>
+
+        </div>
+
+
+        <!-- VIEW 2: SERVICE DETAIL PAGE (ONLY ONE SERVICE) -->
+        <div *ngIf="selectedService()" class="animate-fade-in-up">
+          
+          <!-- Breadcrumb / Back -->
+          <button (click)="goHome()" class="mb-6 flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600 font-medium transition group">
+            <span class="group-hover:-translate-x-1 transition-transform">←</span> Back to Services
+          </button>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Service Information -->
+            <div class="lg:col-span-2">
+              <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+                <!-- Hero Image Area -->
+                <div class="h-64 bg-gradient-to-r from-gray-800 to-gray-900 flex items-center justify-center relative">
+                   <div class="text-center">
+                      <div class="text-6xl mb-2">{{ getServiceIcon(selectedService()?.name || '') }}</div>
+                      <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">{{ selectedService()?.name }}</h1>
+                   </div>
+                </div>
+                
+                <div class="p-8">
+                  <!-- Stats Row -->
+                  <div class="flex flex-wrap gap-4 mb-8 border-b border-gray-100 pb-6">
+                    <div class="flex items-center gap-2">
+                      <span class="text-yellow-400 text-lg">★</span>
+                      <span class="font-bold text-gray-900">4.8</span>
+                      <span class="text-gray-400 text-sm">(2.5k reviews)</span>
+                    </div>
+                    <div class="w-px h-6 bg-gray-200"></div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-blue-500 text-lg">⏱</span>
+                      <span class="text-gray-600 text-sm">60 min arrival</span>
+                    </div>
+                    <div class="w-px h-6 bg-gray-200"></div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-green-500 text-lg">🛡</span>
+                      <span class="text-gray-600 text-sm">30-day warranty</span>
+                    </div>
+                  </div>
+
+                  <h3 class="text-xl font-bold text-gray-900 mb-4">About the Service</h3>
+                  <p class="text-gray-600 leading-relaxed mb-6">
+                    Get professional <strong>{{ selectedService()?.name }}</strong> at your doorstep. 
+                    Our verified experts follow strict safety protocols and use genuine spare parts. 
+                    Background-verified technicians ensure a safe and secure experience for your family.
+                  </p>
+
+                  <h4 class="text-lg font-bold text-gray-900 mb-4">What's included?</h4>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                      <span class="text-green-500 mt-0.5">✓</span>
+                      <span class="text-sm text-gray-700">Detailed diagnosis</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                       <span class="text-green-500 mt-0.5">✓</span>
+                       <span class="text-sm text-gray-700">Procurement of spare parts (at actuals)</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                       <span class="text-green-500 mt-0.5">✓</span>
+                       <span class="text-sm text-gray-700">Post-service cleanup</span>
+                    </div>
+                    <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                       <span class="text-green-500 mt-0.5">✓</span>
+                       <span class="text-sm text-gray-700">7-day revisit warranty</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Booking Form -->
+            <div class="lg:col-span-1">
+              <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-6 sticky top-24">
+                <div class="text-center mb-6">
+                   <h3 class="text-xl font-bold text-gray-900">Book Professional</h3>
+                   <p class="text-gray-500 text-sm mt-1">Free cancellation until 2 hours before</p>
+                </div>
+
+                <form class="space-y-4">
+                  <!-- Date Picker Placeholder -->
+                  <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1">Date</label>
+                    <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                       <div class="flex-shrink-0 w-14 h-16 bg-blue-600 rounded-xl flex flex-col items-center justify-center text-white cursor-pointer shadow-md">
+                          <span class="text-xs">TODAY</span>
+                          <span class="font-bold text-lg">28</span>
+                       </div>
+                       <div class="flex-shrink-0 w-14 h-16 bg-white border border-gray-200 rounded-xl flex flex-col items-center justify-center text-gray-700 cursor-pointer hover:border-blue-500">
+                          <span class="text-xs">TOM</span>
+                          <span class="font-bold text-lg">29</span>
+                       </div>
+                       <div class="flex-shrink-0 w-14 h-16 bg-white border border-gray-200 rounded-xl flex flex-col items-center justify-center text-gray-700 cursor-pointer hover:border-blue-500">
+                          <span class="text-xs">SAT</span>
+                          <span class="font-bold text-lg">30</span>
+                       </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1">Your Details</label>
+                    <input type="text" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Full Name">
+                  </div>
+                  <div>
+                    <input type="tel" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Phone Number">
+                  </div>
+                   <div>
+                    <textarea class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" rows="2" placeholder="Describe issue (e.g. leaking, noise)"></textarea>
+                  </div>
+
+                  <button type="button" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-4 rounded-xl shadow-lg transition transform active:scale-95 mt-4">
+                    Confirm Booking
+                  </button>
+                  <p class="text-[10px] text-center text-gray-400">By proceeding you agree to our Terms of Service</p>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-white border-t border-gray-200 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+           <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+              <div>
+                 <h4 class="font-bold text-gray-900 mb-4">Company</h4>
+                 <ul class="space-y-2 text-sm text-gray-500">
+                    <li>About Us</li>
+                    <li>Terms & Conditions</li>
+                    <li>Privacy Policy</li>
+                 </ul>
+              </div>
+              <div>
+                 <h4 class="font-bold text-gray-900 mb-4">For Customers</h4>
+                 <ul class="space-y-2 text-sm text-gray-500">
+                    <li>Reviews</li>
+                    <li>Categories</li>
+                    <li>Blog</li>
+                 </ul>
+              </div>
+              <div>
+                 <h4 class="font-bold text-gray-900 mb-4">For Partners</h4>
+                 <ul class="space-y-2 text-sm text-gray-500">
+                    <li>Register as Professional</li>
+                    <li>Success Stories</li>
+                 </ul>
+              </div>
+              <div>
+                 <h4 class="font-bold text-gray-900 mb-4">Contact</h4>
+                 <ul class="space-y-2 text-sm text-gray-500">
+                    <li>help@techservices.com</li>
+                    <li>+91 98765 43210</li>
+                    <li class="flex gap-2 mt-2">
+                       <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">fb</span>
+                       <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">in</span>
+                    </li>
+                 </ul>
+              </div>
+           </div>
+           <div class="text-center text-gray-400 text-xs border-t border-gray-100 pt-8">
+              &copy; 2025 TechServices Inc. All rights reserved.
+           </div>
+        </div>
+      </footer>
+
+    </div>
+
+  styles: [`
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.4s ease-out forwards;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+  `]
+})
+export class App {
+  // --- Signals for State Management ---
+  searchQuery = signal<string>('');
+  locationSearch = signal<string>('');
+  selectedService = signal<TechnicianService | null>(null);
+
+  // --- Data ---
+  categories: ServiceCategory[] = [
+    {
+      id: 1,
+      title: 'Home Appliances Technicians',
+      icon: '🏠',
+      services: [
+        { name: 'AC Technician' },
+        { name: 'Fridge / Refrigerator' },
+        { name: 'Washing Machine' },
+        { name: 'Microwave Repair' },
+        { name: 'Water Purifier (RO)' },
+        { name: 'Geyser Repair' },
+        { name: 'Chimney Repair' },
+        { name: 'Dishwasher Repair' }
+      ]
+    },
+    {
+      id: 2,
+      title: 'Electrical Technicians',
+      icon: '💡',
+      services: [
+        { name: 'Residential Electrician' },
+        { name: 'Commercial Electrician' },
+        { name: 'Meter / Fuse Repair' },
+        { name: 'Switchboard Install' },
+        { name: 'Inverter Repair' }
+      ]
+    },
+    {
+      id: 3,
+      title: 'Electronics & IT Technicians',
+      icon: '💻',
+      services: [
+        { name: 'Computer Repair' },
+        { name: 'CCTV Technician' },
+        { name: 'WiFi / Router' },
+        { name: 'Printer Technician' },
+        { name: 'Biometric Attendance' }
+      ]
+    },
+    {
+      id: 4,
+      title: 'Mechanical & Machine Technicians',
+      icon: '⚙️',
+      services: [
+        { name: 'Motor Repair' },
+        { name: 'Pump Technician' },
+        { name: 'Generator Technician' },
+        { name: 'Industrial Machine' }
+      ]
+    },
+    {
+      id: 5,
+      title: 'Home Services Technicians',
+      icon: '🛠️',
+      services: [
+        { name: 'Plumber' },
+        { name: 'Carpenter' },
+        { name: 'Welder' },
+        { name: 'Painter' }
+      ]
+    },
+    {
+      id: 6,
+      title: 'Vehicle Technicians',
+      icon: '🚗',
+      services: [
+        { name: 'Bike Mechanic' },
+        { name: 'Car Mechanic' },
+        { name: 'Auto Electrician' },
+        { name: 'Car AC Technician' }
+      ]
+    }
+  ];
+
+  // --- Helpers to get Icons based on name ---
+  getServiceIcon(name: string): string {
+    const lowerName = name.toLowerCase();
+    if (lowerName.includes('ac')) return '❄️';
+    if (lowerName.includes('fridge') || lowerName.includes('refrigerator')) return '🧊';
+    if (lowerName.includes('washing')) return '🧼';
+    if (lowerName.includes('microwave')) return '🥘';
+    if (lowerName.includes('water') || lowerName.includes('ro')) return '💧';
+    if (lowerName.includes('plumber')) return '🚰';
+    if (lowerName.includes('carpenter')) return '🪚';
+    if (lowerName.includes('painter')) return '🎨';
+    if (lowerName.includes('car')) return '🚘';
+    if (lowerName.includes('bike')) return '🏍️';
+    if (lowerName.includes('computer') || lowerName.includes('laptop')) return '💻';
+    if (lowerName.includes('electric')) return '⚡';
+    if (lowerName.includes('cctv')) return '📹';
+    if (lowerName.includes('wifi')) return '📶';
+    return '🔧';
+  }
+
+  // --- Actions ---
+
+  selectService(service: TechnicianService) {
+    this.selectedService.set(service);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  goHome() {
+    this.selectedService.set(null);
+    this.searchQuery.set('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // --- Computed Logic for Search ---
+  filteredData = computed(() => {
+    const query = this.searchQuery().toLowerCase();
+    
+    if (!query) return this.categories;
+
+    return this.categories.map(cat => {
+      const categoryMatches = cat.title.toLowerCase().includes(query);
+      const matchingServices = cat.services.filter(svc => 
+        svc.name.toLowerCase().includes(query)
+      );
+
+      if (categoryMatches) {
+        return cat; 
+      } else if (matchingServices.length > 0) {
+        return { ...cat, services: matchingServices };
+      }
+      return null;
+    }).filter(cat => cat !== null) as ServiceCategory[];
+  });
+}

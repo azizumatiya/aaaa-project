@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalSearch - Find Local Businesses & Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">LocalSearch</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="categories.html" class="text-gray-700 hover:text-blue-600">Categories</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600">About</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a>
+                </nav>
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed inset-0 bg-white z-40">
+        <div class="p-4">
+            <button onclick="toggleMobileMenu()" class="mb-4">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <nav class="flex flex-col space-y-4">
+                <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a href="categories.html" class="text-gray-700 hover:text-blue-600">Categories</a>
+                <a href="about.html" class="text-gray-700 hover:text-blue-600">About</a>
+                <a href="contact.html" class="text-gray-700 hover:text-blue-600">Contact</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Find Local Businesses & Services</h2>
+                <p class="text-xl mb-8">Search millions of businesses near you</p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-2">
+                    <div class="flex flex-col md:flex-row gap-2">
+                        <div class="flex-1 relative">
+                            <input type="text" id="searchInput" placeholder="What are you looking for?" 
+                                   class="search-input w-full px-4 py-3 text-gray-700 rounded-lg focus:outline-none">
+                            <i class="fas fa-search absolute right-3 top-3.5 text-gray-400"></i>
+                        </div>
+                        <div class="flex-1 relative">
+                            <input type="text" id="cityInput" placeholder="Enter city" value="Mumbai" 
+                                   class="search-input w-full px-4 py-3 text-gray-700 rounded-lg focus:outline-none">
+                            <i class="fas fa-map-marker-alt absolute right-3 top-3.5 text-gray-400"></i>
+                        </div>
+                        <button onclick="performSearch()" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-8">Popular Categories</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="category-card bg-white rounded-lg p-6 text-center cursor-pointer transition" onclick="searchCategory('restaurants')">
+                    <i class="fas fa-utensils text-4xl text-orange-500 mb-2"></i>
+                    <p class="font-semibold">Restaurants</p>
+                </div>
+                <div class="category-card bg-white rounded-lg p-6 text-center cursor-pointer transition" onclick="searchCategory('hotels')">
+                    <i class="fas fa-bed text-4xl text-blue-500 mb-2"></i>
+                    <p class="font-semibold">Hotels</p>
+                </div>
+                <div class="category-card bg-white rounded-lg p-6 text-center cursor-pointer transition" onclick="searchCategory('doctors')">
+                    <i class="fas fa-user-md text-4xl text-red-500 mb-2"></i>
+                    <p class="font-semibold">Doctors</p>
+                </div>
+                <div class="category-card bg-white rounded-lg p-6 text-center cursor-pointer transition" onclick="searchCategory('salons')">
+                    <i class="fas fa-cut text-4xl text-pink-500 mb-2"></i>
+                    <p class="font-semibold">Salons</p>
+                </div>
+                <div class="category-card bg-white rounded-lg p-6 text-center cursor-pointer transition" onclick="searchCategory('plumbers')">
+                    <i class="fas fa-wrench text-4xl text-gray-600 mb-2"></i>
+                    <p class="font-semibold">Plumbers</p>
+                </div>
+                <div class="category-card bg-white rounded-lg p-6 text-center cursor-pointer transition" onclick="searchCategory('electricians')">
+                    <i class="fas fa-bolt text-4xl text-yellow-500 mb-2"></i>
+                    <p class="font-semibold">Electricians</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Searches -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-8">Trending Searches</h3>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="bg-gray-100 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-200" onclick="searchTrending('Pizza')">Pizza</span>
+                <span class="bg-gray-100 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-200" onclick="searchTrending('Gym')">Gym</span>
+                <span class="bg-gray-100 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-200" onclick="searchTrending('Dentist')">Dentist</span>
+                <span class="bg-gray-100 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-200" onclick="searchTrending('AC Repair')">AC Repair</span>
+                <span class="bg-gray-100 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-200" onclick="searchTrending('Car Wash')">Car Wash</span>
+                <span class="bg-gray-100 px-4 py-2 rounded-full cursor-pointer hover:bg-gray-200" onclick="searchTrending('Photographer')">Photographer</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">LocalSearch</h4>
+                    <p class="text-gray-400">Your trusted local business directory</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="categories.html" class="text-gray-400 hover:text-white">Categories</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Popular Cities</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Mumbai</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Delhi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Bangalore</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 LocalSearch. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const city = document.getElementById('cityInput').value;
+            if (searchTerm) {
+                window.location.href = `listings.html?search=${encodeURIComponent(searchTerm)}&city=${encodeURIComponent(city)}`;
+            }
+        }
+
+        function searchCategory(category) {
+            window.location.href = `listings.html?category=${category}&city=Mumbai`;
+        }
+
+        function searchTrending(term) {
+            document.getElementById('searchInput').value = term;
+            performSearch();
+        }
+
+        // Enter key search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    </script>
+</body>
+</html>

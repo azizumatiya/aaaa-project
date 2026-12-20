@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Search Services - Local Services{% endblock %}
+
+{% block content %}
+<h2>Search Services</h2>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h5>Filter by Category</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="{{ url_for('user_search') }}" class="list-group-item list-group-item-action {{ 'active' if not category else '' }}">All</a>
+                    <a href="{{ url_for('user_search', category='plumbing') }}" class="list-group-item list-group-item-action {{ 'active' if category == 'plumbing' else '' }}">Plumbing</a>
+                    <a href="{{ url_for('user_search', category='electrical') }}" class="list-group-item list-group-item-action {{ 'active' if category == 'electrical' else '' }}">Electrical</a>
+                    <a href="{{ url_for('user_search', category='carpentry') }}" class="list-group-item list-group-item-action {{ 'active' if category == 'carpentry' else '' }}">Carpentry</a>
+                    <a href="{{ url_for('user_search', category='painting') }}" class="list-group-item list-group-item-action {{ 'active' if category == 'painting' else '' }}">Painting</a>
+                    <a href="{{ url_for('user_search', category='cleaning') }}" class="list-group-item list-group-item-action {{ 'active' if category == 'cleaning' else '' }}">Cleaning</a>
+                    <a href="{{ url_for('user_search', category='appliance') }}" class="list-group-item list-group-item-action {{ 'active' if category == 'appliance' else '' }}">Appliance Repair</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card">
+            <div class="card-header">
+                <h5>Available Services</h5>
+            </div>
+            <div class="card-body">
+                {% if listings %}
+                    <div class="row">
+                        {% for listing in listings %}
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ listing.title }}</h5>
+                                        <p class="card-text">{{ listing.description[:100] }}...</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-primary">{{ listing.category }}</span>
+                                            <h6>₹{{ listing.price }}</h6>
+                                        </div>
+                                        <p class="mt-2"><small>By: {{ listing.technician.user.name }}</small></p>
+                                        <a href="{{ url_for('user_booking', listing_id=listing.id) }}" class="btn btn-primary mt-2">Book Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>No services found in this category.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

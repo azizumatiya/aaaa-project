@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ServiceFinder — Find Local Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7fafc; --card:#ffffff; --muted:#6b7280; --accent:#0ea5a4; --accent-2:#06b6d4; --shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;color:#0f172a;background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:28px auto;padding:0 20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:10px;color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .brand h1{font-size:18px;margin:0}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--accent);color:white;padding:9px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(6,182,212,0.12)}
+
+    /* Hero */
+    .hero{background:linear-gradient(90deg,#ffffff 0%, rgba(255,255,255,0.8) 60%), url('') no-repeat right bottom; border-radius:14px;padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+    .hero h2{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .search-box{margin-top:18px;display:flex;gap:10px}
+    .search-box input[type="text"], .search-box select{flex:1;padding:12px 14px;border-radius:10px;border:1px solid #e6edf0;outline:none}
+    .search-box button{padding:12px 18px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:600;cursor:pointer}
+
+    .quick-stats{background:linear-gradient(180deg,rgba(6,182,212,0.06),transparent);padding:12px;border-radius:10px;text-align:center}
+    .quick-stats strong{display:block;font-size:22px}
+    .quick-stats small{color:var(--muted)}
+
+    /* Categories */
+    .section{margin-top:28px}
+    .section .heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .cat{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+    .cat .icon{width:48px;height:48px;border-radius:10px;background:linear-gradient(180deg,#f8fafc,#eef2f7);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .cat small{display:block;color:var(--muted)}
+
+    /* Providers */
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+    .providers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .provider{display:flex;gap:12px;align-items:center}
+    .avatar{width:68px;height:68px;border-radius:10px;background:linear-gradient(90deg,#e6f9f8,#dff7fb);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .prov-name{font-weight:600}
+    .rating{display:flex;align-items:center;gap:8px;color:#f59e0b}
+    .price{margin-left:auto;color:var(--muted);font-weight:700}
+
+    /* Carousel controls small */
+    .carousel-controls{display:flex;gap:8px;align-items:center}
+    .circle{width:36px;height:36px;border-radius:10px;border:1px solid #e6edf0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:white}
+
+    /* Trending */
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:#f1f5f9;padding:8px 12px;border-radius:999px;font-weight:600}
+
+    /* Reviews */
+    .reviews{display:flex;gap:12px;overflow:hidden}
+    .review{min-width:320px}
+
+    /* 3-step how it works */
+    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .how .step{background:linear-gradient(180deg,#ffffff,#fbfdff);padding:18px;border-radius:12px;text-align:center;box-shadow:var(--shadow)}
+
+    /* Footer */
+    footer{margin-top:36px;background:transparent;padding:24px 0;color:var(--muted)}
+    footer .cols{display:flex;gap:18px;flex-wrap:wrap}
+    footer .col{min-width:180px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .providers{grid-template-columns:repeat(2,1fr)}
+      .section .heading{flex-direction:column;align-items:flex-start;gap:8px}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .providers{grid-template-columns:1fr}
+      .how{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SF</div>
+        <div>
+          <h1>ServiceFinder</h1>
+          <small style="color:var(--muted)">Trusted local services</small>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn ghost">Login</button>
+        <button class="btn">Register</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h2>Find trusted services & professionals near you</h2>
+        <p>Search for electricians, plumbers, salons, tutors and more. Compare ratings, prices and book instantly.</p>
+
+        <div class="search-box" role="search">
+          <input id="q" type="text" placeholder="What service do you need? (e.g. Electrician, AC repair)" />
+          <input id="loc" type="text" placeholder="Location (city, area)" style="max-width:220px" />
+          <button id="searchBtn">Search</button>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+          <div class="quick-stats">
+            <strong>120K+</strong>
+            <small>Verified providers</small>
+          </div>
+          <div class="quick-stats">
+            <strong>2M+</strong>
+            <small>Bookings completed</small>
+          </div>
+          <div class="quick-stats">
+            <strong>4.6 ★</strong>
+            <small>Avg. customer rating</small>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Become a Provider</h3>
+          <p style="margin:0 0 12px 0;color:var(--muted)">Join ServiceFinder to get customers & grow your business.</p>
+          <button class="btn" style="width:100%">Register as Provider</button>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:12px">
+          <div class="card" style="flex:1;text-align:center">
+            <small style="color:var(--muted)">Support</small>
+            <div style="font-weight:700;margin-top:6px">24/7 Help</div>
+          </div>
+          <div class="card" style="flex:1;text-align:center">
+            <small style="color:var(--muted)">Secure</small>
+            <div style="font-weight:700;margin-top:6px">Payments</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="heading">
+        <h3>Popular Categories</h3>
+        <a href="#" style="color:var(--accent);font-weight:600">View All Categories →</a>
+      </div>
+
+      <div class="grid">
+        <div class="cat"><div class="icon">E</div><div><strong>Electrician</strong><small>Wiring, Repair</small></div></div>
+        <div class="cat"><div class="icon">P</div><div><strong>Plumber</strong><small>Leak, Fitting</small></div></div>
+        <div class="cat"><div class="icon">AC</div><div><strong>AC Repair</strong><small>Installation</small></div></div>
+        <div class="cat"><div class="icon">S</div><div><strong>Salon</strong><small>At-home & Salon</small></div></div>
+        <div class="cat"><div class="icon">C</div><div><strong>Car / Bike</strong><small>Service & Repair</small></div></div>
+        <div class="cat"><div class="icon">T</div><div><strong>Tutor</strong><small>Home & Online</small></div></div>
+        <div class="cat"><div class="icon">H</div><div><strong>Home Clean</strong><small>Deep cleaning</small></div></div>
+        <div class="cat"><div class="icon">M</div><div><strong>Medical</strong><small>Home Visits</small></div></div>
+      </div>
+    </section>
+
+    <!-- Featured Providers -->
+    <section class="section">
+      <div class="heading">
+        <h3>Featured Providers</h3>
+        <div class="carousel-controls">
+          <div class="circle" id="prevProv">◀</div>
+          <div class="circle" id="nextProv">▶</div>
+        </div>
+      </div>
+
+      <div class="providers" id="providersList">
+        <!-- Provider cards inserted by JS -->
+      </div>
+    </section>
+
+    <!-- Trending -->
+    <section class="section">
+      <div class="heading">
+        <h3>Trending Services</h3>
+        <a href="#" style="color:var(--accent);font-weight:600">See more →</a>
+      </div>
+      <div class="chips" id="trending">
+        <!-- chips inserted by JS -->
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section">
+      <div class="heading">
+        <h3>What Customers Say</h3>
+        <small style="color:var(--muted)">Real reviews from verified bookings</small>
+      </div>
+
+      <div class="reviews" id="reviewTrack">
+        <!-- reviews by JS -->
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="heading">
+        <h3>How It Works</h3>
+      </div>
+
+      <div class="how">
+        <div class="step"><div style="font-size:22px">🔎</div><h4>Search</h4><p style="color:var(--muted)">Lookup the service & preferred location</p></div>
+        <div class="step"><div style="font-size:22px">⚖️</div><h4>Compare</h4><p style="color:var(--muted)">Compare ratings, price & reviews</p></div>
+        <div class="step"><div style="font-size:22px">📅</div><h4>Book</h4><p style="color:var(--muted)">Book instantly & pay securely</p></div>
+      </div>
+    </section>
+
+    <!-- Blog / Tips -->
+    <section class="section">
+      <div class="heading">
+        <h3>From Our Blog</h3>
+        <a href="#" style="color:var(--accent);font-weight:600">Read all posts →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="card"><h4 style="margin:0">How to choose an Electrician</h4><p style="color:var(--muted);margin-top:6px">Quick tips to hire the right professional.</p></div>
+        <div class="card"><h4 style="margin:0">AC Maintenance checklist</h4><p style="color:var(--muted);margin-top:6px">Keep your AC running longer and cheaper.</p></div>
+        <div class="card"><h4 style="margin:0">Home cleaning: What to expect</h4><p style="color:var(--muted);margin-top:6px">Transparent pricing & professional tips.</p></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="cols">
+        <div class="col"><strong>ServiceFinder</strong><p style="margin-top:6px;color:var(--muted)">Find trusted local businesses & professionals.</p></div>
+        <div class="col"><strong>Services</strong><p style="color:var(--muted);margin-top:6px">Electrician<br/>Plumber<br/>AC Repair<br/>Salon</p></div>
+        <div class="col"><strong>Support</strong><p style="color:var(--muted);margin-top:6px">Help Center<br/>Terms & Privacy<br/>Contact</p></div>
+      </div>
+      <div style="margin-top:18px;color:var(--muted);font-size:13px">© 2025 ServiceFinder. All rights reserved.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Demo data (replace with real API data)
+    const providers = [
+      {name:'A1 Electricians',loc:'Ahmedabad',rating:4.7,price:'₹350'},
+      {name:'PlumbCare',loc:'Surat',rating:4.6,price:'₹250'},
+      {name:'CoolFix AC',loc:'Vadodara',rating:4.8,price:'₹900'},
+      {name:'HomeGlow Cleaners',loc:'Rajkot',rating:4.5,price:'₹500'},
+      {name:'Speedy Motors',loc:'Mumbai',rating:4.4,price:'₹800'},
+      {name:'TopTuitions',loc:'Pune',rating:4.9,price:'₹1200'}
+    ];
+
+    const trending = ['AC Repair','Home Cleaning','Laptop Repair','Salon at Home','Packers & Movers','Painter','Car Service','Plumbing'];
+
+    const reviews = [
+      {text:'Excellent electrician, arrived on time and fixed everything quickly.',name:'Ravi',service:'Electrician',rating:5},
+      {text:'Good service and fair price. Will call again.',name:'Sneha',service:'Plumber',rating:4},
+      {text:'AC technician was professional and helpful.',name:'Karan',service:'AC Repair',rating:5},
+      {text:'Very satisfied with cleaning. My home looks new!',name:'Jaya',service:'Home Clean',rating:5}
+    ];
+
+    // Render providers (carousel-like manual control)
+    const providersList = document.getElementById('providersList');
+    let provStart = 0;
+    function renderProviders(){
+      providersList.innerHTML = '';
+      for(let i=0;i<3;i++){
+        const idx = (provStart + i) % providers.length;
+        const p = providers[idx];
+        const el = document.createElement('div'); el.className='card provider';
+        el.innerHTML = `<div class=avatar>${p.name.split(' ')[0][0]}</div><div style=flex:1><div class=prov-name>${p.name}</div><div style=color:var(--muted);font-size:13px>${p.loc} · <span class=rating>★ ${p.rating}</span></div></div><div class=price>${p.price}</div>`;
+        providersList.appendChild(el);
+      }
+    }
+    document.getElementById('prevProv').addEventListener('click',()=>{ provStart = (provStart - 1 + providers.length) % providers.length; renderProviders() });
+    document.getElementById('nextProv').addEventListener('click',()=>{ provStart = (provStart + 1) % providers.length; renderProviders() });
+    renderProviders();
+
+    // Trending chips
+    const trendEl = document.getElementById('trending');
+    trending.forEach(t=>{ const c=document.createElement('div'); c.className='chip'; c.textContent=t; trendEl.appendChild(c)});
+
+    // Reviews simple auto-scroll
+    const reviewTrack = document.getElementById('reviewTrack');
+    let rIdx=0;
+    function renderReviews(){
+      reviewTrack.innerHTML='';
+      for(let i=0;i<3;i++){
+        const idx=(rIdx+i)%reviews.length; const r=reviews[idx];
+        const el=document.createElement('div'); el.className='card review';
+        el.innerHTML=`<div style="font-weight:700">${r.name} <span style=color:#f59e0b>★${r.rating}</span></div><div style="color:var(--muted);margin-top:6px">${r.text}</div><div style="margin-top:10px;color:var(--muted);font-size:13px">${r.service}</div>`;
+        reviewTrack.appendChild(el);
+      }
+    }
+    setInterval(()=>{ rIdx = (rIdx+1) % reviews.length; renderReviews(); },3500);
+    renderReviews();
+
+    // Search button (demo)
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('q').value.trim();
+      const l = document.getElementById('loc').value.trim();
+      if(!q && !l){ alert('Please enter a service or location to search'); return }
+      alert('Searching for: ' + (q||'any service') + ' in ' + (l||'anywhere') + '\n\n(This is a demo — integrate your search backend)');
+    });
+
+    // Small accessibility: keyboard support for providers carousel
+    document.addEventListener('keydown',(e)=>{ if(e.key=== 'ArrowLeft') document.getElementById('prevProv').click(); if(e.key==='ArrowRight') document.getElementById('nextProv').click() });
+  </script>
+</body>
+</html>
